@@ -26,7 +26,7 @@ O catálogo, os preços e os pedidos continuam na loja Mercos, em
 nvm use            # Node 22, fixado em .nvmrc
 npm install
 cp .env.example .env   # preencha os valores locais
-docker compose up -d   # MySQL local
+docker compose up -d   # MariaDB local (mesma versão da Hostinger)
 npm run dev            # http://localhost:4321
 ```
 

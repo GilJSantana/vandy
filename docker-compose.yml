@@ -1,0 +1,23 @@
+# Banco local na mesma versão da Hostinger (hPanel: 11.8.9-MariaDB).
+# Valores vêm do .env (veja .env.example).
+services:
+  banco:
+    image: mariadb:11.8.9
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${MARIADB_DATABASE:?defina no .env}
+      MARIADB_USER: ${MARIADB_USER:?defina no .env}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD:?defina no .env}
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?defina no .env}
+    ports:
+      - '127.0.0.1:3306:3306'
+    volumes:
+      - dados-banco:/var/lib/mysql
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dados-banco:
