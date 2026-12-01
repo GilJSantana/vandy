@@ -18,7 +18,7 @@ técnico pelo canal privado combinado com a Vandy, com passos para reproduzir.
 | Dependências | Lockfile, Dependabot, `npm audit`, CodeQL |
 | Deploy | Produção só a partir da branch protegida `producao`, com aprovação manual |
 | Contas | Dois fatores no GitHub, no hPanel e na Mercos |
-| Backups | Dump diário do MySQL além do backup da Hostinger; restauração testada mensalmente |
+| Backups | Dump diário do MariaDB além do backup da Hostinger; restauração testada mensalmente |
 | Logs | Sem dados pessoais; erros com o ID do lead |
 
 ## LGPD

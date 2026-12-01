@@ -11,7 +11,7 @@ cria-se outro que o substitui, e o antigo passa a "Substituído por ADR NNNN".
 | [0003](0003-catalogo-permanece-na-mercos.md) | Catálogo permanece na Mercos, sem integração por API | Aceito |
 | [0004](0004-loja-no-subdominio-pedidos.md) | Loja em `pedidos.vandy.com.br`, sem redirecionamento `/pedidos` | Aceito |
 | [0005](0005-portas-e-adaptadores.md) | Arquitetura de portas e adaptadores | Aceito |
-| [0006](0006-mysql-drizzle-migracoes.md) | MySQL com Drizzle; migrações na inicialização | Aceito |
+| [0006](0006-mysql-drizzle-migracoes.md) | MariaDB com Drizzle; migrações na inicialização | Aceito |
 | [0007](0007-deploy-por-branch-e-promocao.md) | Deploy por branch com promoção manual para produção | Aceito |
 | [0008](0008-destinatario-de-avisos-em-variavel.md) | Destinatário dos avisos em variável de ambiente, sem painel | Aceito |
 | [0009](0009-retencao-de-leads-12-meses.md) | Retenção de leads não convertidos por 12 meses | Aceito |

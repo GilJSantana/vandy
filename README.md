@@ -13,7 +13,7 @@ O catálogo, os preços e os pedidos continuam na loja Mercos, em
 | --- | --- |
 | Site | Astro + TypeScript (páginas estáticas, uma rota no servidor) |
 | Formulário | Rota `/api/leads` (Astro com adaptador Node) |
-| Banco | MySQL da Hostinger, Drizzle ORM e Drizzle Kit |
+| Banco | MariaDB 11.8 da Hostinger, Drizzle ORM e Drizzle Kit |
 | Validação | Zod |
 | Anti-robô | Cloudflare Turnstile |
 | Testes | Vitest (unidade e integração), Playwright (e2e) |

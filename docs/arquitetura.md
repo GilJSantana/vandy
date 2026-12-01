@@ -31,7 +31,7 @@ flowchart LR
 flowchart TB
     subgraph hostinger["Hostinger (hPanel)"]
         app["Aplicação Node.js<br/>Astro: páginas estáticas + rota /api/leads"]
-        db[("MySQL<br/>leads, consentimentos, limite_envios")]
+        db[("MariaDB 11.8<br/>leads, consentimentos, limite_envios")]
         smtp["E-mail do domínio<br/>SPF, DKIM, DMARC"]
     end
     subgraph github["GitHub"]
@@ -52,7 +52,7 @@ flowchart TB
 | Contêiner | Responsabilidade | Tecnologia |
 | --- | --- | --- |
 | Aplicação | Servir as páginas e receber o formulário | Astro, adaptador Node, Node 22 |
-| Banco | Guardar leads, aceites LGPD e controle de envios | MySQL da Hostinger, Drizzle |
+| Banco | Guardar leads, aceites LGPD e controle de envios | MariaDB 11.8 da Hostinger, Drizzle (dialeto `mysql`) |
 | E-mail | Avisar a Vandy de cada lead | SMTP da Hostinger |
 | Turnstile | Diferenciar pessoa de robô sem captcha visual | Cloudflare |
 | Loja Mercos | Catálogo, preços e pedidos | Fora do escopo; só recebe links |
@@ -103,7 +103,7 @@ A ligação entre portas e adaptadores acontece só em `src/composicao.ts`.
 | Tipo | Local | Ferramenta | O que cobre |
 | --- | --- | --- | --- |
 | Unidade | Ao lado do código (`*.test.ts`) | Vitest | Domínio e casos de uso, com adaptadores de `adaptadores/em-memoria/` |
-| Integração | `tests/integracao/` | Vitest | Adaptadores reais (MySQL local, SMTP de teste) e a rota `/api/leads` |
+| Integração | `tests/integracao/` | Vitest | Adaptadores reais (MariaDB local, SMTP de teste) e a rota `/api/leads` |
 | E2E | `tests/e2e/` | Playwright | Fluxos no navegador sobre o build |
 
 ## 4. Fluxo do formulário
@@ -113,7 +113,7 @@ sequenceDiagram
     participant V as Visitante
     participant R as /api/leads
     participant T as Turnstile
-    participant DB as MySQL
+    participant DB as MariaDB
     participant E as E-mail
 
     V->>R: POST (dados + token Turnstile)
@@ -165,7 +165,7 @@ Rollback: reapontar `producao` para a tag anterior.
 
 | Variável | Uso |
 | --- | --- |
-| `DATABASE_URL` | Conexão MySQL |
+| `DATABASE_URL` | Conexão com o MariaDB (formato `mysql://`) |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Envio dos avisos |
 | `LEADS_AVISO_PARA` | Destinatários dos avisos, separados por vírgula |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Anti-robô |
