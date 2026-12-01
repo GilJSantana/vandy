@@ -98,6 +98,14 @@ flowchart LR
 
 A ligação entre portas e adaptadores acontece só em `src/composicao.ts`.
 
+### Onde ficam os testes
+
+| Tipo | Local | Ferramenta | O que cobre |
+| --- | --- | --- | --- |
+| Unidade | Ao lado do código (`*.test.ts`) | Vitest | Domínio e casos de uso, com adaptadores de `adaptadores/em-memoria/` |
+| Integração | `tests/integracao/` | Vitest | Adaptadores reais (MySQL local, SMTP de teste) e a rota `/api/leads` |
+| E2E | `tests/e2e/` | Playwright | Fluxos no navegador sobre o build |
+
 ## 4. Fluxo do formulário
 
 ```mermaid
