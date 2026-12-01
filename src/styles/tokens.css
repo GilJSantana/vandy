@@ -1,0 +1,63 @@
+/* Tokens da identidade visual. Fonte: docs/identidade-visual.md. */
+:root {
+  /* Cores */
+  --cor-fundo: #0a0a0a;
+  --cor-superficie: #16191f;
+  --cor-borda: #252a34;
+  --cor-aco: #8d99ae;
+  --cor-texto: #ffffff;
+  --cor-acao: #e89d0c;
+  --cor-acao-hover: #f5ae1b;
+
+  /* Fontes */
+  --fonte-display: 'Roboto', system-ui, sans-serif;
+  --fonte-texto: 'Inter', system-ui, sans-serif;
+  --fonte-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Escala de tipos (H1 vai de 36px no celular a 58px no desktop) */
+  --tamanho-h1: clamp(2.25rem, 1.5rem + 3.5vw, 3.625rem);
+  --altura-linha-h1: 1.04;
+  --tamanho-h2: 2.75rem;
+  --altura-linha-h2: 1.1;
+  --tamanho-h3: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+  --tamanho-corpo: 0.9375rem;
+  --tamanho-corpo-grande: 1.1875rem;
+  --altura-linha-corpo: 1.55;
+  --tamanho-rotulo: 0.75rem;
+  --tamanho-rotulo-pequeno: 0.6875rem;
+  --espacamento-rotulo: 1px;
+  --espacamento-rotulo-largo: 2px;
+
+  /* Espaços */
+  --espaco-1: 10px;
+  --espaco-2: 14px;
+  --espaco-3: 18px;
+  --espaco-4: 20px;
+  --espaco-5: 24px;
+  --espaco-6: 32px;
+  --espaco-7: 44px;
+  --espaco-8: 56px;
+
+  /* Layout */
+  --largura-container: 1200px;
+  --margem-container: 32px;
+  --espaco-secao: 104px;
+
+  /* Forma */
+  --raio-botao: 10px;
+  --raio-card: 14px;
+  --raio-bloco: 18px;
+  --raio-selo: 999px;
+  --borda: 1px solid var(--cor-borda);
+
+  /* Acessibilidade */
+  --altura-clicavel: 44px;
+  --altura-campo: 48px;
+  --foco: 2px solid var(--cor-acao);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --espaco-secao: 64px;
+  }
+}

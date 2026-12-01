@@ -1,0 +1,36 @@
+---
+interface Props {
+  largura: number;
+}
+const { largura } = Astro.props;
+---
+
+<svg
+  width={largura}
+  height={Math.round((largura * 110) / 372)}
+  viewBox="0 0 372 110"
+  fill="none"
+  aria-hidden="true"
+>
+  <path class="destaque" d="M10 22H31L51 57L40.5 75L10 22Z"></path>
+  <path d="M44 22H63L76 45L89 22H109L73.5 84C70.5 89 65 92 59.5 92C54 92 48.5 89 45.5 84L37 69.5L47.5 51.5L59.5 72.5L68 57.5L44 22Z"></path>
+  <path d="M124 62C124 55.5 129 51 136 51H168V47C168 43.5 165.5 41.5 161.5 41.5H127V33.5H163C172 33.5 178 39 178 47.5V77H136C129 77 124 72.5 124 66V62ZM134 64.5C134 67.5 136 69.2 139.5 69.2H168V58.5H139.5C136 58.5 134 60.2 134 63.2V64.5Z"></path>
+  <path d="M189 33.5H228C237 33.5 243 39 243 47.5V77H233V48.5C233 44 230.5 41.5 225.5 41.5H199V77H189V33.5Z"></path>
+  <path d="M254 33.5H292C302 33.5 309 40 309 49.5V61C309 70.5 302 77 292 77H254V33.5ZM264 41.5V69H290.5C295.5 69 299 65.8 299 60.5V50C299 44.7 295.5 41.5 290.5 41.5H264Z"></path>
+  <path
+    class="destaque"
+    d="M313 33.5H325L341.5 53.5L358 33.5H370L346.5 61.5V77H336.5V61.5L313 33.5Z"
+  ></path>
+</svg>
+
+<style>
+  svg {
+    flex: none;
+  }
+  path {
+    fill: var(--cor-texto);
+  }
+  .destaque {
+    fill: var(--cor-acao);
+  }
+</style>
