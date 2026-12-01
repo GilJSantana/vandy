@@ -1,0 +1,267 @@
+---
+import { getEntry } from 'astro:content';
+import Logo from '../components/Logo.astro';
+import { URL_LOJA } from '../config';
+import '../styles/tokens.css';
+
+interface Props {
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+const texto = (await getEntry('geral', 'layout'))?.data;
+if (!texto) throw new Error('Conteúdo "geral/layout" não encontrado em src/content/geral.yaml');
+const ano = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Roboto:wght@700;800;900&display=swap"
+    />
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">
+      {texto.pularParaConteudo}
+    </a>
+
+    <header class="cabecalho">
+      <div class="container cabecalho__linha">
+        <a class="marca" href="/" aria-label={texto.rotuloInicio}>
+          <Logo largura={140} />
+          <span class="marca__subtitulo" aria-hidden="true">
+            {texto.subtituloMarca[0]}
+            <br />
+            {texto.subtituloMarca[1]}
+          </span>
+        </a>
+        <nav class="navegacao" aria-label="Principal">
+          {texto.navegacao.map((item) => (
+            <a href={item.href}>{item.texto}</a>
+          ))}
+        </nav>
+        <div class="acoes">
+          <a class="botao botao--secundario" href={URL_LOJA}>
+            {texto.botaoCliente}
+          </a>
+          <a class="botao botao--primario" href={texto.botaoRevender.href}>
+            {texto.botaoRevender.texto}
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape__linha">
+        <div class="rodape__marca">
+          <Logo largura={112} />
+          <span>{texto.rodape.descricao}</span>
+        </div>
+        <nav class="rodape__navegacao" aria-label="Rodapé">
+          {texto.rodape.navegacao.map((item) => (
+            <a href={item.href}>{item.texto}</a>
+          ))}
+          <a href={URL_LOJA}>{texto.rodape.textoLoja}</a>
+        </nav>
+      </div>
+      <p class="container rodape__direitos">
+        © {ano} {texto.rodape.direitos}
+      </p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: var(--tamanho-corpo);
+    line-height: var(--altura-linha-corpo);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  main {
+    flex: 1;
+  }
+  a {
+    color: var(--cor-acao);
+  }
+  a:hover {
+    color: var(--cor-acao-hover);
+  }
+  :focus-visible {
+    outline: var(--foco);
+    outline-offset: 2px;
+  }
+  main:focus {
+    outline: none;
+  }
+  .container {
+    max-width: var(--largura-container);
+    margin-inline: auto;
+    padding-inline: var(--margem-container);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+
+<style>
+  .pular {
+    position: absolute;
+    left: var(--espaco-1);
+    top: -100px;
+    padding: var(--espaco-1) var(--espaco-3);
+    background: var(--cor-acao);
+    color: var(--cor-fundo);
+    border-radius: var(--raio-botao);
+    z-index: 1;
+  }
+  .pular:focus {
+    top: var(--espaco-1);
+  }
+
+  .cabecalho {
+    border-bottom: var(--borda);
+  }
+  .cabecalho__linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-2);
+    padding-block: var(--espaco-3);
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-1);
+    text-decoration: none;
+  }
+  .marca__subtitulo {
+    border-left: var(--borda);
+    padding-left: var(--espaco-1);
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo-pequeno);
+    letter-spacing: var(--espacamento-rotulo-largo);
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--cor-aco);
+  }
+
+  .navegacao,
+  .rodape__navegacao {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--espaco-5);
+  }
+  .navegacao a,
+  .rodape__navegacao a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-clicavel);
+    color: var(--cor-aco);
+    text-decoration: none;
+  }
+  .navegacao a:hover,
+  .rodape__navegacao a:hover {
+    color: var(--cor-texto);
+  }
+  /* Logo e ações dividem a primeira linha; a navegação ocupa a segunda.
+     Numa linha só, os três somam ~1200px e o container tem 1136px. */
+  .navegacao {
+    order: 3;
+    flex-basis: 100%;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .acoes {
+    order: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-1);
+  }
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-clicavel);
+    padding-inline: var(--espaco-3);
+    border-radius: var(--raio-botao);
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo);
+    font-weight: 700;
+    letter-spacing: var(--espacamento-rotulo);
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .botao--secundario {
+    border: var(--borda);
+    color: var(--cor-texto);
+  }
+  .botao--secundario:hover {
+    border-color: var(--cor-aco);
+    color: var(--cor-texto);
+  }
+  .botao--primario {
+    background: var(--cor-acao);
+    color: var(--cor-fundo);
+  }
+  .botao--primario:hover {
+    background: var(--cor-acao-hover);
+    color: var(--cor-fundo);
+  }
+
+  .rodape {
+    border-top: var(--borda);
+    padding-block: var(--espaco-7);
+    color: var(--cor-aco);
+  }
+  .rodape__linha {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-5);
+  }
+  .rodape__marca {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    font-size: 0.8125rem;
+  }
+  .rodape__navegacao {
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo);
+  }
+  .rodape__direitos {
+    margin-block: var(--espaco-5) 0;
+    font-size: var(--tamanho-rotulo);
+  }
+</style>

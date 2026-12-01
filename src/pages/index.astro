@@ -1,13 +1,10 @@
 ---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const nomeSite = (await getEntry('geral', 'layout'))?.data.nomeSite ?? '';
 ---
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Vandy Representações</title>
-  </head>
-  <body>
-    <h1>Vandy Representações</h1>
-  </body>
-</html>
+<Base titulo={nomeSite}>
+  <h1 class="container">{nomeSite}</h1>
+</Base>

@@ -1,0 +1,23 @@
+# Textos do cabeçalho e do rodapé. Links para a loja usam URL_LOJA (src/config.ts).
+layout:
+  nomeSite: Vandy Representações
+  rotuloInicio: Vandy Representações, início
+  subtituloMarca: [Representações, Comerciais]
+  pularParaConteudo: Pular para o conteúdo
+  navegacao:
+    - { texto: Quem atendemos, href: '/#segmentos' }
+    - { texto: Monte seu mix, href: '/#mix' }
+    - { texto: Marcas, href: '/#marcas' }
+    - { texto: Onde atendemos, href: '/#regioes' }
+    - { texto: Para indústrias, href: '/#industrias' }
+  botaoCliente: Já sou cliente
+  botaoRevender: { texto: Quero revender, href: '/#contato' }
+  rodape:
+    descricao: Vandy Representações Comerciais · Estado de São Paulo
+    navegacao:
+      - { texto: Quem atendemos, href: '/#segmentos' }
+      - { texto: Marcas, href: '/#marcas' }
+      - { texto: Onde atendemos, href: '/#regioes' }
+      - { texto: Para indústrias, href: '/#industrias' }
+    textoLoja: Portal de pedidos
+    direitos: Vandy Representações Comerciais. Marcas citadas pertencem aos seus titulares.
