@@ -37,8 +37,8 @@ Escala de referência (desktop): H1 58px/1.04, H2 44px/1.1, H3 20–26px,
 corpo 15–19px/1.5–1.6, rótulos 11–12px com espaçamento de 1–2px.
 Em telas pequenas, H1 cai para cerca de 36px.
 
-Fontes carregadas com `font-display: swap`; avaliar hospedar localmente
-(melhora desempenho e simplifica a CSP).
+Fontes hospedadas no próprio site com os pacotes `@fontsource`, com
+`font-display: swap`. Nenhuma chamada ao Google Fonts (desempenho, CSP e LGPD).
 
 ## Espaçamento e forma
 

@@ -2,6 +2,15 @@
 import { getEntry } from 'astro:content';
 import Logo from '../components/Logo.astro';
 import { URL_LOJA } from '../config';
+import '@fontsource/roboto/700.css';
+import '@fontsource/roboto/800.css';
+import '@fontsource/roboto/900.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/700.css';
 import '../styles/tokens.css';
 
 interface Props {
@@ -20,12 +29,6 @@ const ano = new Date().getFullYear();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Roboto:wght@700;800;900&display=swap"
-    />
   </head>
   <body>
     <a class="pular" href="#conteudo">
