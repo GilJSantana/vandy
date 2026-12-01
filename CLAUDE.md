@@ -27,14 +27,17 @@ src/casos-de-uso/  orquestra domínio + portas
 src/portas/        interfaces (RepositorioLeads, Notificador, VerificadorAntiRobo)
 src/adaptadores/   implementações (drizzle/, smtp/, turnstile/, em-memoria/)
 src/pages/         páginas Astro e api/leads.ts (entrada)
-src/content/       textos em Markdown com schema Zod
+src/content/       textos em Markdown ou YAML com schema Zod
 src/composicao.ts  ÚNICO lugar que liga portas a adaptadores
+tests/             integração (tests/integracao/) e e2e (tests/e2e/)
 ```
 
 Regras:
 - O domínio não importa Astro, Drizzle, Zod de entrada HTTP nem nada de `adaptadores/`.
 - Casos de uso recebem portas por parâmetro; nunca instanciam adaptadores.
 - Rotas e páginas chamam casos de uso; não acessam o banco direto.
+- Teste de unidade fica ao lado do código (`registrar-lead.test.ts` junto de
+  `registrar-lead.ts`). `tests/` só recebe testes de integração e e2e.
 
 ## Como trabalhar
 
