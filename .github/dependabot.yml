@@ -1,0 +1,10 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # @astrojs/check só aceita TypeScript 5 ou 6. Ver "Dependências" no README.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
