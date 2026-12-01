@@ -1,0 +1,5 @@
+{
+  "*": "secretlint",
+  "*.{ts,astro,js,mjs}": ["eslint --fix", "prettier --write"],
+  "*.json": "prettier --write"
+}
