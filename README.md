@@ -35,12 +35,20 @@ Comandos principais (definidos no `package.json` no sprint 0):
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | Servidor local do Astro |
-| `npm run check` | `astro check` + ESLint |
+| `npm run check` | `astro check` + ESLint + Prettier |
 | `npm test` | Vitest |
 | `npm run test:e2e` | Playwright |
 | `npm run build` | Build de produção |
 | `npm run db:generate` | Gera migração a partir do schema |
 | `npm run db:migrate` | Aplica migrações |
+
+## Dependências
+
+O Dependabot abre PRs semanais para as dependências npm, exceto atualizações
+major do `typescript`. O projeto está fixado no TypeScript 6 porque o
+`@astrojs/check` (usado no `npm run check` e no CI) só aceita TypeScript 5 ou 6.
+Quando ele passar a aceitar a versão 7, remova a regra `ignore` de
+`.github/dependabot.yml` e atualize o `typescript`.
 
 ## Documentação
 
