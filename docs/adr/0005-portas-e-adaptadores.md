@@ -19,7 +19,7 @@ apenas em `src/composicao.ts`.
 | --- | --- |
 | S | A rota só recebe e responde; validar, gravar e avisar são peças separadas |
 | O | Marca nova é um arquivo Markdown novo, sem mudar código |
-| L | `RepositorioLeadsEmMemoria` substitui o MySQL nos testes |
+| L | `RepositorioLeadsEmMemoria` substitui o MariaDB nos testes |
 | I | Quem só grava leads não recebe métodos de consulta ou exclusão |
 | D | Casos de uso dependem de interfaces; a composição escolhe a implementação |
 
