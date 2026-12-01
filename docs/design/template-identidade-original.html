@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANDY // Representações Comerciais — Força de Expansão B2B</title>
+  
+  <!-- Google Fonts: Syne (Display impactante), Inter (Leitura limpa), JetBrains Mono (Dados e código técnico) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Configuração Customizada do Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            vandy: {
+              black: '#0A0A0A',
+              surface: '#16191F',
+              card: '#16191F',
+              border: '#252A34',
+              steel: '#8D99AE',
+              orange: '#E89D0C',
+              orangeHover: '#F5AE1B',
+              gray: '#8D99AE',
+            }
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            'neon-orange': '0 0 25px rgba(232, 157, 12, 0.35)',
+            'steel-glow': '0 0 25px rgba(141, 153, 174, 0.2)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos Base e Grid Técnico de Fundo */
+    body {
+      background-color: #0A0A0A;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-tech-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(141, 153, 174, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(141, 153, 174, 0.04) 1px, transparent 1px);
+    }
+
+    /* Gradientes e Textos com Destaque (Laranja Âmbar Oficial + Aço Escovado) */
+    .text-gradient-rebel {
+      background: linear-gradient(135deg, #E89D0C 0%, #F5AE1B 55%, #8D99AE 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Efeito Glow nos Cards Interativos */
+    .pilar-card {
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .pilar-card:hover {
+      transform: translateY(-6px);
+    }
+    .pilar-card.orange-glow:hover {
+      border-color: #E89D0C;
+      box-shadow: 0 12px 35px -10px rgba(232, 157, 12, 0.3);
+    }
+    .pilar-card.steel-glow:hover {
+      border-color: #8D99AE;
+      box-shadow: 0 12px 35px -10px rgba(141, 153, 174, 0.25);
+    }
+
+    /* Animação Sutil de Pulso nos Gráficos */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.75; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    .animate-pulse-slow {
+      animation: pulseGlow 4s infinite ease-in-out;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252A34;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E89D0C;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-vandy-black text-white antialiased selection:bg-vandy-orange selection:text-vandy-black">
+
+  <!-- Toast / Notificação Flutuante (Sem alert()) -->
+  <div id="toast-notification" class="fixed top-24 right-5 z-50 transform translate-x-[150%] transition-transform duration-300 bg-vandy-surface border border-vandy-orange text-white px-4 py-3 rounded-lg shadow-neon-orange flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-vandy-orange animate-ping"></span>
+    <span id="toast-message" class="font-mono text-xs sm:text-sm">Código copiado!</span>
+  </div>
+
+  <!-- =====================================================================
+       1. NAVBAR FIXA COM GLASSMORPHISM ESCURO
+  ====================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-vandy-black/85 backdrop-blur-xl border-b border-vandy-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logotipo Oficial VANDY® Vetorizado -->
+      <a href="#" class="flex items-center gap-3 group" aria-label="Vandy Representações Comerciais">
+        <svg class="h-10 sm:h-11 w-auto transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 380 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Símbolo Geométrico V Duplo -->
+          <!-- Asa Esquerda em Laranja Âmbar Oficial -->
+          <path d="M10 22H31L51 57L40.5 75L10 22Z" fill="#E89D0C"/>
+          <!-- Corpo Principal do V/Y em Branco Puro -->
+          <path d="M44 22H63L76 45L89 22H109L73.5 84C70.5 89 65 92 59.5 92C54 92 48.5 89 45.5 84L37 69.5L47.5 51.5L59.5 72.5L68 57.5L44 22Z" fill="#FFFFFF"/>
+          
+          <!-- Tipografia Geométrica Estendida 'andy' -->
+          <!-- Letra 'a' -->
+          <path d="M124 62C124 55.5 129 51 136 51H168V47C168 43.5 165.5 41.5 161.5 41.5H127V33.5H163C172 33.5 178 39 178 47.5V77H136C129 77 124 72.5 124 66V62ZM134 64.5C134 67.5 136 69.2 139.5 69.2H168V58.5H139.5C136 58.5 134 60.2 134 63.2V64.5Z" fill="#FFFFFF"/>
+          <!-- Letra 'n' -->
+          <path d="M189 33.5H228C237 33.5 243 39 243 47.5V77H233V48.5C233 44 230.5 41.5 225.5 41.5H199V77H189V33.5Z" fill="#FFFFFF"/>
+          <!-- Letra 'D' -->
+          <path d="M254 33.5H292C302 33.5 309 40 309 49.5V61C309 70.5 302 77 292 77H254V33.5ZM264 41.5V69H290.5C295.5 69 299 65.8 299 60.5V50C299 44.7 295.5 41.5 290.5 41.5H264Z" fill="#FFFFFF"/>
+          <!-- Letra 'Y' Final em Laranja Âmbar Oficial -->
+          <path d="M313 33.5H325L341.5 53.5L358 33.5H370L346.5 61.5V77H336.5V61.5L313 33.5Z" fill="#E89D0C"/>
+          
+          <!-- Símbolo de Marca Registrada ® -->
+          <circle cx="371" cy="27" r="6.5" stroke="#FFFFFF" stroke-width="1.3"/>
+          <text x="371" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="8">R</text>
+        </svg>
+        <span class="hidden xl:inline-block border-l border-vandy-border pl-3 font-mono text-[10px] tracking-[0.2em] text-vandy-steel uppercase">
+          Representações<br/>Comerciais
+        </span>
+      </a>
+
+      <!-- Links de Navegação (Desktop) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-vandy-steel">
+        <a href="#ruptura" class="hover:text-white transition-colors">O Que Desafiamos</a>
+        <a href="#pilares" class="hover:text-white transition-colors">Pilares de Ataque</a>
+        <a href="#simulador" class="hover:text-vandy-orange transition-colors flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-vandy-steel"></span>
+          Simulador B2B
+        </a>
+        <a href="#contato" class="hover:text-white transition-colors">Contato</a>
+      </nav>
+
+      <!-- Botão CTA de Alto Contraste + Menu Mobile -->
+      <div class="flex items-center gap-3">
+        <a href="#contato" class="hidden sm:inline-flex items-center gap-2 bg-vandy-orange hover:bg-vandy-orangeHover text-vandy-black font-mono font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-lg shadow-neon-orange transition-all active:scale-95">
+          <span>Romper o Padrão</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+
+        <!-- Botão Mobile -->
+        <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-lg bg-vandy-surface border border-vandy-border text-white hover:border-vandy-orange">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-vandy-surface border-b border-vandy-border px-4 pt-3 pb-6 space-y-3">
+      <a href="#ruptura" class="block py-2 text-base font-medium text-vandy-steel hover:text-white">O Que Desafiamos</a>
+      <a href="#pilares" class="block py-2 text-base font-medium text-vandy-steel hover:text-white">Pilares de Ataque</a>
+      <a href="#simulador" class="block py-2 text-base font-medium text-vandy-orange">Simulador de Expansão</a>
+      <a href="#contato" class="block w-full text-center bg-vandy-orange text-vandy-black font-mono font-bold text-xs uppercase tracking-wider py-3.5 rounded-lg mt-2">
+        Romper o Padrão
+      </a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION DISRUPTIVA
+  ====================================================================== -->
+  <section class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-tech-grid overflow-hidden">
+    <!-- Brilhos Ambientais (Aço Escovado + Laranja Âmbar) -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-vandy-steel/15 rounded-full blur-[130px]"></div>
+    <div class="pointer-events-none absolute top-1/3 -right-24 w-[28rem] h-[28rem] bg-vandy-orange/20 rounded-full blur-[140px]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Coluna Esquerda: Copywriting Desafiante -->
+        <div class="lg:col-span-7 space-y-7">
+          <!-- Badge Superior em Cinza Metálico / Aço -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-vandy-surface border border-vandy-border text-vandy-steel">
+            <span class="w-2 h-2 rounded-full bg-vandy-orange animate-pulse"></span>
+            <span class="font-mono text-xs font-bold tracking-widest uppercase">Representação Comercial Sem Burocracia</span>
+          </div>
+
+          <!-- Headline Gigante -->
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] tracking-tight text-white">
+            NÃO SOMOS APENAS INTERMEDIÁRIOS. SOMOS A <span class="text-gradient-rebel">FORÇA DE EXPANSÃO</span> DA SUA MARCA.
+          </h1>
+
+          <!-- Subtítulo Direto -->
+          <p class="text-base sm:text-lg text-vandy-steel max-w-2xl leading-relaxed">
+            Aposentamos o modelo passivo de "tirar pedidos". Conectamos indústrias e marcas de alta performance aos melhores canais B2B com <strong class="text-white font-semibold">inteligência de dados, prospecção ativa e execução agressiva</strong> no ponto de venda.
+          </p>
+
+          <!-- Botões de Ação -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#contato" class="inline-flex items-center justify-center gap-3 bg-vandy-orange hover:bg-vandy-orangeHover text-vandy-black font-mono font-bold text-sm uppercase tracking-wider px-7 py-4 rounded-xl shadow-neon-orange transition-all hover:-translate-y-0.5">
+              <span>Acelerar Minhas Vendas</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+
+            <a href="#simulador" class="inline-flex items-center justify-center gap-2.5 bg-vandy-surface hover:bg-vandy-border/60 text-white border-2 border-vandy-border hover:border-vandy-steel font-mono font-bold text-sm uppercase tracking-wider px-7 py-4 rounded-xl transition-all">
+              <span>Simular Expansão</span>
+            </a>
+          </div>
+
+          <!-- Micro-tags de Posicionamento -->
+          <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-vandy-steel">
+            <span class="flex items-center gap-1.5"><span class="text-vandy-orange">■</span> PROSPECÇÃO ATIVA B2B</span>
+            <span class="flex items-center gap-1.5"><span class="text-vandy-steel">■</span> GESTÃO DE SELL-OUT</span>
+            <span class="flex items-center gap-1.5"><span class="text-vandy-orange">■</span> ABERTURA DE KEY ACCOUNTS</span>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Elemento Visual Geométrico/Abstrato de Crescimento & Conexão B2B -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-vandy-surface/95 border border-vandy-border rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-md">
+            <!-- Header do Painel Técnico -->
+            <div class="flex items-center justify-between border-b border-vandy-border pb-4 mb-6">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-vandy-orange"></span>
+                <span class="w-3 h-3 rounded-full bg-vandy-steel"></span>
+                <span class="w-3 h-3 rounded-full bg-vandy-border"></span>
+              </div>
+              <span class="font-mono text-[11px] text-vandy-steel uppercase tracking-widest">VANDY_ENGINE // LIVE METRICS</span>
+            </div>
+
+            <!-- SVG Geométrico Abstrato de Alta Performance -->
+            <div class="relative w-full aspect-[4/3] bg-vandy-black rounded-xl border border-vandy-border p-4 overflow-hidden flex items-center justify-center">
+              <svg viewBox="0 0 400 280" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Linhas de Grade Internas -->
+                <line x1="20" y1="230" x2="380" y2="230" stroke="#252A34" stroke-width="1.5"/>
+                <line x1="20" y1="175" x2="380" y2="175" stroke="#252A34" stroke-dasharray="4 4"/>
+                <line x1="20" y1="120" x2="380" y2="120" stroke="#252A34" stroke-dasharray="4 4"/>
+                <line x1="20" y1="65" x2="380" y2="65" stroke="#252A34" stroke-dasharray="4 4"/>
+
+                <!-- Linha Tradicional Estagnada (Cinza Escuro) -->
+                <path d="M30 215 L110 208 L190 212 L270 202 L365 198" stroke="#475569" stroke-width="2.5" stroke-dasharray="6 6"/>
+                <text x="275" y="190" fill="#8D99AE" font-family="JetBrains Mono" font-size="10">MODELO ANTIGO</text>
+
+                <!-- Área Sob a Curva Vandy (Laranja Âmbar + Aço) -->
+                <defs>
+                  <linearGradient id="vandyAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#E89D0C" stop-opacity="0.35"/>
+                    <stop offset="65%" stop-color="#8D99AE" stop-opacity="0.12"/>
+                    <stop offset="100%" stop-color="#0A0A0A" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="vandyLineGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#8D99AE"/>
+                    <stop offset="45%" stop-color="#E89D0C"/>
+                    <stop offset="100%" stop-color="#F5AE1B"/>
+                  </linearGradient>
+                </defs>
+
+                <path d="M30 215 L110 185 L190 140 L270 88 L365 34 L365 230 L30 230 Z" fill="url(#vandyAreaGrad)"/>
+
+                <!-- Curva de Crescimento Acelerado Vandy -->
+                <path d="M30 215 L110 185 L190 140 L270 88 L365 34" stroke="url(#vandyLineGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Nós de Conexão B2B -->
+                <circle cx="30" cy="215" r="5" fill="#8D99AE" stroke="#0A0A0A" stroke-width="2"/>
+                <circle cx="110" cy="185" r="5" fill="#8D99AE" stroke="#0A0A0A" stroke-width="2"/>
+                <circle cx="190" cy="140" r="6" fill="#E89D0C" stroke="#0A0A0A" stroke-width="2"/>
+                <circle cx="270" cy="88" r="6" fill="#E89D0C" stroke="#0A0A0A" stroke-width="2"/>
+                <circle cx="365" cy="34" r="8" fill="#E89D0C" stroke="#FFFFFF" stroke-width="2.5" class="animate-pulse-slow"/>
+
+                <!-- Badge Flutuante dentro do SVG -->
+                <rect x="225" y="22" width="122" height="26" rx="6" fill="#16191F" stroke="#E89D0C" stroke-width="1.2"/>
+                <text x="236" y="39" fill="#FFFFFF" font-family="JetBrains Mono" font-weight="bold" font-size="11">+240% SELL-OUT</text>
+              </svg>
+            </div>
+
+            <!-- Rodapé do Card Técnico -->
+            <div class="grid grid-cols-2 gap-3 mt-5">
+              <div class="bg-vandy-black border border-vandy-border rounded-lg p-3">
+                <span class="block font-mono text-[10px] text-vandy-steel uppercase">Ciclo de Fechamento</span>
+                <span class="font-display font-bold text-lg text-vandy-orange">-42% Tempo</span>
+              </div>
+              <div class="bg-vandy-black border border-vandy-border rounded-lg p-3">
+                <span class="block font-mono text-[10px] text-vandy-steel uppercase">Taxa de Recompra</span>
+                <span class="font-display font-bold text-lg text-white">89.4% Ativa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. BARRA DE MÉTRICAS / PROVA DE IMPACTO
+  ====================================================================== -->
+  <section class="py-12 border-y border-vandy-border bg-vandy-surface/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Métrica 1 -->
+        <div class="reveal bg-vandy-black border border-vandy-border hover:border-vandy-orange/60 rounded-xl p-6 transition-colors">
+          <span class="font-mono text-xs text-vandy-steel uppercase tracking-wider">Volume Movimentado</span>
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-vandy-orange mt-2">+R$ 45M</div>
+          <p class="text-xs text-vandy-steel mt-2">Em negócios fechados e contratos recorrentes B2B.</p>
+        </div>
+
+        <!-- Métrica 2 -->
+        <div class="reveal bg-vandy-black border border-vandy-border hover:border-vandy-steel/60 rounded-xl p-6 transition-colors">
+          <span class="font-mono text-xs text-vandy-steel uppercase tracking-wider">Capilaridade Real</span>
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">+180 PDVs</div>
+          <p class="text-xs text-vandy-steel mt-2">Pontos de venda ativos, compradores e distribuidores.</p>
+        </div>
+
+        <!-- Métrica 3 -->
+        <div class="reveal bg-vandy-black border border-vandy-border hover:border-vandy-orange/60 rounded-xl p-6 transition-colors">
+          <span class="font-mono text-xs text-vandy-steel uppercase tracking-wider">Postura de Campo</span>
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-vandy-orange mt-2">0% Desculpas</div>
+          <p class="text-xs text-vandy-steel mt-2">Transparência radical e relatórios semanais de pipeline.</p>
+        </div>
+
+        <!-- Métrica 4 -->
+        <div class="reveal bg-vandy-black border border-vandy-border hover:border-vandy-steel/60 rounded-xl p-6 transition-colors">
+          <span class="font-mono text-xs text-vandy-steel uppercase tracking-wider">Compromisso de Giro</span>
+          <div class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">100% Sell-Out</div>
+          <p class="text-xs text-vandy-steel mt-2">Não basta colocar na prateleira; fazemos o produto girar.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. SEÇÃO 'O QUE DESAFIAMOS' (TRADICIONAL VS. MÉTODO VANDY)
+  ====================================================================== -->
+  <section id="ruptura" class="py-20 lg:py-28 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Cabeçalho da Seção -->
+      <div class="max-w-3xl mb-14 reveal">
+        <span class="font-mono text-xs font-bold tracking-widest uppercase text-vandy-orange">// RUPTURA DE MERCADO</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-3 leading-tight">
+          O MERCADO B2B CANSOU DE REPRESENTANTES PASSIVOS.
+        </h2>
+        <p class="text-vandy-steel text-base sm:text-lg mt-4">
+          Enquanto o modelo tradicional espera o telefone tocar, a Vandy opera como uma unidade avançada de inteligência e ataque comercial da sua indústria.
+        </p>
+      </div>
+
+      <!-- Comparativo em Duas Colunas Contrastantes -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        
+        <!-- Coluna 1: Representação Tradicional (Apagada / Obsoleta) -->
+        <div class="reveal bg-vandy-surface/50 border border-vandy-border rounded-2xl p-7 sm:p-9 flex flex-col justify-between opacity-85">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-vandy-black border border-vandy-border text-vandy-steel font-mono text-xs uppercase mb-6">
+              <span>✕ Modelo Obsoleto</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-vandy-steel mb-6">Representação Tradicional</h3>
+            
+            <ul class="space-y-4 text-sm sm:text-base text-vandy-steel">
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 font-mono font-bold mt-0.5">[X]</span>
+                <span><strong class="text-zinc-300">Tiradora de pedidos:</strong> Depende exclusivamente da carteira antiga e não abre novos clientes.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 font-mono font-bold mt-0.5">[X]</span>
+                <span><strong class="text-zinc-300">Zero visibilidade de dados:</strong> A indústria não sabe onde estão os gargalos nem o motivo das perdas.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 font-mono font-bold mt-0.5">[X]</span>
+                <span><strong class="text-zinc-300">Abandono pós-venda:</strong> Empurra estoque para o lojista e desaparece até a próxima cobrança.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-zinc-500 font-mono font-bold mt-0.5">[X]</span>
+                <span><strong class="text-zinc-300">Conflito de pastas:</strong> Carrega 20 marcas concorrentes na mesma maleta sem foco real.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-vandy-border font-mono text-xs text-zinc-500">
+            STATUS: ESTAGNAÇÃO E MARGEM CORROÍDA
+          </div>
+        </div>
+
+        <!-- Coluna 2: Método Vandy (Aço Escovado + Destaque Laranja) -->
+        <div class="reveal relative bg-gradient-to-br from-vandy-surface via-vandy-surface to-vandy-border/40 border-2 border-vandy-orange rounded-2xl p-7 sm:p-9 shadow-neon-orange flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-vandy-orange/15 border border-vandy-orange text-vandy-orange font-mono text-xs font-bold uppercase mb-6">
+              <span>⚡ Padrão Desafiante</span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-6">Método Vandy de Expansão</h3>
+            
+            <ul class="space-y-4 text-sm sm:text-base text-zinc-200">
+              <li class="flex items-start gap-3">
+                <span class="text-vandy-orange font-mono font-bold mt-0.5">[✓]</span>
+                <span><strong class="text-white">Prospecção Ativa & Hunter:</strong> Mapeamento cirúrgico de compradores decisores e abertura agressiva de praças.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-vandy-steel font-mono font-bold mt-0.5">[✓]</span>
+                <span><strong class="text-white">Inteligência Comercial & CRM:</strong> Previsibilidade de receita, histórico de giro e feedback direto do mercado.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-vandy-orange font-mono font-bold mt-0.5">[✓]</span>
+                <span><strong class="text-white">Obsessão por Sell-Out:</strong> Treinamento de equipe do lojista, ações de giro e reposição programada.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-vandy-steel font-mono font-bold mt-0.5">[✓]</span>
+                <span><strong class="text-white">Portfólio Sinérgico:</strong> Representamos marcas complementares, potencializando cada visita comercial.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-vandy-border flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-vandy-orange">STATUS: ESCALA PREVISÍVEL</span>
+            <a href="#contato" class="font-mono text-xs underline text-white hover:text-vandy-orange transition-colors">Quero esse modelo →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. PILARES DE ATUAÇÃO (CARDS INTERATIVOS COM GLOW NO HOVER)
+  ====================================================================== -->
+  <section id="pilares" class="py-20 lg:py-28 bg-vandy-surface/40 border-t border-vandy-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+        <div>
+          <span class="font-mono text-xs font-bold tracking-widest uppercase text-vandy-steel">// FRENTES DE EXECUÇÃO</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-3">
+            NOSSOS PILARES DE ATAQUE
+          </h2>
+        </div>
+        <p class="text-vandy-steel max-w-md text-sm sm:text-base">
+          Quatro engrenagens integradas para transformar sua capacidade produtiva em liderança de gôndola e faturamento recorrente.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        
+        <!-- Pilar 1 -->
+        <div class="reveal pilar-card orange-glow bg-vandy-black border border-vandy-border rounded-2xl p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-xl bg-vandy-orange/15 border border-vandy-orange/40 flex items-center justify-center text-vandy-orange">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <span class="font-mono text-xs text-vandy-steel">01 // EXPANSÃO</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white mb-3">Expansão de Carteira & Novos Canais</h3>
+          <p class="text-vandy-steel text-sm sm:text-base leading-relaxed">
+            Desbravamos regiões subexploradas e abrimos portas em redes varejistas, atacadistas e distribuidores estratégicos com abordagem consultiva e negociação firme.
+          </p>
+        </div>
+
+        <!-- Pilar 2 -->
+        <div class="reveal pilar-card steel-glow bg-vandy-black border border-vandy-border rounded-2xl p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-xl bg-vandy-surface border border-vandy-steel/40 flex items-center justify-center text-vandy-steel">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <span class="font-mono text-xs text-vandy-steel">02 // INTELIGÊNCIA</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white mb-3">Inteligência Comercial & Sell-Out</h3>
+          <p class="text-vandy-steel text-sm sm:text-base leading-relaxed">
+            Monitoramos o giro real na ponta, análise de mix ideal por perfil de loja e leitura competitiva de preços para evitar ruptura de estoque ou mercadoria parada.
+          </p>
+        </div>
+
+        <!-- Pilar 3 -->
+        <div class="reveal pilar-card steel-glow bg-vandy-black border border-vandy-border rounded-2xl p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-xl bg-vandy-surface border border-vandy-steel/40 flex items-center justify-center text-vandy-steel">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <span class="font-mono text-xs text-vandy-steel">03 // KEY ACCOUNTS</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white mb-3">Gestão Estratégica de Contas-Chave</h3>
+          <p class="text-vandy-steel text-sm sm:text-base leading-relaxed">
+            Relacionamento C-Level e com compradores-chave, estruturando acordos comerciais anuais, enxovais de produtos e calendários promocionais de alto retorno.
+          </p>
+        </div>
+
+        <!-- Pilar 4 -->
+        <div class="reveal pilar-card orange-glow bg-vandy-black border border-vandy-border rounded-2xl p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-12 h-12 rounded-xl bg-vandy-orange/15 border border-vandy-orange/40 flex items-center justify-center text-vandy-orange">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+            </div>
+            <span class="font-mono text-xs text-vandy-steel">04 // LANÇAMENTOS</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white mb-3">Lançamento e Posicionamento de Produtos</h3>
+          <p class="text-vandy-steel text-sm sm:text-base leading-relaxed">
+            Introduzimos novas linhas no mercado com velocidade, criando narrativa de valor para o comprador e garantindo visibilidade imediata frente aos concorrentes tradicionais.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. SIMULADOR / DIAGNÓSTICO RÁPIDO DE EXPANSÃO (INTERATIVO EM JS)
+  ====================================================================== -->
+  <section id="simulador" class="py-20 lg:py-28 relative overflow-hidden">
+    <div class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[36rem] h-[36rem] bg-vandy-steel/10 rounded-full blur-[150px]"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="font-mono text-xs font-bold tracking-widest uppercase text-vandy-orange">// DIAGNÓSTICO INTERATIVO</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-3">
+          SIMULE SEU PLANO DE ATAQUE
+        </h2>
+        <p class="text-vandy-steel text-sm sm:text-base mt-3">
+          Selecione o momento atual da sua indústria ou marca para visualizar a estratégia recomendada pela Vandy Representações.
+        </p>
+      </div>
+
+      <!-- Widget Interativo -->
+      <div class="reveal bg-vandy-surface border border-vandy-border rounded-2xl p-6 sm:p-10 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Controles (Esquerda) -->
+          <div class="lg:col-span-6 space-y-6">
+            <!-- Passo 1: Objetivo Principal -->
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-wider text-vandy-steel mb-3">
+                1. Qual o seu objetivo prioritário?
+              </label>
+              <div class="grid grid-cols-1 gap-2.5" id="objetivo-options">
+                <button type="button" data-objetivo="novos_mercados" class="sim-btn-obj active text-left px-4 py-3.5 rounded-xl border border-vandy-orange bg-vandy-orange/15 text-white font-medium text-sm flex items-center justify-between transition-all">
+                  <span>Abrir novos mercados e praças</span>
+                  <span class="font-mono text-xs text-vandy-orange">●</span>
+                </button>
+                <button type="button" data-objetivo="giro_pdv" class="sim-btn-obj text-left px-4 py-3.5 rounded-xl border border-vandy-border bg-vandy-black hover:border-vandy-steel text-vandy-steel font-medium text-sm flex items-center justify-between transition-all">
+                  <span>Aumentar giro e recompra no PDV</span>
+                  <span class="font-mono text-xs opacity-40">○</span>
+                </button>
+                <button type="button" data-objetivo="lancar_linha" class="sim-btn-obj text-left px-4 py-3.5 rounded-xl border border-vandy-border bg-vandy-black hover:border-vandy-steel text-vandy-steel font-medium text-sm flex items-center justify-between transition-all">
+                  <span>Lançar nova linha / quebrar monopólio</span>
+                  <span class="font-mono text-xs opacity-40">○</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Passo 2: Porte da Operação -->
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-wider text-vandy-steel mb-3">
+                2. Porte da sua operação atual:
+              </label>
+              <div class="grid grid-cols-3 gap-2.5" id="porte-options">
+                <button type="button" data-porte="emergente" class="sim-btn-porte px-3 py-3 rounded-xl border border-vandy-border bg-vandy-black text-vandy-steel font-mono text-xs uppercase text-center transition-all">
+                  Emergente
+                </button>
+                <button type="button" data-porte="expansao" class="sim-btn-porte active px-3 py-3 rounded-xl border border-vandy-steel bg-vandy-steel/20 text-white font-mono font-bold text-xs uppercase text-center transition-all">
+                  Em Escala
+                </button>
+                <button type="button" data-porte="consolidada" class="sim-btn-porte px-3 py-3 rounded-xl border border-vandy-border bg-vandy-black text-vandy-steel font-mono text-xs uppercase text-center transition-all">
+                  Indústria Líder
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resultado Dinâmico (Direita) -->
+          <div class="lg:col-span-6 bg-vandy-black border border-vandy-border rounded-xl p-6 flex flex-col justify-between min-h-[310px]">
+            <div>
+              <div class="flex items-center justify-between border-b border-vandy-border pb-3 mb-4">
+                <span class="font-mono text-[11px] text-vandy-steel uppercase tracking-wider">PROTOCOLO RECOMENDADO</span>
+                <span id="sim-prazo" class="font-mono text-xs bg-vandy-orange/20 text-vandy-orange px-2.5 py-0.5 rounded">SPRINT 60 DIAS</span>
+              </div>
+
+              <h3 id="sim-titulo" class="font-display font-bold text-xl sm:text-2xl text-white mb-3">
+                Operação Hunter & Abertura de Contas-Chave
+              </h3>
+
+              <p id="sim-descricao" class="text-sm text-vandy-steel leading-relaxed mb-5">
+                Mapeamento imediato dos 50 maiores compradores da região, apresentação executiva de margem e implantação de enxoval inicial com acompanhamento semanal de sell-out.
+              </p>
+
+              <div class="bg-vandy-surface border border-vandy-border rounded-lg p-3.5 mb-6">
+                <span class="block font-mono text-[10px] text-vandy-steel uppercase">KPI Principal Monitorado</span>
+                <span id="sim-kpi" class="font-mono text-xs sm:text-sm font-bold text-white">Positivação de +25 novos PDVs qualificados no 1º trimestre</span>
+              </div>
+            </div>
+
+            <a href="#contato" id="sim-cta" class="w-full inline-flex items-center justify-center gap-2 bg-vandy-orange hover:bg-vandy-orangeHover text-vandy-black font-mono font-bold text-xs uppercase tracking-wider py-3.5 px-5 rounded-lg shadow-neon-orange transition-all">
+              <span>Agendar Reunião Sobre Este Plano</span>
+              <span>→</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. SEÇÃO DE CONTATO / CTA FINAL DE ALTO IMPACTO
+  ====================================================================== -->
+  <section id="contato" class="py-20 lg:py-28 bg-vandy-surface/70 border-t border-vandy-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Informações Institucionais (Esquerda) -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <span class="font-mono text-xs font-bold tracking-widest uppercase text-vandy-orange">// CONEXÃO DIRETA</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+            PRONTO PARA COLOCAR SUA MARCA NO ATAQUE?
+          </h2>
+          <p class="text-vandy-steel text-base leading-relaxed">
+            Sem reuniões intermináveis ou apresentações genéricas. Preencha os dados da sua operação e fale diretamente com a diretoria comercial da Vandy.
+          </p>
+
+          <div class="space-y-4 pt-4 border-t border-vandy-border font-mono text-sm">
+            <div>
+              <span class="block text-[11px] text-vandy-steel uppercase">E-mail Comercial</span>
+              <a href="mailto:comercial@vandyrepresentacoes.com.br" class="text-white hover:text-vandy-orange transition-colors">comercial@vandyrepresentacoes.com.br</a>
+            </div>
+            <div>
+              <span class="block text-[11px] text-vandy-steel uppercase">Base Operacional</span>
+              <span class="text-white">São Paulo • Atendimento Regional & Nacional B2B</span>
+            </div>
+            <div>
+              <span class="block text-[11px] text-vandy-steel uppercase">Segmentos de Atuação</span>
+              <span class="text-vandy-steel">Indústrias • Bens de Consumo • Varejo Especializado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário Funcional (Direita) -->
+        <div class="lg:col-span-7 reveal">
+          <form id="contact-form" class="bg-vandy-black border border-vandy-border rounded-2xl p-6 sm:p-9 space-y-5 shadow-2xl">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="nome" class="block font-mono text-xs uppercase text-vandy-steel mb-2">Seu Nome *</label>
+                <input type="text" id="nome" required placeholder="Ex: Carlos Mendes" class="w-full bg-vandy-surface border border-vandy-border focus:border-vandy-orange rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors" />
+              </div>
+              <div>
+                <label for="empresa" class="block font-mono text-xs uppercase text-vandy-steel mb-2">Indústria / Marca *</label>
+                <input type="text" id="empresa" required placeholder="Nome da sua empresa" class="w-full bg-vandy-surface border border-vandy-border focus:border-vandy-orange rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="email" class="block font-mono text-xs uppercase text-vandy-steel mb-2">E-mail Corporativo *</label>
+                <input type="email" id="email" required placeholder="voce@suaempresa.com.br" class="w-full bg-vandy-surface border border-vandy-border focus:border-vandy-orange rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors" />
+              </div>
+              <div>
+                <label for="whatsapp" class="block font-mono text-xs uppercase text-vandy-steel mb-2">WhatsApp / Telefone *</label>
+                <input type="tel" id="whatsapp" required placeholder="(11) 99999-9999" class="w-full bg-vandy-surface border border-vandy-border focus:border-vandy-orange rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="mensagem" class="block font-mono text-xs uppercase text-vandy-steel mb-2">Qual desafio comercial precisamos resolver?</label>
+              <textarea id="mensagem" rows="3" placeholder="Conte brevemente sobre seus produtos, regiões alvo ou metas de expansão..." class="w-full bg-vandy-surface border border-vandy-border focus:border-vandy-steel rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-vandy-orange hover:bg-vandy-orangeHover text-vandy-black font-mono font-bold text-sm uppercase tracking-wider py-4 rounded-xl shadow-neon-orange transition-all active:scale-[0.99]">
+              Solicitar Diagnóstico Comercial →
+            </button>
+
+            <!-- Feedback Visual após Envio -->
+            <div id="form-feedback" class="hidden rounded-xl bg-vandy-surface border border-vandy-steel p-4 text-sm text-white">
+              <div class="flex items-center gap-2 font-mono font-bold text-vandy-orange mb-1">
+                <span>✓ SOLICITAÇÃO RECEBIDA PELA EQUIPE VANDY</span>
+              </div>
+              <p class="text-xs text-zinc-200">Nossa inteligência comercial já recebeu seus dados e entrará em contato em até 4 horas úteis para agendar a reunião de alinhamento.</p>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       8. RODAPÉ MINIMALISTA + BRAND KIT PREVIEW (CÓPIA DE HEX COM 1 CLIQUE)
+  ====================================================================== -->
+  <footer class="bg-vandy-black border-t border-vandy-border pt-12 pb-24 sm:pb-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-vandy-border">
+        <div class="space-y-2">
+          <!-- Logotipo Oficial no Rodapé -->
+          <svg class="h-9 w-auto" viewBox="0 0 380 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 22H31L51 57L40.5 75L10 22Z" fill="#E89D0C"/>
+            <path d="M44 22H63L76 45L89 22H109L73.5 84C70.5 89 65 92 59.5 92C54 92 48.5 89 45.5 84L37 69.5L47.5 51.5L59.5 72.5L68 57.5L44 22Z" fill="#FFFFFF"/>
+            <path d="M124 62C124 55.5 129 51 136 51H168V47C168 43.5 165.5 41.5 161.5 41.5H127V33.5H163C172 33.5 178 39 178 47.5V77H136C129 77 124 72.5 124 66V62ZM134 64.5C134 67.5 136 69.2 139.5 69.2H168V58.5H139.5C136 58.5 134 60.2 134 63.2V64.5Z" fill="#FFFFFF"/>
+            <path d="M189 33.5H228C237 33.5 243 39 243 47.5V77H233V48.5C233 44 230.5 41.5 225.5 41.5H199V77H189V33.5Z" fill="#FFFFFF"/>
+            <path d="M254 33.5H292C302 33.5 309 40 309 49.5V61C309 70.5 302 77 292 77H254V33.5ZM264 41.5V69H290.5C295.5 69 299 65.8 299 60.5V50C299 44.7 295.5 41.5 290.5 41.5H264Z" fill="#FFFFFF"/>
+            <path d="M313 33.5H325L341.5 53.5L358 33.5H370L346.5 61.5V77H336.5V61.5L313 33.5Z" fill="#E89D0C"/>
+            <circle cx="371" cy="27" r="6.5" stroke="#FFFFFF" stroke-width="1.3"/>
+            <text x="371" y="30" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="8">R</text>
+          </svg>
+          <p class="text-xs text-vandy-steel">Representações Comerciais • Arquétipo Desafiante: Estratégia, Ruptura e Resultados B2B.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-xs font-mono text-vandy-steel">
+          <a href="#ruptura" class="hover:text-white">O Que Desafiamos</a>
+          <a href="#pilares" class="hover:text-white">Pilares</a>
+          <a href="#simulador" class="hover:text-white">Simulador</a>
+          <a href="#contato" class="hover:text-white">Contato</a>
+        </div>
+      </div>
+
+      <!-- Painel Técnico Brand Kit Preview para Aprovação do Cliente -->
+      <div class="mt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 bg-vandy-surface border border-vandy-border rounded-xl p-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-vandy-orange"></span>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-white">Brand Kit Oficial (60-30-10)</span>
+          <span class="hidden sm:inline font-mono text-xs text-vandy-steel">— Clique para copiar o código HEX:</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Swatch 1: Preto Profundo (60%) -->
+          <button type="button" onclick="copyHex('#0A0A0A', 'Preto Profundo (60%)')" class="group flex items-center gap-2 bg-vandy-black hover:border-white/40 border border-vandy-border px-3 py-1.5 rounded-lg transition-all">
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#0A0A0A] border border-white/30"></span>
+            <span class="font-mono text-xs text-zinc-300 group-hover:text-white">#0A0A0A</span>
+          </button>
+
+          <!-- Swatch 2: Cinza Metálico / Superfície (30%) -->
+          <button type="button" onclick="copyHex('#16191F', 'Cinza Metálico / Superfície (30%)')" class="group flex items-center gap-2 bg-vandy-black hover:border-vandy-steel border border-vandy-border px-3 py-1.5 rounded-lg transition-all">
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#16191F] border border-vandy-steel/50"></span>
+            <span class="font-mono text-xs text-zinc-300 group-hover:text-white">#16191F</span>
+          </button>
+
+          <!-- Swatch 3: Aço Escovado (30%) -->
+          <button type="button" onclick="copyHex('#8D99AE', 'Aço Escovado (30%)')" class="group flex items-center gap-2 bg-vandy-black hover:border-vandy-steel border border-vandy-border px-3 py-1.5 rounded-lg transition-all">
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#8D99AE]"></span>
+            <span class="font-mono text-xs text-zinc-300 group-hover:text-white">#8D99AE</span>
+          </button>
+
+          <!-- Swatch 4: Laranja Âmbar Oficial do Logo (10%) -->
+          <button type="button" onclick="copyHex('#E89D0C', 'Laranja Âmbar Oficial (10%)')" class="group flex items-center gap-2 bg-vandy-black hover:border-vandy-orange border border-vandy-border px-3 py-1.5 rounded-lg transition-all">
+            <span class="w-3.5 h-3.5 rounded-sm bg-[#E89D0C]"></span>
+            <span class="font-mono text-xs text-zinc-300 group-hover:text-vandy-orange">#E89D0C</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 text-center sm:text-left font-mono text-[11px] text-zinc-600">
+        © 2026 Vandy® Representações Comerciais. Todos os direitos reservados. Layout conceitual de demonstração.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT PURO: INTERATIVIDADE, SIMULADOR, CLIPBOARD E SCROLL REVEAL
+  ====================================================================== -->
+  <script>
+    // 1. Menu Mobile Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Fechar menu mobile ao clicar em qualquer link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 2. Função de Notificação Toast
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      
+      toast.classList.remove('translate-x-[150%]');
+      toast.classList.add('translate-x-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-x-0');
+        toast.classList.add('translate-x-[150%]');
+      }, 3000);
+    }
+
+    // 3. Copiar Código HEX (Compatível com iframes via execCommand)
+    function copyHex(hexCode, colorName) {
+      const tempInput = document.createElement('input');
+      tempInput.value = hexCode;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      
+      showToast(`Copiado: ${hexCode} (${colorName})`);
+    }
+
+    // 4. Simulador / Diagnóstico Rápido de Expansão
+    const simuladorData = {
+      novos_mercados: {
+        emergente: {
+          prazo: 'SPRINT 45 DIAS',
+          titulo: 'Validação de Praça & Primeiros Contatos B2B',
+          descricao: 'Seleção enxuta de 25 varejistas formadores de opinião para validar giro, margem e posicionamento de preço sem dispersão de verba.',
+          kpi: 'Abertura dos 10 primeiros PDVs âncora na praça alvo'
+        },
+        expansao: {
+          prazo: 'SPRINT 60 DIAS',
+          titulo: 'Operação Hunter & Abertura de Contas-Chave',
+          descricao: 'Mapeamento imediato dos 50 maiores compradores da região, apresentação executiva de margem e implantação de enxoval inicial com acompanhamento semanal de sell-out.',
+          kpi: 'Positivação de +25 novos PDVs qualificados no 1º trimestre'
+        },
+        consolidada: {
+          prazo: 'PLANO 90 DIAS',
+          titulo: 'Domínio Territorial & Acordos Regionais',
+          descricao: 'Estruturação de malha de distribuição, negociação de contratos anuais com redes regionais e bloqueio de espaço de gôndola frente à concorrência.',
+          kpi: '+35% de market share regional em canais prioritários'
+        }
+      },
+      giro_pdv: {
+        emergente: {
+          prazo: 'SPRINT 30 DIAS',
+          titulo: 'Ajuste de Mix & Ativação de Balcão',
+          descricao: 'Identificação dos SKUs campeões de margem, treinamento rápido com vendedores das lojas e reposição assistida para evitar ruptura.',
+          kpi: '+40% na velocidade de recompra nos clientes ativos'
+        },
+        expansao: {
+          prazo: 'SPRINT 60 DIAS',
+          titulo: 'Engenharia de Sell-Out & Recompra Recorrente',
+          descricao: 'Auditoria de exposição nos pontos de venda atuais, campanhas de incentivo com compradores e calendário trimestral de pedidos programados.',
+          kpi: 'Aumento de 28% no ticket médio por pedido B2B'
+        },
+        consolidada: {
+          prazo: 'CICLO CONTÍNUO',
+          titulo: 'Gestão de Categoria & Trade Inteligente',
+          descricao: 'Análise de sell-through por curva ABC, otimização de verbas comerciais e planos conjuntos de crescimento com grandes redes.',
+          kpi: 'Redução de 50% em ruptura de gôndola nas contas A'
+        }
+      },
+      lancar_linha: {
+        emergente: {
+          prazo: 'SPRINT 45 DIAS',
+          titulo: 'Lançamento de Guerrilha em Nichos Estratégicos',
+          descricao: 'Posicionamento disruptivo destacando diferenciais técnicos contra marcas tradicionais estagnadas, com condições especiais de primeira compra.',
+          kpi: '80% de aceitação do mix de lançamento nos PDVs abordados'
+        },
+        expansao: {
+          prazo: 'SPRINT 60 DIAS',
+          titulo: 'Infiltração Rápida & Combate Direto',
+          descricao: 'Apresentação comparativa de rentabilidade para o lojista, kits de demonstração e entrada simultânea em redes formadoras de tendência.',
+          kpi: 'Implantação da nova linha em +40 pontos estratégicos'
+        },
+        consolidada: {
+          prazo: 'PLANO 90 DIAS',
+          titulo: 'Rollout Nacional de Alta Velocidade',
+          descricao: 'Sincronização de pré-venda com distribuidores, garantia de espaço nobre no lançamento e monitoramento diário da curva de adoção.',
+          kpi: 'Meta de faturamento do 1º lote atingida em 45 dias'
+        }
+      }
+    };
+
+    let selectedObjetivo = 'novos_mercados';
+    let selectedPorte = 'expansao';
+
+    function updateSimulador() {
+      const data = simuladorData[selectedObjetivo][selectedPorte];
+      document.getElementById('sim-prazo').textContent = data.prazo;
+      document.getElementById('sim-titulo').textContent = data.titulo;
+      document.getElementById('sim-descricao').textContent = data.descricao;
+      document.getElementById('sim-kpi').textContent = data.kpi;
+    }
+
+    // Eventos dos botões de Objetivo
+    document.querySelectorAll('.sim-btn-obj').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-btn-obj').forEach(b => {
+          b.classList.remove('active', 'border-vandy-orange', 'bg-vandy-orange/15', 'text-white');
+          b.classList.add('border-vandy-border', 'bg-vandy-black', 'text-vandy-steel');
+          b.querySelector('span:last-child').textContent = '○';
+          b.querySelector('span:last-child').classList.remove('text-vandy-orange');
+          b.querySelector('span:last-child').classList.add('opacity-40');
+        });
+
+        btn.classList.add('active', 'border-vandy-orange', 'bg-vandy-orange/15', 'text-white');
+        btn.classList.remove('border-vandy-border', 'bg-vandy-black', 'text-vandy-steel');
+        btn.querySelector('span:last-child').textContent = '●';
+        btn.querySelector('span:last-child').classList.add('text-vandy-orange');
+        btn.querySelector('span:last-child').classList.remove('opacity-40');
+
+        selectedObjetivo = btn.getAttribute('data-objetivo');
+        updateSimulador();
+      });
+    });
+
+    // Eventos dos botões de Porte
+    document.querySelectorAll('.sim-btn-porte').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sim-btn-porte').forEach(b => {
+          b.classList.remove('active', 'border-vandy-steel', 'bg-vandy-steel/20', 'text-white', 'font-bold');
+          b.classList.add('border-vandy-border', 'bg-vandy-black', 'text-vandy-steel');
+        });
+
+        btn.classList.add('active', 'border-vandy-steel', 'bg-vandy-steel/20', 'text-white', 'font-bold');
+        btn.classList.remove('border-vandy-border', 'bg-vandy-black', 'text-vandy-steel');
+
+        selectedPorte = btn.getAttribute('data-porte');
+        updateSimulador();
+      });
+    });
+
+    // 5. Submissão do Formulário de Contato
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.classList.remove('hidden');
+      showToast('Diagnóstico solicitado com sucesso!');
+      contactForm.reset();
+    });
+
+    // 6. Animação Reveal on Scroll (Intersection Observer)
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>

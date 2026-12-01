@@ -1,0 +1,79 @@
+# CLAUDE.md
+
+Instruções para o Claude Code neste repositório. Leia também `docs/arquitetura.md`
+e os ADRs em `docs/adr/` antes de propor mudanças de estrutura.
+
+## O projeto em uma frase
+
+Site institucional da Vandy Representações em Astro + TypeScript, publicado como
+aplicação Node.js na Hostinger. Páginas estáticas; só `/api/leads` roda no servidor.
+A loja (catálogo, preços, pedidos) fica na Mercos em `pedidos.vandy.com.br` e
+NÃO há integração com a API da Mercos.
+
+## Comandos
+
+- `npm run dev` — servidor local
+- `npm run check` — `astro check` + ESLint (rode antes de concluir qualquer tarefa)
+- `npm test` — Vitest
+- `npm run test:e2e` — Playwright
+- `npm run build` — build de produção
+- `npm run db:generate` / `npm run db:migrate` — migrações Drizzle
+
+## Arquitetura: portas e adaptadores
+
+```
+src/dominio/       entidades e regras; NÃO importa nada de fora de src/dominio
+src/casos-de-uso/  orquestra domínio + portas
+src/portas/        interfaces (RepositorioLeads, Notificador, VerificadorAntiRobo)
+src/adaptadores/   implementações (drizzle/, smtp/, turnstile/, em-memoria/)
+src/pages/         páginas Astro e api/leads.ts (entrada)
+src/content/       textos em Markdown com schema Zod
+src/composicao.ts  ÚNICO lugar que liga portas a adaptadores
+```
+
+Regras:
+- O domínio não importa Astro, Drizzle, Zod de entrada HTTP nem nada de `adaptadores/`.
+- Casos de uso recebem portas por parâmetro; nunca instanciam adaptadores.
+- Rotas e páginas chamam casos de uso; não acessam o banco direto.
+
+## Como trabalhar
+
+1. Antes de codar, proponha um plano curto e espere aprovação em tarefas com mais de um arquivo.
+2. Teste primeiro: todo caso de uso novo nasce com teste usando `adaptadores/em-memoria/`.
+3. Mudanças pequenas e focadas; uma tarefa por branch (`feat/...`, `fix/...`, `docs/...`).
+4. Commits em Conventional Commits, em português (`feat: adiciona rota de leads`).
+5. Decisão de arquitetura nova ou alterada = novo ADR em `docs/adr/` (copie `0000-template.md`).
+6. Ao terminar: `npm run check` e `npm test` passando.
+
+## Regras que não podem ser quebradas
+
+- Nunca escrever segredo em código, teste, exemplo ou commit. Valores só no `.env` local
+  (ignorado pelo git) e nas variáveis do hPanel. `.env.example` só com nomes.
+- Todo link para a loja usa a constante `URL_LOJA` (`https://pedidos.vandy.com.br`),
+  definida em um único lugar. Nunca escrever o endereço solto nos componentes.
+- Redirecionamentos têm destino fixo na configuração. Nunca redirecionar para um endereço
+  vindo da URL ou do formulário (redirecionamento aberto).
+- Texto do site muda em `src/content/`, não dentro dos componentes.
+- Não inventar números, depoimentos, prazos ou clientes. Dado que falta vira marcador
+  `[ASSIM]` e entra na lista de pendências de `docs/conteudo-fase1.md`.
+- Dados pessoais nunca vão para logs. Erros registram o ID do lead, não nome ou telefone.
+- Migrações só acrescentam. Remover coluna exige duas versões (deixar de usar, depois remover).
+
+## Formulário `/api/leads`
+
+Ordem obrigatória: checar `Origin` → limite por IP → campo-isca → Turnstile →
+validação Zod → gravar lead + consentimento numa transação → avisar por e-mail →
+responder. Resposta de erro nunca revela qual verificação falhou.
+
+## Identidade visual
+
+Siga `docs/identidade-visual.md`. Cores, fontes e espaçamentos vêm dos tokens
+(CSS custom properties), nunca de valores soltos. Contraste mínimo 4,5:1 para texto.
+Referência visual da home: `docs/design/home-fase1.dc.html`.
+
+## Hospedagem
+
+- Hostinger acompanha `main` (homologação) e `producao` (produção).
+- Variáveis de ambiente ficam no hPanel de cada aplicação.
+- Migrações rodam no comando de inicialização da aplicação, antes do servidor subir.
+- Node 22.
