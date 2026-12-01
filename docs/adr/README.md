@@ -1,8 +1,18 @@
 # Registro de decisões de arquitetura (ADR)
 
 Cada decisão que muda a estrutura do projeto vira um arquivo curto aqui, no
-formato de `0000-template.md`. Um ADR aceito não é editado: se a decisão mudar,
-cria-se outro que o substitui, e o antigo passa a "Substituído por ADR NNNN".
+formato de `0000-template.md`.
+
+Um ADR aceito não muda de decisão. Se a decisão mudar, cria-se um novo ADR que o
+substitui, e o antigo passa a "Substituído por ADR NNNN".
+
+Correções de fato que não mudam a decisão (uma versão, um nome de produto) podem
+ser feitas no próprio ADR, com uma linha "Atualizado em" logo abaixo de "Decisores",
+com a data e o que mudou:
+
+```markdown
+- **Atualizado em:** AAAA-MM-DD — o que foi corrigido
+```
 
 | Nº | Decisão | Status |
 | --- | --- | --- |
