@@ -58,7 +58,7 @@ Regras:
   `[ASSIM]` e entra na lista de pendências de `docs/conteudo-fase1.md`.
 - Dados pessoais nunca vão para logs. Erros registram o ID do lead, não nome ou telefone.
 - Migrações só acrescentam. Remover coluna exige duas versões (deixar de usar, depois remover).
-
+- Nunca insira referências ao Co-authored-by nas descrições de commits, PRs ou ADRs. Referências só em comentários de código.
 ## Formulário `/api/leads`
 
 Ordem obrigatória: checar `Origin` → limite por IP → campo-isca → Turnstile →
