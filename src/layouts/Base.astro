@@ -46,11 +46,6 @@ const ano = new Date().getFullYear();
             {texto.subtituloMarca[1]}
           </span>
         </a>
-        <nav class="navegacao" aria-label="Principal">
-          {texto.navegacao.map((item) => (
-            <a href={item.href}>{item.texto}</a>
-          ))}
-        </nav>
         <div class="acoes">
           <a class="botao botao--secundario" href={URL_LOJA}>
             {texto.botaoCliente}
@@ -59,6 +54,11 @@ const ano = new Date().getFullYear();
             {texto.botaoRevender.texto}
           </a>
         </div>
+        <nav class="navegacao" aria-label="Principal">
+          {texto.navegacao.map((item) => (
+            <a href={item.href}>{item.texto}</a>
+          ))}
+        </nav>
       </div>
     </header>
 
@@ -91,7 +91,10 @@ const ano = new Date().getFullYear();
     position: absolute;
     left: var(--espaco-1);
     top: -100px;
-    padding: var(--espaco-1) var(--espaco-3);
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-clicavel);
+    padding-inline: var(--espaco-3);
     background: var(--cor-acao);
     color: var(--cor-fundo);
     border-radius: var(--raio-botao);
@@ -116,6 +119,7 @@ const ano = new Date().getFullYear();
     display: flex;
     align-items: center;
     gap: var(--espaco-1);
+    min-height: var(--altura-clicavel);
     text-decoration: none;
   }
   .marca__subtitulo {
@@ -148,16 +152,15 @@ const ano = new Date().getFullYear();
     color: var(--cor-texto);
   }
   /* Logo e ações dividem a primeira linha; a navegação ocupa a segunda.
-     Numa linha só, os três somam ~1200px e o container tem 1136px. */
+     Numa linha só, os três somam ~1200px e o container tem 1136px.
+     A ordem no HTML segue a visual, para o Tab seguir a mesma sequência. */
   .navegacao {
-    order: 3;
     flex-basis: 100%;
     font-size: 0.875rem;
     font-weight: 500;
   }
 
   .acoes {
-    order: 2;
     display: flex;
     flex-wrap: wrap;
     gap: var(--espaco-1);
