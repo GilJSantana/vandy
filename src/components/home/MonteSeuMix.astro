@@ -220,6 +220,17 @@ const { conteudo: c } = Astro.props;
     text-transform: uppercase;
     color: var(--cor-aco);
   }
+  @media (max-width: 640px) {
+    .mix,
+    .painel {
+      padding: var(--espaco-3);
+    }
+    .itens li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(var(--espaco-1) / 2);
+    }
+  }
   .painel__botao {
     min-height: var(--altura-campo);
     margin-top: calc(var(--espaco-1) / 2);
