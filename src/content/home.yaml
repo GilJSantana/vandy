@@ -52,3 +52,50 @@ home:
       - rotulo: 04 // Condições
         titulo: Regras claras desde o início
         texto: Pedido mínimo de [R$ VALOR], pagamento em [CONDIÇÃO] e frete informado antes de fechar.
+  mix:
+    rotulo: Monte seu mix
+    titulo: O que vender no seu negócio?
+    apoio: Escolha o tipo de negócio e veja um ponto de partida. A Vandy ajusta quantidades e cores com você.
+    rotuloEscolha: 1. Seu tipo de negócio
+    rotuloSugestao: 2. Mix sugerido
+    selo: Ponto de partida
+    botao: { texto: Quero este mix · Falar com a Vandy, href: '#contato' }
+    segmentos:
+      - id: escola
+        nome: Escola de natação
+        titulo: Escola de natação
+        nota: Foco na linha infantil e de aprendizagem, para vender aos alunos na recepção e repor por turma.
+        itens:
+          - { nome: Touca de silicone infantil Animal Kids, marca: Hammerhead }
+          - { nome: Touca de lycra infantil, marca: Hammerhead }
+          - { nome: Óculos infantil Focus Júnior, marca: Hammerhead }
+          - { nome: Maiôs e sungas infantis, marca: Hammerhead }
+          - { nome: Óculos Energy para alunos adultos, marca: Hammerhead }
+      - id: loja
+        nome: Loja de artigos esportivos
+        titulo: Loja de artigos esportivos
+        nota: Itens de giro rápido no balcão e uma linha de performance para quem treina e compete.
+        itens:
+          - { nome: Óculos Phantom e Energy, marca: Hammerhead }
+          - { nome: Óculos Extreme Triathlon, marca: Hammerhead }
+          - { nome: Maiô Helanca e sunga Boxer MH04, marca: Hammerhead }
+          - { nome: Toucas de silicone adulto e infantil, marca: Hammerhead }
+          - { nome: '[LINHA VISTHO]', marca: Vistho }
+      - id: academia
+        nome: Academia ou estúdio
+        titulo: Academia ou estúdio
+        nota: Produtos para a recepção e para as aulas na piscina, com reposição simples.
+        itens:
+          - { nome: '[LINHA VISTHO] para a recepção', marca: Vistho }
+          - { nome: Touca de lycra para hidroginástica, marca: Hammerhead }
+          - { nome: Óculos Energy, marca: Hammerhead }
+          - { nome: Maiôs e sungas para aulas, marca: Hammerhead }
+      - id: clube
+        nome: Clube ou triathlon
+        titulo: Clube ou assessoria de triathlon
+        nota: Equipamento de treino diário e de prova, para equipes e atletas.
+        itens:
+          - { nome: Óculos Extreme Triathlon, águas abertas, marca: Hammerhead }
+          - { nome: Óculos Phantom para treino diário, marca: Hammerhead }
+          - { nome: Sunga Boxer MH04 e maiô Helanca, marca: Hammerhead }
+          - { nome: Toucas de silicone, marca: Hammerhead }

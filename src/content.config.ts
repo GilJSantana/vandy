@@ -59,6 +59,24 @@ const home = defineCollection({
       apoio: z.string(),
       itens: z.array(z.object({ rotulo: z.string(), titulo: z.string(), texto: z.string() })),
     }),
+    mix: z.object({
+      rotulo: z.string(),
+      titulo: z.string(),
+      apoio: z.string(),
+      rotuloEscolha: z.string(),
+      rotuloSugestao: z.string(),
+      selo: z.string(),
+      botao: link,
+      segmentos: z.array(
+        z.object({
+          id: z.enum(['loja', 'escola', 'academia', 'clube']),
+          nome: z.string(),
+          titulo: z.string(),
+          nota: z.string(),
+          itens: z.array(z.object({ nome: z.string(), marca: z.string() })),
+        }),
+      ),
+    }),
   }),
 });
 

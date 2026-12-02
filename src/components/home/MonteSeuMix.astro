@@ -1,0 +1,227 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Texto from '../Texto.astro';
+
+interface Props {
+  conteudo: CollectionEntry<'home'>['data']['mix'];
+}
+const { conteudo: c } = Astro.props;
+---
+
+<section id="mix" class="secao" aria-labelledby="mix-titulo">
+  <div class="container">
+    <div class="cabeca">
+      <p class="rotulo-secao">{c.rotulo}</p>
+      <h2 id="mix-titulo" class="titulo-secao">
+        {c.titulo}
+      </h2>
+      <p class="apoio-secao">{c.apoio}</p>
+    </div>
+
+    <div class="mix" data-mix-raiz>
+      <!-- Sem JavaScript, as opções ficam ocultas e os quatro mixes aparecem em sequência. -->
+      <div class="opcoes" role="group" aria-labelledby="mix-escolha" data-opcoes hidden>
+        <p id="mix-escolha" class="rotulo-mono opcoes__rotulo">
+          {c.rotuloEscolha}
+        </p>
+        {c.segmentos.map((s, i) => (
+          <button
+            type="button"
+            class="opcao"
+            data-mix={s.id}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+          >
+            {s.nome}
+            <span class="opcao__estado" aria-hidden="true" />
+          </button>
+        ))}
+      </div>
+
+      <div class="paineis">
+        {c.segmentos.map((s) => (
+          <div class="painel" id={`mix-${s.id}`} data-painel={s.id}>
+            <div class="painel__topo">
+              <p class="rotulo-mono">{c.rotuloSugestao}</p>
+              <span class="painel__selo">{c.selo}</span>
+            </div>
+            <h3>{s.titulo}</h3>
+            <p class="painel__nota">{s.nota}</p>
+            <ul class="itens">
+              {s.itens.map((item) => (
+                <li>
+                  <span>
+                    <Texto texto={item.nome} />
+                  </span>
+                  <span class="item__marca">{item.marca}</span>
+                </li>
+              ))}
+            </ul>
+            <a class="botao botao--primario painel__botao" href={c.botao.href}>
+              {c.botao.texto} <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-mix-raiz]');
+  if (raiz) {
+    const botoes = [...raiz.querySelectorAll<HTMLButtonElement>('[data-mix]')];
+    const paineis = [...raiz.querySelectorAll<HTMLElement>('[data-painel]')];
+    const existe = (id: string) => paineis.some((p) => p.dataset['painel'] === id);
+
+    const escolher = (id: string) => {
+      if (!existe(id)) return;
+      for (const b of botoes) b.setAttribute('aria-pressed', String(b.dataset['mix'] === id));
+      for (const p of paineis) p.hidden = p.dataset['painel'] !== id;
+    };
+
+    for (const b of botoes) b.addEventListener('click', () => escolher(b.dataset['mix'] ?? ''));
+
+    // Cards de "Quem atendemos" apontam para #mix-<segmento>: escolhe antes de rolar.
+    document.addEventListener('click', (evento) => {
+      const link = (evento.target as Element).closest('a[href^="#mix-"]');
+      if (link) escolher(link.getAttribute('href')?.slice('#mix-'.length) ?? '');
+    });
+
+    const opcoes = raiz.querySelector<HTMLElement>('[data-opcoes]');
+    if (opcoes) opcoes.hidden = false;
+    const doEndereco = location.hash.slice('#mix-'.length);
+    escolher(existe(doEndereco) ? doEndereco : (botoes[0]?.dataset['mix'] ?? ''));
+  }
+</script>
+
+<style>
+  .cabeca {
+    max-width: 680px;
+    margin: 0 auto var(--espaco-7);
+    text-align: center;
+  }
+  .cabeca .apoio-secao {
+    margin-inline: auto;
+  }
+  .mix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-6);
+    padding: var(--espaco-6);
+    background: var(--cor-superficie);
+    border: var(--borda);
+    border-radius: var(--raio-bloco);
+  }
+  .opcoes {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+  }
+  .opcao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--altura-campo);
+    padding-inline: var(--espaco-3);
+    border: var(--borda);
+    border-radius: var(--raio-botao-grande);
+    background: var(--cor-fundo);
+    color: var(--cor-aco);
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+  }
+  .opcao:hover {
+    color: var(--cor-texto);
+  }
+  .opcao__estado::before {
+    content: '○';
+  }
+  .opcao[aria-pressed='true'] {
+    border-color: var(--cor-acao);
+    background: var(--cor-acao-fundo);
+    color: var(--cor-texto);
+    font-weight: 600;
+  }
+  .opcao[aria-pressed='true'] .opcao__estado::before {
+    content: '●';
+    color: var(--cor-acao);
+  }
+
+  .paineis {
+    flex: 1.4 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-5);
+  }
+  .painel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-3);
+    padding: var(--espaco-6);
+    background: var(--cor-fundo);
+    border: var(--borda);
+    border-radius: var(--raio-card);
+  }
+  .painel__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-1);
+    padding-bottom: var(--espaco-2);
+    border-bottom: var(--borda);
+  }
+  .painel__selo {
+    padding: calc(var(--espaco-1) / 2) var(--espaco-1);
+    border-radius: var(--raio-botao);
+    background: var(--cor-acao-fundo);
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo);
+    text-transform: uppercase;
+    color: var(--cor-acao);
+  }
+  h3 {
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    font-size: var(--tamanho-h3);
+  }
+  .painel__nota {
+    color: var(--cor-aco);
+  }
+  .itens {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+  }
+  .itens li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-2);
+    padding: var(--espaco-1) var(--espaco-2);
+    background: var(--cor-superficie);
+    border: var(--borda);
+    border-radius: var(--raio-botao);
+    line-height: 1.4;
+  }
+  .item__marca {
+    flex: none;
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo-pequeno);
+    text-transform: uppercase;
+    color: var(--cor-aco);
+  }
+  .painel__botao {
+    min-height: var(--altura-campo);
+    margin-top: calc(var(--espaco-1) / 2);
+  }
+</style>
