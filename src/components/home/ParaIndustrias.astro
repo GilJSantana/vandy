@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Texto from '../Texto.astro';
+
+interface Props {
+  conteudo: CollectionEntry<'home'>['data']['industrias'];
+}
+const { conteudo: c } = Astro.props;
+---
+
+<section id="industrias" class="secao" aria-labelledby="industrias-titulo">
+  <div class="container">
+    <div class="faixa">
+      <div class="faixa__texto">
+        <p class="rotulo-secao">{c.rotulo}</p>
+        <h2 id="industrias-titulo" class="titulo-secao">
+          {c.titulo}
+        </h2>
+        <p class="apoio-secao">{c.apoio}</p>
+      </div>
+      <div class="faixa__acao">
+        <a class="botao botao--grande botao--primario" href={c.botao.href}>
+          {c.botao.texto} <span aria-hidden="true">→</span>
+        </a>
+        <p class="faixa__prazo">
+          <Texto texto={c.prazo} />
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faixa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-6);
+    padding: var(--espaco-7);
+    background: var(--cor-superficie);
+    border: 2px solid var(--cor-acao);
+    border-radius: var(--raio-bloco-grande);
+  }
+  .faixa__texto {
+    flex: 2 1 520px;
+    min-width: 0;
+  }
+  .faixa__texto .apoio-secao {
+    max-width: none;
+  }
+  .faixa__acao {
+    flex: 1 1 280px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+  }
+  .faixa__prazo {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--cor-aco);
+  }
+  @media (max-width: 640px) {
+    .faixa {
+      padding: var(--espaco-5);
+    }
+  }
+</style>

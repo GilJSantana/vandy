@@ -100,6 +100,13 @@ const home = defineCollection({
       numeros: z.array(z.object({ rotulo: z.string(), valor: z.string(), destaque: z.boolean() })),
       depoimento: z.object({ texto: z.string(), autor: z.string() }),
     }),
+    industrias: z.object({
+      rotulo: z.string(),
+      titulo: z.string(),
+      apoio: z.string(),
+      botao: link,
+      prazo: z.string(),
+    }),
   }),
 });
 
