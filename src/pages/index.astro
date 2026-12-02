@@ -1,10 +1,13 @@
 ---
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Abertura from '../components/home/Abertura.astro';
 
 const nomeSite = (await getEntry('geral', 'layout'))?.data.nomeSite ?? '';
+const home = (await getEntry('home', 'home'))?.data;
+if (!home) throw new Error('Conteúdo "home" não encontrado em src/content/home.yaml');
 ---
 
 <Base titulo={nomeSite}>
-  <h1 class="container">{nomeSite}</h1>
+  <Abertura conteudo={home.abertura} />
 </Base>

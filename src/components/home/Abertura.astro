@@ -1,0 +1,188 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { URL_LOJA } from '../../config';
+
+interface Props {
+  conteudo: CollectionEntry<'home'>['data']['abertura'];
+}
+const { conteudo: c } = Astro.props;
+---
+
+<section class="abertura">
+  <div class="container abertura__grade">
+    <div class="abertura__texto">
+      <span class="selo">
+        <span class="selo__ponto" aria-hidden="true"></span>
+        {c.selo}
+      </span>
+      <h1>
+        {c.titulo} <span class="destaque">{c.tituloDestaque}</span>
+      </h1>
+      <p class="abertura__subtitulo">{c.subtitulo}</p>
+      <div class="abertura__acoes">
+        <a class="botao botao--grande botao--primario" href={c.botaoRevender.href}>
+          {c.botaoRevender.texto}
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+        <a class="botao botao--grande botao--secundario abertura__cliente" href={URL_LOJA}>
+          {c.botaoCliente}
+        </a>
+      </div>
+    </div>
+
+    <div class="passos">
+      <h2 class="rotulo-mono passos__titulo">{c.passos.titulo}</h2>
+      <ol>
+        {c.passos.itens.map((passo, i) => (
+          <li>
+            <span class="passos__numero" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h3>{passo.titulo}</h3>
+              <p>{passo.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .abertura {
+    border-bottom: var(--borda);
+    background-image:
+      linear-gradient(to right, var(--cor-grade) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--cor-grade) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .abertura__grade {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-8);
+    padding-block: var(--espaco-secao);
+  }
+  .abertura__texto {
+    flex: 1 1 560px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-5);
+  }
+  .selo {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-1);
+    padding: calc(var(--espaco-2) / 2) var(--espaco-2);
+    border: var(--borda);
+    border-radius: var(--raio-selo);
+    background: var(--cor-superficie);
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo);
+    font-weight: 700;
+    letter-spacing: var(--espacamento-rotulo-largo);
+    text-transform: uppercase;
+    color: var(--cor-aco);
+  }
+  .selo__ponto {
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--cor-acao);
+  }
+  h1 {
+    font-family: var(--fonte-display);
+    font-weight: 800;
+    font-size: var(--tamanho-h1);
+    line-height: var(--altura-linha-h1);
+    letter-spacing: -1px;
+  }
+  .destaque {
+    color: var(--cor-acao);
+  }
+  .abertura__subtitulo {
+    max-width: 600px;
+    font-size: var(--tamanho-corpo-grande);
+    line-height: 1.6;
+    color: var(--cor-aco);
+  }
+  .abertura__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+  @media (max-width: 640px) {
+    .abertura__acoes > a {
+      flex: 1 1 100%;
+      padding-inline: var(--espaco-5);
+    }
+  }
+  .abertura__cliente {
+    background: var(--cor-superficie);
+    border-width: 2px;
+  }
+
+  .passos {
+    flex: 1 1 380px;
+    min-width: 0;
+    padding: var(--espaco-6);
+    background: var(--cor-superficie);
+    border: var(--borda);
+    border-radius: var(--raio-bloco);
+  }
+  .passos__titulo {
+    padding-bottom: var(--espaco-2);
+    border-bottom: var(--borda);
+    font-weight: 400;
+    letter-spacing: var(--espacamento-rotulo-largo);
+  }
+  ol {
+    list-style: none;
+    margin: var(--espaco-4) 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+  }
+  li {
+    display: flex;
+    gap: var(--espaco-2);
+  }
+  .passos__numero {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--cor-acao);
+    border-radius: var(--raio-botao);
+    background: var(--cor-acao-fundo);
+    color: var(--cor-acao);
+    font-family: var(--fonte-display);
+    font-weight: 800;
+  }
+  h3 {
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  li p {
+    margin-top: calc(var(--espaco-1) / 2);
+    color: var(--cor-aco);
+    line-height: 1.5;
+  }
+</style>

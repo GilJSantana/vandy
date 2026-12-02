@@ -27,7 +27,20 @@ const geral = defineCollection({
 // Uma entrada por página; um bloco por seção. Textos com [ASSIM] marcam dado que falta.
 const home = defineCollection({
   loader: file('src/content/home.yaml'),
-  schema: z.object({}),
+  schema: z.object({
+    abertura: z.object({
+      selo: z.string(),
+      titulo: z.string(),
+      tituloDestaque: z.string(),
+      subtitulo: z.string(),
+      botaoRevender: link,
+      botaoCliente: z.string(),
+      passos: z.object({
+        titulo: z.string(),
+        itens: z.array(z.object({ titulo: z.string(), texto: z.string() })),
+      }),
+    }),
+  }),
 });
 
 export const collections = { geral, home };

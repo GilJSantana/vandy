@@ -1,3 +1,19 @@
 # Textos da home, seção por seção (docs/conteudo-fase1.md).
 # [ASSIM] marca dado que falta; a lista de pendências fica no mesmo documento.
-home: {}
+home:
+  abertura:
+    selo: Representação comercial · Estado de São Paulo
+    titulo: Conectamos o seu negócio às marcas que movem o esporte e o fitness em
+    tituloDestaque: todo o estado de São Paulo.
+    subtitulo: Marcas de esporte e fitness com atendimento direto, mix pensado para o seu negócio e reposição sem depender de visita. Do interior ao litoral.
+    botaoRevender: { texto: Quero revender, href: '#contato' }
+    botaoCliente: Já sou cliente · Fazer pedido
+    passos:
+      titulo: Como começar a revender
+      itens:
+        - titulo: Cadastro rápido
+          texto: Nome da empresa, cidade e tipo de negócio. Ou chame no WhatsApp.
+        - titulo: Mix e condições
+          texto: Você recebe o catálogo, as condições e um mix sugerido para o seu perfil.
+        - titulo: Pedido e reposição online
+          texto: Acesso ao portal de pedidos para comprar e repor quando precisar.
