@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 
 // Links internos começam com "/" ou "#"; links externos (como a loja) vêm de src/config.ts.
 const link = z.strictObject({ texto: z.string(), href: z.string().regex(/^[/#]/) });
+const campo = z.strictObject({ rotulo: z.string(), exemplo: z.string() });
 
 const geral = defineCollection({
   loader: file('src/content/geral.yaml'),
@@ -112,6 +113,34 @@ const home = defineCollection({
       apoio: z.string(),
       botao: link,
       prazo: z.string(),
+    }),
+    contato: z.strictObject({
+      rotulo: z.string(),
+      titulo: z.string(),
+      apoio: z.string(),
+      canais: z.array(z.strictObject({ rotulo: z.string(), valor: z.string() })),
+      cliente: z.strictObject({ titulo: z.string(), texto: z.string(), chamada: z.string() }),
+      formulario: z.strictObject({
+        nome: campo,
+        empresa: campo,
+        tipoNegocio: z.strictObject({
+          rotulo: z.string(),
+          vazio: z.string(),
+          opcoes: z.array(
+            z.strictObject({
+              valor: z.enum(['loja', 'escola', 'academia', 'clube', 'industria', 'outro']),
+              texto: z.string(),
+            }),
+          ),
+        }),
+        cidade: campo,
+        whatsapp: campo,
+        email: campo,
+        cnpj: campo,
+        aceite: z.string(),
+        botao: z.string(),
+        alternativa: z.string(),
+      }),
     }),
   }),
 });

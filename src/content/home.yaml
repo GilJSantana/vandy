@@ -142,3 +142,35 @@ home:
     apoio: Prospecção ativa, carteira de lojistas, escolas e academias em todo o estado, e acompanhamento do que sai da prateleira.
     botao: { texto: Represente sua marca, href: '#contato' }
     prazo: Resposta em até [PRAZO REAL]
+  contato:
+    rotulo: Quero revender
+    titulo: Comece a revender em poucos minutos.
+    apoio: Preencha o cadastro e a Vandy envia catálogo, condições e um mix sugerido para o seu negócio.
+    canais:
+      - { rotulo: WhatsApp, valor: '[NÚMERO]' }
+      - { rotulo: E-mail, valor: '[E-MAIL COMERCIAL]' }
+      - { rotulo: Atendimento, valor: Estado de São Paulo }
+    cliente:
+      titulo: Já é cliente?
+      texto: Faça seu pedido no portal, com o catálogo completo e suas condições.
+      chamada: Acessar portal de pedidos
+    formulario:
+      nome: { rotulo: Seu nome, exemplo: Nome e sobrenome }
+      empresa: { rotulo: Empresa, exemplo: 'Nome da loja, escola ou academia' }
+      tipoNegocio:
+        rotulo: Tipo de negócio
+        vazio: Selecione
+        opcoes:
+          - { valor: loja, texto: Loja de artigos esportivos }
+          - { valor: escola, texto: Escola de natação }
+          - { valor: academia, texto: Academia ou estúdio }
+          - { valor: clube, texto: Clube ou assessoria de triathlon }
+          - { valor: industria, texto: Indústria ou marca }
+          - { valor: outro, texto: Outro }
+      cidade: { rotulo: Cidade, exemplo: 'Ex.: Bauru' }
+      whatsapp: { rotulo: WhatsApp, exemplo: (11) 90000-0000 }
+      email: { rotulo: E-mail, exemplo: voce@empresa.com.br }
+      cnpj: { rotulo: CNPJ, exemplo: Opcional neste primeiro contato }
+      aceite: Autorizo a Vandy a usar estes dados para contato comercial, conforme a política de privacidade.
+      botao: Quero revender
+      alternativa: Prefere conversar? Chame no WhatsApp [NÚMERO]

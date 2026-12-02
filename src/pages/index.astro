@@ -1,6 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import QueroRevender from '../components/home/QueroRevender.astro';
 import ParaIndustrias from '../components/home/ParaIndustrias.astro';
 import Provas from '../components/home/Provas.astro';
 import OndeAtendemos from '../components/home/OndeAtendemos.astro';
@@ -24,4 +25,5 @@ if (!home) throw new Error('Conteúdo "home" não encontrado em src/content/home
   <OndeAtendemos conteudo={home.regioes} />
   <Provas conteudo={home.provas} />
   <ParaIndustrias conteudo={home.industrias} />
+  <QueroRevender conteudo={home.contato} />
 </Base>

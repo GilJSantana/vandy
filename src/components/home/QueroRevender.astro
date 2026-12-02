@@ -1,0 +1,232 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { URL_LOJA } from '../../config';
+import Texto from '../Texto.astro';
+
+interface Props {
+  conteudo: CollectionEntry<'home'>['data']['contato'];
+}
+const { conteudo: c } = Astro.props;
+const f = c.formulario;
+
+// Nomes iguais aos campos de NovoLead (src/dominio/lead.ts).
+const antes = [
+  { nome: 'nome', tipo: 'text', obrigatorio: true, auto: 'name', campo: f.nome },
+  { nome: 'empresa', tipo: 'text', obrigatorio: true, auto: 'organization', campo: f.empresa },
+] as const;
+const depois = [
+  { nome: 'cidade', tipo: 'text', obrigatorio: true, auto: 'address-level2', campo: f.cidade },
+  { nome: 'whatsapp', tipo: 'tel', obrigatorio: true, auto: 'tel', campo: f.whatsapp },
+  { nome: 'email', tipo: 'email', obrigatorio: false, auto: 'email', campo: f.email },
+  { nome: 'cnpj', tipo: 'text', obrigatorio: false, auto: 'off', campo: f.cnpj, inteiro: true },
+] as const;
+---
+
+<section id="contato" class="secao contato" aria-labelledby="contato-titulo">
+  <div class="container grade">
+    <div class="contato__texto">
+      <p class="rotulo-secao">{c.rotulo}</p>
+      <h2 id="contato-titulo" class="titulo-secao">
+        {c.titulo}
+      </h2>
+      <p class="apoio-secao">{c.apoio}</p>
+      <dl class="canais">
+        {c.canais.map((canal) => (
+          <div>
+            <dt class="rotulo-mono">{canal.rotulo}</dt>
+            <dd>
+              <Texto texto={canal.valor} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div class="cartao cliente">
+        <h3>{c.cliente.titulo}</h3>
+        <p>{c.cliente.texto}</p>
+        <a class="botao botao--secundario cliente__botao" href={URL_LOJA}>
+          {c.cliente.chamada} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Visual até o Sprint 2: sem method nem action e com o botão desabilitado,
+         nada é enviado (nem pelo Enter). A rota /api/leads liga o envio. -->
+    <form class="formulario">
+      <div class="campos">
+        {antes.map((l) => (
+          <label class:list={['campo', { 'campo--inteiro': 'inteiro' in l }]}>
+            <span class="campo__rotulo">
+              {l.campo.rotulo} {l.obrigatorio && <span aria-hidden="true">*</span>}
+            </span>
+            <input
+              type={l.tipo}
+              name={l.nome}
+              required={l.obrigatorio}
+              autocomplete={l.auto}
+              placeholder={l.campo.exemplo}
+            />
+          </label>
+        ))}
+        <label class="campo">
+          <span class="campo__rotulo">
+            {f.tipoNegocio.rotulo} <span aria-hidden="true">*</span>
+          </span>
+          <select name="tipoNegocio" required>
+            <option value="">{f.tipoNegocio.vazio}</option>
+            {f.tipoNegocio.opcoes.map((o) => (
+              <option value={o.valor}>{o.texto}</option>
+            ))}
+          </select>
+        </label>
+        {depois.map((l) => (
+          <label class:list={['campo', { 'campo--inteiro': 'inteiro' in l }]}>
+            <span class="campo__rotulo">
+              {l.campo.rotulo} {l.obrigatorio && <span aria-hidden="true">*</span>}
+            </span>
+            <input
+              type={l.tipo}
+              name={l.nome}
+              required={l.obrigatorio}
+              autocomplete={l.auto}
+              placeholder={l.campo.exemplo}
+            />
+          </label>
+        ))}
+      </div>
+      <label class="aceite">
+        <input type="checkbox" name="aceite" required />
+        <span>
+          {f.aceite} <span aria-hidden="true">*</span>
+        </span>
+      </label>
+      <button type="submit" class="botao botao--grande botao--primario" disabled>
+        {f.botao} <span aria-hidden="true">→</span>
+      </button>
+      <p class="alternativa">
+        <Texto texto={f.alternativa} />
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contato {
+    background: var(--cor-superficie);
+    border-top: var(--borda);
+  }
+  .grade {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-7);
+  }
+  .contato__texto {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+  }
+  .contato__texto .titulo-secao {
+    margin: 0;
+  }
+  .canais {
+    margin: 0;
+    padding-top: var(--espaco-4);
+    border-top: var(--borda);
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-2);
+  }
+  .canais dt {
+    font-size: var(--tamanho-rotulo-pequeno);
+  }
+  .canais dd {
+    margin: calc(var(--espaco-1) / 2) 0 0;
+  }
+  .cliente {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+  }
+  .cliente h3 {
+    font-size: 1.0625rem;
+  }
+  .cliente p {
+    color: var(--cor-aco);
+  }
+  .cliente__botao {
+    align-self: flex-start;
+    border-color: var(--cor-aco);
+  }
+
+  .formulario {
+    flex: 1.3 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-3);
+    padding: var(--espaco-6);
+    background: var(--cor-fundo);
+    border: var(--borda);
+    border-radius: var(--raio-bloco);
+  }
+  .campos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3) var(--espaco-2);
+  }
+  .campo--inteiro {
+    flex-basis: 100%;
+  }
+  .campo {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+  }
+  .campo__rotulo {
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo);
+    text-transform: uppercase;
+    color: var(--cor-aco);
+  }
+  input:not([type='checkbox']),
+  select {
+    min-height: var(--altura-campo);
+    padding-inline: var(--espaco-2);
+    background: var(--cor-superficie);
+    border: var(--borda);
+    border-radius: var(--raio-botao);
+    color: var(--cor-texto);
+    font: inherit;
+    font-size: var(--tamanho-corpo);
+  }
+  input::placeholder {
+    color: var(--cor-aco);
+  }
+  .aceite {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--espaco-2);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--cor-aco);
+  }
+  .aceite input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--cor-acao);
+  }
+  .alternativa {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--cor-aco);
+  }
+  @media (max-width: 640px) {
+    .formulario {
+      padding: var(--espaco-5);
+    }
+  }
+</style>
