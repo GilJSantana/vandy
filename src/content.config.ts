@@ -40,6 +40,25 @@ const home = defineCollection({
         itens: z.array(z.object({ titulo: z.string(), texto: z.string() })),
       }),
     }),
+    segmentos: z.object({
+      rotulo: z.string(),
+      titulo: z.string(),
+      apoio: z.string(),
+      chamada: z.string(),
+      cartoes: z.array(
+        z.object({
+          mix: z.enum(['loja', 'escola', 'academia', 'clube']),
+          titulo: z.string(),
+          texto: z.string(),
+        }),
+      ),
+    }),
+    porQue: z.object({
+      rotulo: z.string(),
+      titulo: z.string(),
+      apoio: z.string(),
+      itens: z.array(z.object({ rotulo: z.string(), titulo: z.string(), texto: z.string() })),
+    }),
   }),
 });
 

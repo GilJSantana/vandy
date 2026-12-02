@@ -1,0 +1,96 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  conteudo: CollectionEntry<'home'>['data']['segmentos'];
+}
+const { conteudo: c } = Astro.props;
+
+// Ícones de linha do canvas, por segmento.
+const icones = {
+  loja: 'M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6',
+  escola:
+    'M2 16c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2M2 11c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2',
+  academia: 'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12',
+  clube: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 6h3v2a3 3 0 01-3 3M7 6H4v2a3 3 0 003 3',
+};
+---
+
+<section id="segmentos" class="secao" aria-labelledby="segmentos-titulo">
+  <div class="container">
+    <p class="rotulo-secao">{c.rotulo}</p>
+    <h2 id="segmentos-titulo" class="titulo-secao">
+      {c.titulo}
+    </h2>
+    <p class="apoio-secao">{c.apoio}</p>
+    <ul class="cartoes">
+      {c.cartoes.map((cartao) => (
+        <li>
+          <a class="cartao segmento" href={`#mix-${cartao.mix}`}>
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d={icones[cartao.mix]} />
+            </svg>
+            <h3>{cartao.titulo}</h3>
+            <p>{cartao.texto}</p>
+            <span class="chamada segmento__chamada">
+              {c.chamada} <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .cartoes {
+    list-style: none;
+    margin: var(--espaco-7) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-4);
+  }
+  li {
+    flex: 1 1 250px;
+    min-width: 0;
+    display: flex;
+  }
+  .segmento {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    padding: var(--espaco-6);
+    border-radius: var(--raio-card-grande);
+    color: var(--cor-texto);
+    text-decoration: none;
+  }
+  .segmento:hover {
+    border-color: var(--cor-acao);
+    color: var(--cor-texto);
+  }
+  svg {
+    color: var(--cor-acao);
+  }
+  h3 {
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    font-size: 1.375rem;
+  }
+  .segmento p {
+    color: var(--cor-aco);
+  }
+  .segmento__chamada {
+    margin-top: auto;
+    padding-top: var(--espaco-1);
+  }
+</style>

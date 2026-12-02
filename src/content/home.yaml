@@ -17,3 +17,38 @@ home:
           texto: Você recebe o catálogo, as condições e um mix sugerido para o seu perfil.
         - titulo: Pedido e reposição online
           texto: Acesso ao portal de pedidos para comprar e repor quando precisar.
+  segmentos:
+    rotulo: Quem atendemos
+    titulo: Cada negócio pede um mix diferente.
+    apoio: Escolha o seu perfil e veja o que faz sentido ter na prateleira ou na recepção.
+    chamada: Ver mix indicado
+    cartoes:
+      - mix: loja
+        titulo: Lojas de artigos esportivos
+        texto: Giro no balcão com óculos, toucas e moda praia de marca reconhecida.
+      - mix: escola
+        titulo: Escolas de natação
+        texto: Linha infantil e de aprendizagem para vender aos alunos e repor por turma.
+      - mix: academia
+        titulo: Academias e estúdios
+        texto: Produtos para a recepção e para as aulas de hidroginástica e natação.
+      - mix: clube
+        titulo: Clubes e triathlon
+        texto: Equipamento de treino e de prova para equipes, assessorias e atletas.
+  porQue:
+    rotulo: Por que comprar pela Vandy
+    titulo: Representante que resolve, não que só tira pedido.
+    apoio: Você fala direto com quem decide, recebe orientação sobre o que vende na sua região e repõe sem esperar visita.
+    itens:
+      - rotulo: 01 // Atendimento
+        titulo: Fala direta com a Vandy
+        texto: WhatsApp e telefone com quem conhece o produto e as condições.
+      - rotulo: 02 // Reposição
+        titulo: Compra online, a qualquer hora
+        texto: Portal de pedidos com o catálogo completo para repor quando o estoque baixar.
+      - rotulo: 03 // Mix
+        titulo: Sugestão para o seu perfil
+        texto: Indicação do que gira em escola, loja, academia ou clube, sem empurrar estoque.
+      - rotulo: 04 // Condições
+        titulo: Regras claras desde o início
+        texto: Pedido mínimo de [R$ VALOR], pagamento em [CONDIÇÃO] e frete informado antes de fechar.

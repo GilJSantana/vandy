@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Texto from '../Texto.astro';
+
+interface Props {
+  conteudo: CollectionEntry<'home'>['data']['porQue'];
+}
+const { conteudo: c } = Astro.props;
+---
+
+<section class="secao secao--superficie" aria-labelledby="porque-titulo">
+  <div class="container grade">
+    <div class="grade__texto">
+      <p class="rotulo-secao">{c.rotulo}</p>
+      <h2 id="porque-titulo" class="titulo-secao">
+        {c.titulo}
+      </h2>
+      <p class="apoio-secao">{c.apoio}</p>
+    </div>
+    <ul class="itens">
+      {c.itens.map((item) => (
+        <li class="cartao">
+          <p class="rotulo-mono">{item.rotulo}</p>
+          <h3>{item.titulo}</h3>
+          <p class="item__texto">
+            <Texto texto={item.texto} />
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grade {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-8);
+  }
+  .grade__texto {
+    flex: 1 1 340px;
+    min-width: 0;
+  }
+  .itens {
+    flex: 2 1 560px;
+    min-width: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+  }
+  .itens li {
+    flex: 1 1 260px;
+  }
+  h3 {
+    margin-block: var(--espaco-1);
+    font-size: 1.25rem;
+  }
+  .item__texto {
+    color: var(--cor-aco);
+  }
+</style>

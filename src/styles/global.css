@@ -26,6 +26,9 @@ figure,
 blockquote {
   margin: 0;
 }
+h3 {
+  line-height: 1.25;
+}
 a {
   color: var(--cor-acao);
 }
