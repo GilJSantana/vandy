@@ -77,6 +77,17 @@ const home = defineCollection({
         }),
       ),
     }),
+    marcas: z.object({
+      rotulo: z.string(),
+      titulo: z.string(),
+      itens: z.array(z.object({ nome: z.string(), logo: z.string(), texto: z.string() })),
+      convite: z.object({
+        rotulo: z.string(),
+        titulo: z.string(),
+        chamada: z.string(),
+        href: z.string().regex(/^[/#]/),
+      }),
+    }),
   }),
 });
 

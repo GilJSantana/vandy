@@ -1,0 +1,102 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Texto from '../Texto.astro';
+
+interface Props {
+  conteudo: CollectionEntry<'home'>['data']['marcas'];
+}
+const { conteudo: c } = Astro.props;
+---
+
+<section id="marcas" class="secao secao--superficie" aria-labelledby="marcas-titulo">
+  <div class="container">
+    <p class="rotulo-secao">{c.rotulo}</p>
+    <h2 id="marcas-titulo" class="titulo-secao">
+      {c.titulo}
+    </h2>
+    <ul class="marcas">
+      {c.itens.map((marca) => (
+        <li class="cartao marca">
+          <div class="marca__logo">
+            <Texto texto={marca.logo} />
+          </div>
+          <h3>{marca.nome}</h3>
+          <p class="marca__texto">
+            <Texto texto={marca.texto} />
+          </p>
+        </li>
+      ))}
+      <li class="convite-item">
+        <a class="convite" href={c.convite.href}>
+          <span class="rotulo-mono">{c.convite.rotulo}</span>
+          <span class="convite__titulo">{c.convite.titulo}</span>
+          <span class="chamada">
+            {c.convite.chamada} <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .marcas {
+    list-style: none;
+    margin: var(--espaco-7) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-4);
+  }
+  .marca {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-2);
+    padding: var(--espaco-6);
+    border-radius: var(--raio-card-grande);
+  }
+  .marca__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+    border: 1px dashed var(--cor-aco);
+    border-radius: var(--raio-botao);
+    font-size: var(--tamanho-rotulo);
+  }
+  h3 {
+    font-size: 1.375rem;
+  }
+  .marca__texto {
+    color: var(--cor-aco);
+  }
+  .convite-item {
+    flex: 1 1 280px;
+    min-width: 0;
+    display: flex;
+  }
+  .convite {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--espaco-1);
+    padding: var(--espaco-6);
+    border: 2px dashed var(--cor-borda);
+    border-radius: var(--raio-card-grande);
+    color: var(--cor-texto);
+    text-decoration: none;
+  }
+  .convite:hover {
+    border-color: var(--cor-acao);
+    color: var(--cor-texto);
+  }
+  .convite__titulo {
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+</style>
