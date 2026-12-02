@@ -1,0 +1,10 @@
+---
+import { separarMarcadores } from './marcadores';
+
+interface Props {
+  texto: string;
+}
+const partes = separarMarcadores(Astro.props.texto);
+---
+
+{partes.map((p) => (p.marcador ? <span class="marcador">{p.texto}</span> : p.texto))}

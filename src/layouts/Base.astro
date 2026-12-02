@@ -12,6 +12,7 @@ import '@fontsource/inter/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '../styles/tokens.css';
+import '../styles/global.css';
 
 interface Props {
   titulo: string;
@@ -84,56 +85,6 @@ const ano = new Date().getFullYear();
     </footer>
   </body>
 </html>
-
-<style is:global>
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-  body {
-    margin: 0;
-    background: var(--cor-fundo);
-    color: var(--cor-texto);
-    font-family: var(--fonte-texto);
-    font-size: var(--tamanho-corpo);
-    line-height: var(--altura-linha-corpo);
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  main {
-    flex: 1;
-  }
-  a {
-    color: var(--cor-acao);
-  }
-  a:hover {
-    color: var(--cor-acao-hover);
-  }
-  :focus-visible {
-    outline: var(--foco);
-    outline-offset: 2px;
-  }
-  main:focus {
-    outline: none;
-  }
-  .container {
-    max-width: var(--largura-container);
-    margin-inline: auto;
-    padding-inline: var(--margem-container);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-</style>
 
 <style>
   .pular {
@@ -211,36 +162,6 @@ const ano = new Date().getFullYear();
     flex-wrap: wrap;
     gap: var(--espaco-1);
   }
-  .botao {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--altura-clicavel);
-    padding-inline: var(--espaco-3);
-    border-radius: var(--raio-botao);
-    font-family: var(--fonte-mono);
-    font-size: var(--tamanho-rotulo);
-    font-weight: 700;
-    letter-spacing: var(--espacamento-rotulo);
-    text-transform: uppercase;
-    text-decoration: none;
-  }
-  .botao--secundario {
-    border: var(--borda);
-    color: var(--cor-texto);
-  }
-  .botao--secundario:hover {
-    border-color: var(--cor-aco);
-    color: var(--cor-texto);
-  }
-  .botao--primario {
-    background: var(--cor-acao);
-    color: var(--cor-fundo);
-  }
-  .botao--primario:hover {
-    background: var(--cor-acao-hover);
-    color: var(--cor-fundo);
-  }
-
   .rodape {
     border-top: var(--borda);
     padding-block: var(--espaco-7);

@@ -1,0 +1,175 @@
+/* Base e peças repetidas entre seções. Só tokens; nada de valor solto. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: var(--tamanho-corpo);
+  line-height: var(--altura-linha-corpo);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+a {
+  color: var(--cor-acao);
+}
+a:hover {
+  color: var(--cor-acao-hover);
+}
+:focus-visible {
+  outline: var(--foco);
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Layout */
+.container {
+  max-width: var(--largura-container);
+  margin-inline: auto;
+  padding-inline: var(--margem-container);
+}
+.secao {
+  padding-block: var(--espaco-secao);
+}
+.secao--superficie {
+  background: var(--cor-superficie);
+  border-block: var(--borda);
+}
+
+/* Cabeça de seção: // RÓTULO, H2 e texto de apoio */
+.rotulo-secao {
+  font-family: var(--fonte-mono);
+  font-size: var(--tamanho-rotulo);
+  font-weight: 700;
+  letter-spacing: var(--espacamento-rotulo-largo);
+  text-transform: uppercase;
+  color: var(--cor-acao);
+}
+.rotulo-secao::before {
+  content: '// ';
+}
+.titulo-secao {
+  margin-block: var(--espaco-1) var(--espaco-2);
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-size: var(--tamanho-h2);
+  line-height: var(--altura-linha-h2);
+}
+.apoio-secao {
+  max-width: 640px;
+  font-size: var(--tamanho-corpo-grande);
+  line-height: 1.6;
+  color: var(--cor-aco);
+}
+
+/* Rótulo mono discreto (01 // ATENDIMENTO, NO MERCADO HÁ...) */
+.rotulo-mono {
+  font-family: var(--fonte-mono);
+  font-size: var(--tamanho-rotulo);
+  letter-spacing: var(--espacamento-rotulo);
+  text-transform: uppercase;
+  color: var(--cor-aco);
+}
+
+/* Cartão */
+.cartao {
+  background: var(--cor-superficie);
+  border: var(--borda);
+  border-radius: var(--raio-card);
+  padding: var(--espaco-5);
+}
+.secao--superficie .cartao {
+  background: var(--cor-fundo);
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espaco-1);
+  min-height: var(--altura-clicavel);
+  padding-inline: var(--espaco-3);
+  border: 0;
+  border-radius: var(--raio-botao);
+  font-family: var(--fonte-mono);
+  font-size: var(--tamanho-rotulo);
+  font-weight: 700;
+  letter-spacing: var(--espacamento-rotulo);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao--grande {
+  min-height: var(--espaco-8);
+  padding-inline: var(--espaco-6);
+  border-radius: var(--raio-botao-grande);
+  font-size: 0.875rem;
+}
+.botao--primario {
+  background: var(--cor-acao);
+  color: var(--cor-fundo);
+}
+.botao--primario:hover {
+  background: var(--cor-acao-hover);
+  color: var(--cor-fundo);
+}
+.botao--primario:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.botao--secundario {
+  border: var(--borda);
+  background: transparent;
+  color: var(--cor-texto);
+}
+.botao--secundario:hover {
+  border-color: var(--cor-aco);
+  color: var(--cor-texto);
+}
+
+/* Chamada em texto: VER MIX INDICADO → */
+.chamada {
+  font-family: var(--fonte-mono);
+  font-size: var(--tamanho-rotulo);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cor-acao);
+}
+
+/* Dado que falta: [ASSIM] */
+.marcador {
+  font-family: var(--fonte-mono);
+  color: var(--cor-acao);
+}

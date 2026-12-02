@@ -2,8 +2,8 @@ import { defineCollection } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Links internos começam com "/"; links externos (como a loja) vêm de src/config.ts.
-const link = z.object({ texto: z.string(), href: z.string().startsWith('/') });
+// Links internos começam com "/" ou "#"; links externos (como a loja) vêm de src/config.ts.
+const link = z.object({ texto: z.string(), href: z.string().regex(/^[/#]/) });
 
 const geral = defineCollection({
   loader: file('src/content/geral.yaml'),
@@ -24,4 +24,10 @@ const geral = defineCollection({
   }),
 });
 
-export const collections = { geral };
+// Uma entrada por página; um bloco por seção. Textos com [ASSIM] marcam dado que falta.
+const home = defineCollection({
+  loader: file('src/content/home.yaml'),
+  schema: z.object({}),
+});
+
+export const collections = { geral, home };
