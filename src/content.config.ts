@@ -95,6 +95,11 @@ const home = defineCollection({
       itens: z.array(z.object({ nome: z.string(), prazo: z.string() })),
       outra: z.object({ texto: z.string(), chamada: z.string(), href: z.string().regex(/^[/#]/) }),
     }),
+    provas: z.object({
+      rotuloAcessivel: z.string(),
+      numeros: z.array(z.object({ rotulo: z.string(), valor: z.string(), destaque: z.boolean() })),
+      depoimento: z.object({ texto: z.string(), autor: z.string() }),
+    }),
   }),
 });
 

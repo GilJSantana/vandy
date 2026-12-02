@@ -1,0 +1,73 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Texto from '../Texto.astro';
+
+interface Props {
+  conteudo: CollectionEntry<'home'>['data']['provas'];
+}
+const { conteudo: c } = Astro.props;
+---
+
+<section class="secao secao--superficie provas" aria-label={c.rotuloAcessivel}>
+  <div class="container grade">
+    <dl class="numeros">
+      {c.numeros.map((n) => (
+        <div class="cartao numero">
+          <dt class="rotulo-mono">{n.rotulo}</dt>
+          <dd class:list={['numero__valor', { 'numero__valor--destaque': n.destaque }]}>
+            <Texto texto={n.valor} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <figure class="cartao depoimento">
+      <blockquote>
+        “<Texto texto={c.depoimento.texto} />”
+      </blockquote>
+      <figcaption class="rotulo-mono">
+        <Texto texto={c.depoimento.autor} />
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .provas {
+    padding-block: calc(var(--espaco-secao) - var(--espaco-1));
+  }
+  .grade,
+  .numeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-4);
+  }
+  .numeros {
+    flex: 3 1 660px;
+    margin: 0;
+  }
+  .numero {
+    flex: 1 1 200px;
+  }
+  .numero__valor {
+    margin: var(--espaco-1) 0 0;
+    font-family: var(--fonte-display);
+    font-weight: 800;
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+  .numero__valor :global(.marcador) {
+    font-family: inherit;
+  }
+  .numero__valor--destaque {
+    color: var(--cor-acao);
+  }
+  .depoimento {
+    flex: 2 1 460px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+  }
+  blockquote {
+    font-size: var(--tamanho-corpo-grande);
+  }
+</style>

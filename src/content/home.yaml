@@ -127,3 +127,12 @@ home:
       - { nome: Baixada Santista, prazo: '[PRAZO]' }
       - { nome: São José do Rio Preto, prazo: '[PRAZO]' }
     outra: { texto: Outra cidade?, chamada: Consulte, href: '#contato' }
+  provas:
+    rotuloAcessivel: A Vandy em números
+    numeros:
+      - { rotulo: No mercado há, valor: '[Nº] anos', destaque: true }
+      - { rotulo: Clientes ativos, valor: '[Nº]', destaque: false }
+      - { rotulo: Cidades atendidas, valor: '[Nº]', destaque: true }
+    depoimento:
+      texto: '[DEPOIMENTO REAL DE UM CLIENTE, COM AUTORIZAÇÃO]'
+      autor: '[NOME] · [EMPRESA] · [CIDADE]'
