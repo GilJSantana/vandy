@@ -95,7 +95,7 @@ home:
         titulo: Clube ou assessoria de triathlon
         nota: Equipamento de treino diário e de prova, para equipes e atletas.
         itens:
-          - { nome: Óculos Extreme Triathlon, águas abertas, marca: Hammerhead }
+          - { nome: 'Óculos Extreme Triathlon, águas abertas', marca: Hammerhead }
           - { nome: Óculos Phantom para treino diário, marca: Hammerhead }
           - { nome: Sunga Boxer MH04 e maiô Helanca, marca: Hammerhead }
           - { nome: Toucas de silicone, marca: Hammerhead }
@@ -126,7 +126,7 @@ home:
       - { nome: Vale do Paraíba, prazo: '[PRAZO]' }
       - { nome: Baixada Santista, prazo: '[PRAZO]' }
       - { nome: São José do Rio Preto, prazo: '[PRAZO]' }
-    outra: { texto: Outra cidade?, chamada: Consulte, href: '#contato' }
+    outra: { texto: 'Outra cidade?', chamada: Consulte, href: '#contato' }
   provas:
     rotuloAcessivel: A Vandy em números
     numeros:

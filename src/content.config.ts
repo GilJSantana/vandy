@@ -3,11 +3,11 @@ import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Links internos começam com "/" ou "#"; links externos (como a loja) vêm de src/config.ts.
-const link = z.object({ texto: z.string(), href: z.string().regex(/^[/#]/) });
+const link = z.strictObject({ texto: z.string(), href: z.string().regex(/^[/#]/) });
 
 const geral = defineCollection({
   loader: file('src/content/geral.yaml'),
-  schema: z.object({
+  schema: z.strictObject({
     nomeSite: z.string(),
     rotuloInicio: z.string(),
     subtituloMarca: z.array(z.string()),
@@ -15,7 +15,7 @@ const geral = defineCollection({
     navegacao: z.array(link),
     botaoCliente: z.string(),
     botaoRevender: link,
-    rodape: z.object({
+    rodape: z.strictObject({
       descricao: z.string(),
       navegacao: z.array(link),
       textoLoja: z.string(),
@@ -27,39 +27,39 @@ const geral = defineCollection({
 // Uma entrada por página; um bloco por seção. Textos com [ASSIM] marcam dado que falta.
 const home = defineCollection({
   loader: file('src/content/home.yaml'),
-  schema: z.object({
-    abertura: z.object({
+  schema: z.strictObject({
+    abertura: z.strictObject({
       selo: z.string(),
       titulo: z.string(),
       tituloDestaque: z.string(),
       subtitulo: z.string(),
       botaoRevender: link,
       botaoCliente: z.string(),
-      passos: z.object({
+      passos: z.strictObject({
         titulo: z.string(),
-        itens: z.array(z.object({ titulo: z.string(), texto: z.string() })),
+        itens: z.array(z.strictObject({ titulo: z.string(), texto: z.string() })),
       }),
     }),
-    segmentos: z.object({
+    segmentos: z.strictObject({
       rotulo: z.string(),
       titulo: z.string(),
       apoio: z.string(),
       chamada: z.string(),
       cartoes: z.array(
-        z.object({
+        z.strictObject({
           mix: z.enum(['loja', 'escola', 'academia', 'clube']),
           titulo: z.string(),
           texto: z.string(),
         }),
       ),
     }),
-    porQue: z.object({
+    porQue: z.strictObject({
       rotulo: z.string(),
       titulo: z.string(),
       apoio: z.string(),
-      itens: z.array(z.object({ rotulo: z.string(), titulo: z.string(), texto: z.string() })),
+      itens: z.array(z.strictObject({ rotulo: z.string(), titulo: z.string(), texto: z.string() })),
     }),
-    mix: z.object({
+    mix: z.strictObject({
       rotulo: z.string(),
       titulo: z.string(),
       apoio: z.string(),
@@ -68,39 +68,45 @@ const home = defineCollection({
       selo: z.string(),
       botao: link,
       segmentos: z.array(
-        z.object({
+        z.strictObject({
           id: z.enum(['loja', 'escola', 'academia', 'clube']),
           nome: z.string(),
           titulo: z.string(),
           nota: z.string(),
-          itens: z.array(z.object({ nome: z.string(), marca: z.string() })),
+          itens: z.array(z.strictObject({ nome: z.string(), marca: z.string() })),
         }),
       ),
     }),
-    marcas: z.object({
+    marcas: z.strictObject({
       rotulo: z.string(),
       titulo: z.string(),
-      itens: z.array(z.object({ nome: z.string(), logo: z.string(), texto: z.string() })),
-      convite: z.object({
+      itens: z.array(z.strictObject({ nome: z.string(), logo: z.string(), texto: z.string() })),
+      convite: z.strictObject({
         rotulo: z.string(),
         titulo: z.string(),
         chamada: z.string(),
         href: z.string().regex(/^[/#]/),
       }),
     }),
-    regioes: z.object({
+    regioes: z.strictObject({
       rotulo: z.string(),
       titulo: z.string(),
       apoio: z.string(),
-      itens: z.array(z.object({ nome: z.string(), prazo: z.string() })),
-      outra: z.object({ texto: z.string(), chamada: z.string(), href: z.string().regex(/^[/#]/) }),
+      itens: z.array(z.strictObject({ nome: z.string(), prazo: z.string() })),
+      outra: z.strictObject({
+        texto: z.string(),
+        chamada: z.string(),
+        href: z.string().regex(/^[/#]/),
+      }),
     }),
-    provas: z.object({
+    provas: z.strictObject({
       rotuloAcessivel: z.string(),
-      numeros: z.array(z.object({ rotulo: z.string(), valor: z.string(), destaque: z.boolean() })),
-      depoimento: z.object({ texto: z.string(), autor: z.string() }),
+      numeros: z.array(
+        z.strictObject({ rotulo: z.string(), valor: z.string(), destaque: z.boolean() }),
+      ),
+      depoimento: z.strictObject({ texto: z.string(), autor: z.string() }),
     }),
-    industrias: z.object({
+    industrias: z.strictObject({
       rotulo: z.string(),
       titulo: z.string(),
       apoio: z.string(),
