@@ -88,6 +88,13 @@ const home = defineCollection({
         href: z.string().regex(/^[/#]/),
       }),
     }),
+    regioes: z.object({
+      rotulo: z.string(),
+      titulo: z.string(),
+      apoio: z.string(),
+      itens: z.array(z.object({ nome: z.string(), prazo: z.string() })),
+      outra: z.object({ texto: z.string(), chamada: z.string(), href: z.string().regex(/^[/#]/) }),
+    }),
   }),
 });
 

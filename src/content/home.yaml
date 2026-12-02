@@ -114,3 +114,16 @@ home:
       titulo: Sua marca pode estar aqui.
       chamada: Represente sua marca
       href: '#industrias'
+  regioes:
+    rotulo: Onde atendemos
+    titulo: Do interior ao litoral, sem depender de visita.
+    apoio: Atendimento remoto por WhatsApp, pedido online e entrega por transportadora em todo o estado.
+    itens:
+      - { nome: Grande São Paulo, prazo: '[PRAZO]' }
+      - { nome: Campinas, prazo: '[PRAZO]' }
+      - { nome: Ribeirão Preto, prazo: '[PRAZO]' }
+      - { nome: Sorocaba, prazo: '[PRAZO]' }
+      - { nome: Vale do Paraíba, prazo: '[PRAZO]' }
+      - { nome: Baixada Santista, prazo: '[PRAZO]' }
+      - { nome: São José do Rio Preto, prazo: '[PRAZO]' }
+    outra: { texto: Outra cidade?, chamada: Consulte, href: '#contato' }

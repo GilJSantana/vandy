@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Texto from '../Texto.astro';
+
+interface Props {
+  conteudo: CollectionEntry<'home'>['data']['regioes'];
+}
+const { conteudo: c } = Astro.props;
+---
+
+<section id="regioes" class="secao" aria-labelledby="regioes-titulo">
+  <div class="container">
+    <p class="rotulo-secao">{c.rotulo}</p>
+    <h2 id="regioes-titulo" class="titulo-secao">
+      {c.titulo}
+    </h2>
+    <p class="apoio-secao">{c.apoio}</p>
+    <ul class="regioes">
+      {c.itens.map((regiao) => (
+        <li class="regiao">
+          <span class="regiao__nome">{regiao.nome}</span>
+          <span class="regiao__prazo">
+            <Texto texto={regiao.prazo} />
+          </span>
+        </li>
+      ))}
+      <li class="regiao regiao--outra">
+        <span class="regiao__nome">{c.outra.texto}</span>
+        <a class="chamada" href={c.outra.href}>
+          {c.outra.chamada} <span aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .regioes {
+    list-style: none;
+    margin: var(--espaco-7) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+  .regiao {
+    flex: 1 1 260px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-1);
+    padding: var(--espaco-4) var(--espaco-5);
+    background: var(--cor-superficie);
+    border: var(--borda);
+    border-radius: var(--raio-botao-grande);
+  }
+  .regiao__nome {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .regiao__prazo {
+    font-size: var(--tamanho-rotulo);
+  }
+  .regiao--outra {
+    background: var(--cor-fundo);
+    border: 1px dashed var(--cor-aco);
+  }
+  .regiao--outra .regiao__nome {
+    color: var(--cor-aco);
+  }
+  .regiao--outra a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-clicavel);
+    text-decoration: none;
+  }
+</style>
