@@ -13,7 +13,7 @@ Quando a resposta chegar: troque o marcador no arquivo indicado, marque o item a
 | --- | --- | --- |
 | [ ] | `marcas/vistho.md` `[DESCRIÇÃO DA LINHA VISTHO]` | Quais linhas da Vistho a Vandy representa, e como você descreveria a marca em uma frase? Se houver produtos Vistho no mix de lojas ou de academias, quais são? |
 | [ ] | `politica.md` `[RAZÃO SOCIAL]`, `[CNPJ DA VANDY]`, `[ENDEREÇO]` | Qual é a razão social, o CNPJ e o endereço da sede da Vandy, como estão no cartão CNPJ? |
-| [ ] | `politica.md` `[E-MAIL DE PRIVACIDADE]` (2 vezes) | Qual e-mail vai receber os pedidos de acesso, correção ou exclusão de dados, e quem vai responder? |
+| [ ] | `politica.md` `[E-MAIL DE PRIVACIDADE]` (2 vezes) | Os pedidos de acesso, correção ou exclusão de dados podem ir para `representacoes@vandy.com.br`, ou haverá outro e-mail? Quem vai responder? |
 | [ ] | `politica.md` `[PRAZO DE RESPOSTA]` | Em quantos dias a Vandy se compromete a responder um pedido sobre dados pessoais? |
 | [ ] | `politica.md` `[PRAZO DE GUARDA PARA CLIENTES]` | Por quanto tempo a Vandy guarda os dados de quem vira cliente (contabilidade, notas, histórico de pedidos)? |
 | [ ] | `politica.md` `[CONFIRMAR SE O SITE USARÁ COOKIES OU FERRAMENTAS DE MEDIÇÃO, COMO AS DO GOOGLE ADS]` | O site vai usar Google Ads, Google Analytics ou outra ferramenta de medição? Se sim, quais? |
@@ -31,6 +31,18 @@ invertida por CSS para o fundo escuro.
 | [ ] | Logos vetoriais (SVG ou PDF) da Hammerhead e da Vistho, com a versão para fundo escuro | Você pode pedir à Hammerhead e à Vistho os logos oficiais em vetor (SVG ou PDF), incluindo a versão para fundo escuro, e o manual de uso da marca? |
 | [ ] | Autorização de uso das marcas no site | A Hammerhead e a Vistho autorizam, por escrito (e-mail serve), o uso do logo e do nome no site da Vandy como representante? Há alguma regra (tamanho, cor, texto obrigatório)? |
 
+## Dados confirmados
+
+Preenchidos em `src/content/geral.yaml` (`empresa` e `contato`), com a data da revisão em
+`revisadoEm`, que aparece no site ao lado dos números. Os anos de mercado são calculados no
+build a partir de `desde` (só anos completos), então mudam sozinhos na primeira publicação
+de cada ano.
+
+| | Dado | Quando revisar |
+| --- | --- | --- |
+| [x] | Início (2015), clientes ativos (44), cidades atendidas (89), revisado em 2026-12-03 | A cada trimestre, ou antes de campanha: pergunte ao dono se os números de clientes ativos e de cidades atendidas mudaram, e atualize `revisadoEm`. |
+| [x] | WhatsApp comercial e e-mail `representacoes@vandy.com.br` | Quando o número ou o e-mail mudar. |
+
 ## Retirado do site até haver o dado
 
 Estes trechos saíram em 2026-12-03 para o site não publicar `[ASSIM]`. Onde fazia falta, o
@@ -39,9 +51,7 @@ Cada um volta quando o dono responder.
 
 | | O que saiu | Pergunta para o dono |
 | --- | --- | --- |
-| [ ] | WhatsApp e e-mail comercial (contato, mensagem de erro do formulário, "Prefere conversar?") | Qual número de WhatsApp e qual e-mail comercial podemos publicar no site? |
-| [ ] | Seção de provas da home e "A Vandy em números" em Quem somos | Há quantos anos a Vandy está no mercado, quantos clientes ativos ela tem hoje e quantas cidades atende? Os números precisam poder ser comprovados. |
-| [ ] | Depoimento de cliente na home | Algum cliente aceita dar um depoimento de uma ou duas frases, com nome, empresa e cidade, e autorizar por escrito o uso no site? |
+| [ ] | Depoimento de cliente na home (a seção de números voltou sem ele) | Algum cliente aceita dar um depoimento de uma ou duas frases, com nome, empresa e cidade, e autorizar por escrito o uso no site? |
 | [ ] | Pedido mínimo e condições de pagamento (card "Condições" da home) | Qual é o pedido mínimo, quais são as condições de pagamento e como funciona o frete? |
 | [ ] | Prazo de entrega por região (Onde atendemos) | Qual é o prazo de entrega, em dias úteis, para cada região: Grande São Paulo, Campinas, Ribeirão Preto, Sorocaba, Vale do Paraíba, Baixada Santista e São José do Rio Preto? |
 | [ ] | Prazo de resposta para indústrias | Em quanto tempo a Vandy responde a uma indústria que pede representação? |
