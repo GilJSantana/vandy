@@ -16,7 +16,8 @@
     "prepare": "husky",
     "test:integracao": "vitest run --dir tests/integracao",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",
