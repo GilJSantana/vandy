@@ -15,7 +15,7 @@ NÃO há integração com a API da Mercos.
 - `npm run dev` — servidor local
 - `npm run check` — `astro check` + ESLint (rode antes de concluir qualquer tarefa)
 - `npm test` — Vitest (unidade, em `src/`)
-- `npm run test:integracao` — Vitest contra MariaDB e Mailpit (`docker compose up -d`)
+- `npm run test:integracao` — Vitest contra MariaDB e Mailpit (`docker compose up -d` e `npm run build` antes)
 - `npm run test:e2e` — Playwright
 - `npm run build` — build de produção (Astro + `dist/iniciar.mjs`)
 - `npm start` — migra o banco, agenda a limpeza diária e sobe o servidor (ADR 0011)
