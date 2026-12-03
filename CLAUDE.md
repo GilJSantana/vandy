@@ -63,7 +63,7 @@ Regras:
   vindo da URL ou do formulário (redirecionamento aberto).
 - Texto do site muda em `src/content/`, não dentro dos componentes.
 - Não inventar números, depoimentos, prazos ou clientes. Dado que falta vira marcador
-  `[ASSIM]` e entra na lista de pendências de `docs/conteudo-fase1.md`.
+  `[ASSIM]` e entra em `docs/pendencias-conteudo.md`, com a pergunta exata para o dono.
 - Dados pessoais nunca vão para logs. Erros registram o ID do lead, não nome ou telefone.
 - Migrações só acrescentam. Remover coluna exige duas versões (deixar de usar, depois remover).
 - Nunca insira referências ao Co-authored-by nas descrições de commits, PRs ou ADRs. Referências só em comentários de código.

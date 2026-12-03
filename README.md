@@ -60,7 +60,8 @@ Quando ele passar a aceitar a versão 7, remova a regra `ignore` de
 | [docs/arquitetura.md](docs/arquitetura.md) | Visão C4, fluxos, ambientes, modelo de dados |
 | [docs/adr/](docs/adr/README.md) | Registro das decisões de arquitetura |
 | [docs/identidade-visual.md](docs/identidade-visual.md) | Cores, tipografia, componentes e tom de voz |
-| [docs/conteudo-fase1.md](docs/conteudo-fase1.md) | Textos da home e pendências de conteúdo |
+| [docs/conteudo-fase1.md](docs/conteudo-fase1.md) | Textos aprovados da home |
+| [docs/pendencias-conteudo.md](docs/pendencias-conteudo.md) | O que falta por página, com a pergunta para o dono |
 | [docs/backlog.md](docs/backlog.md) | Sprints e critérios de pronto |
 | [docs/roteiro-virada.md](docs/roteiro-virada.md) | Passo a passo da troca de DNS |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Branches, commits, PRs e definição de pronto |

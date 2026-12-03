@@ -1,6 +1,6 @@
 /* global console, process */
 // Lista os marcadores [ASSIM] que ainda estão em src/content e sai com erro se houver algum.
-// Bloqueia a produção (CI na producao); na main só informa. Pendências: docs/conteudo-fase1.md.
+// Bloqueia a produção (CI na producao); na main só informa. Pendências: docs/pendencias-conteudo.md.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
