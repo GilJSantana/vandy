@@ -1,0 +1,75 @@
+---
+import { getEntry, type CollectionEntry } from 'astro:content';
+import { anosDeMercado } from '../../dominio/empresa';
+
+interface Props {
+  conteudo: CollectionEntry<'home'>['data']['provas'];
+}
+const { conteudo: c } = Astro.props;
+const empresa = (await getEntry('geral', 'layout'))?.data.empresa;
+if (!empresa) throw new Error('Dados da empresa não encontrados em src/content/geral.yaml');
+
+// Calculado no build: o número muda na primeira publicação depois da virada do ano.
+const anos = anosDeMercado(empresa.desde, new Date());
+const revisadoEm = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(
+  empresa.revisadoEm,
+);
+const numeros = [
+  { rotulo: c.anos, valor: anos, apoio: `${c.desde} ${empresa.desde}`, destaque: true },
+  { rotulo: c.clientes, valor: empresa.clientesAtivos, destaque: false },
+  { rotulo: c.cidades, valor: empresa.cidadesAtendidas, destaque: true },
+];
+---
+
+<section class="secao secao--superficie provas" aria-label={c.rotuloAcessivel}>
+  <div class="container">
+    <dl class="numeros">
+      {numeros.map((n) => (
+        <div class="cartao numero">
+          <dt class="rotulo-mono">{n.rotulo}</dt>
+          <dd class:list={['numero__valor', { 'numero__valor--destaque': n.destaque }]}>
+            {n.valor}
+          </dd>
+          {n.apoio && <dd class="numero__apoio">{n.apoio}</dd>}
+        </div>
+      ))}
+    </dl>
+    <p class="revisado">
+      {c.revisado} {revisadoEm}.
+    </p>
+  </div>
+</section>
+
+<style>
+  .provas {
+    padding-block: calc(var(--espaco-secao) - var(--espaco-1));
+  }
+  .numeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-4);
+    margin: 0;
+  }
+  .numero {
+    flex: 1 1 200px;
+  }
+  .numero__valor {
+    margin: var(--espaco-1) 0 0;
+    font-family: var(--fonte-display);
+    font-weight: 800;
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
+  .numero__valor--destaque {
+    color: var(--cor-acao);
+  }
+  .numero__apoio {
+    margin: 0;
+    color: var(--cor-aco);
+  }
+  .revisado {
+    margin-top: var(--espaco-3);
+    font-size: 0.8125rem;
+    color: var(--cor-aco);
+  }
+</style>

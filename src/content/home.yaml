@@ -88,6 +88,13 @@ home:
     # Prazo e frete não são publicados por região: o portal de pedidos informa no fechamento.
     entrega: { texto: Prazo de entrega e frete, chamada: Consultar no portal de pedidos }
     outra: { texto: 'Outra cidade?', chamada: Consulte, href: '#quero-revender' }
+  provas:
+    rotuloAcessivel: A Vandy em números
+    anos: Anos completos de mercado
+    desde: Desde
+    clientes: Clientes ativos
+    cidades: Cidades atendidas
+    revisado: Números revisados em
   industrias:
     rotulo: Para indústrias e marcas
     titulo: Não somos tiradores de pedido. Somos a força de venda da sua marca em São Paulo.
@@ -98,7 +105,9 @@ home:
     titulo: Comece a revender em poucos minutos.
     apoio: Preencha o cadastro e a Vandy envia catálogo, condições e um mix sugerido para o seu negócio.
     canais:
-      - { rotulo: Atendimento, valor: Estado de São Paulo }
+      whatsapp: WhatsApp
+      email: E-mail
+      atendimento: { rotulo: Atendimento, valor: Estado de São Paulo }
     cliente:
       titulo: Já é cliente?
       texto: Faça seu pedido no portal, com o catálogo completo e suas condições.
@@ -131,3 +140,4 @@ home:
         sucesso: Recebemos seu cadastro. A Vandy vai entrar em contato pelo WhatsApp informado.
         erro: Não foi possível enviar agora. Confira os campos e tente de novo.
       botao: Quero revender
+      alternativa: Prefere conversar? Chame no WhatsApp

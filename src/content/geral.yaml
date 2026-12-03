@@ -12,6 +12,18 @@ layout:
     - { texto: Onde atendemos, href: '/#regioes' }
     - { texto: Para indústrias, href: '/#industrias' }
   botaoCliente: Já sou cliente
+  # Dados da empresa confirmados pelo dono em revisadoEm. Os anos de mercado são calculados
+  # no build a partir de "desde" (src/dominio/empresa.ts).
+  empresa:
+    desde: 2015
+    clientesAtivos: 44
+    cidadesAtendidas: 89
+    revisadoEm: 2026-12-03
+  # WhatsApp: 55 + DDD + celular, só dígitos; o site formata e monta o link wa.me.
+  contato:
+    whatsapp: '5511991926890'
+    mensagemWhatsapp: Olá! Vim pelo site da Vandy e quero saber como revender.
+    email: representacoes@vandy.com.br
   botaoRevender: { texto: Quero revender, href: '/#quero-revender' }
   # Página 404: o texto fica em src/content/paginas/nao-encontrada.md.
   paginaNaoEncontrada:
