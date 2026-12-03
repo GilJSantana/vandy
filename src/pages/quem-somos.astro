@@ -1,0 +1,36 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { URL_LOJA } from '../config';
+
+const pagina = await getEntry('paginas', 'quem-somos');
+const geral = (await getEntry('geral', 'layout'))?.data;
+if (!pagina || !geral) throw new Error('Conteúdo de /quem-somos não encontrado em src/content/');
+const { Content } = await render(pagina);
+---
+
+<Base titulo={`${pagina.data.titulo} · ${geral.nomeSite}`}>
+  <article class="secao">
+    <div class="container texto-longo">
+      <h1 class="titulo-secao">{pagina.data.titulo}</h1>
+      <Content />
+      <div class="acoes">
+        <a class="botao botao--grande botao--primario" href={geral.botaoRevender.href}>
+          {geral.botaoRevender.texto}
+        </a>
+        <a class="botao botao--grande botao--secundario" href={URL_LOJA}>
+          {geral.botaoCliente}
+        </a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-6);
+  }
+</style>
