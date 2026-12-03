@@ -9,7 +9,4 @@ itens:
   - { nome: Óculos Extreme Triathlon, marca: Hammerhead }
   - { nome: Maiô Helanca e sunga Boxer MH04, marca: Hammerhead }
   - { nome: Toucas de silicone adulto e infantil, marca: Hammerhead }
-  - { nome: '[LINHA VISTHO]', marca: Vistho }
 ---
-
-[COMO A VANDY ATENDE LOJAS DE ARTIGOS ESPORTIVOS]

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import Texto from '../Texto.astro';
+import { URL_LOJA } from '../../config';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['porQue'];
@@ -25,6 +26,11 @@ const { conteudo: c } = Astro.props;
           <p class="item__texto">
             <Texto texto={item.texto} />
           </p>
+          {item.chamadaLoja && (
+            <a class="chamada item__chamada" href={URL_LOJA}>
+              {item.chamadaLoja} <span aria-hidden="true">→</span>
+            </a>
+          )}
         </li>
       ))}
     </ul>
@@ -60,5 +66,12 @@ const { conteudo: c } = Astro.props;
   }
   .item__texto {
     color: var(--cor-aco);
+  }
+  .item__chamada {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5ch;
+    min-height: var(--altura-clicavel);
+    text-decoration: none;
   }
 </style>

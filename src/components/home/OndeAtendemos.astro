@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Texto from '../Texto.astro';
+import { URL_LOJA } from '../../config';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['regioes'];
@@ -18,10 +18,7 @@ const { conteudo: c } = Astro.props;
     <ul class="regioes">
       {c.itens.map((regiao) => (
         <li class="regiao">
-          <span class="regiao__nome">{regiao.nome}</span>
-          <span class="regiao__prazo">
-            <Texto texto={regiao.prazo} />
-          </span>
+          <span class="regiao__nome">{regiao}</span>
         </li>
       ))}
       <li class="regiao regiao--outra">
@@ -31,6 +28,12 @@ const { conteudo: c } = Astro.props;
         </a>
       </li>
     </ul>
+    <p class="entrega">
+      {c.entrega.texto}:
+      <a class="chamada" href={URL_LOJA}>
+        {c.entrega.chamada} <span aria-hidden="true">→</span>
+      </a>
+    </p>
   </div>
 </section>
 
@@ -58,9 +61,6 @@ const { conteudo: c } = Astro.props;
     font-weight: 600;
     font-size: 1rem;
   }
-  .regiao__prazo {
-    font-size: var(--tamanho-rotulo);
-  }
   .regiao--outra {
     background: var(--cor-fundo);
     border: 1px dashed var(--cor-aco);
@@ -68,7 +68,12 @@ const { conteudo: c } = Astro.props;
   .regiao--outra .regiao__nome {
     color: var(--cor-aco);
   }
-  .regiao--outra a {
+  .entrega {
+    margin-top: var(--espaco-4);
+    color: var(--cor-aco);
+  }
+  .regiao--outra a,
+  .entrega a {
     display: inline-flex;
     align-items: center;
     gap: 0.5ch;
