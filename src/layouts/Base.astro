@@ -37,6 +37,13 @@ const atual = (href: string) =>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
+    <!-- Favicon derivado de src/assets/marca/base-limpa.png (docs/identidade-visual.md).
+         O .ico contém 16x16 e 32x32; sizes descreve o que está no arquivo. -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0A0A0A" />
     <meta name="description" content={descricao} />
     {indexavel ? (
       <link rel="canonical" href={canonica(Astro.url.pathname, Astro.site)} />
