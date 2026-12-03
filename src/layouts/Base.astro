@@ -25,6 +25,8 @@ const { titulo, descricao } = Astro.props;
 const texto = (await getEntry('geral', 'layout'))?.data;
 if (!texto) throw new Error('Conteúdo "geral/layout" não encontrado em src/content/geral.yaml');
 const ano = new Date().getFullYear();
+const atual = (href: string) =>
+  href === Astro.url.pathname.replace(/(.)\/$/, '$1') ? ('page' as const) : undefined;
 ---
 
 <!doctype html>
@@ -61,7 +63,9 @@ const ano = new Date().getFullYear();
         </div>
         <nav class="navegacao" aria-label="Principal">
           {texto.navegacao.map((item) => (
-            <a href={item.href}>{item.texto}</a>
+            <a href={item.href} aria-current={atual(item.href)}>
+              {item.texto}
+            </a>
           ))}
         </nav>
       </div>
@@ -79,7 +83,9 @@ const ano = new Date().getFullYear();
         </div>
         <nav class="rodape__navegacao" aria-label="Rodapé">
           {texto.rodape.navegacao.map((item) => (
-            <a href={item.href}>{item.texto}</a>
+            <a href={item.href} aria-current={atual(item.href)}>
+              {item.texto}
+            </a>
           ))}
           <a href={URL_LOJA}>{texto.rodape.textoLoja}</a>
         </nav>
@@ -153,8 +159,13 @@ const ano = new Date().getFullYear();
     text-decoration: none;
   }
   .navegacao a:hover,
-  .rodape__navegacao a:hover {
+  .rodape__navegacao a:hover,
+  [aria-current='page'] {
     color: var(--cor-texto);
+  }
+  [aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   /* Logo e ações dividem a primeira linha; a navegação ocupa a segunda.
      Numa linha só, os três somam ~1200px e o container tem 1136px.
