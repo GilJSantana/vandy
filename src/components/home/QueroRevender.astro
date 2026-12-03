@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { TURNSTILE_SITE_KEY } from 'astro:env/client';
 import { URL_LOJA } from '../../config';
 import Texto from '../Texto.astro';
 
@@ -22,7 +23,7 @@ const depois = [
 ] as const;
 ---
 
-<section id="contato" class="secao contato" aria-labelledby="contato-titulo">
+<section id="quero-revender" class="secao contato" aria-labelledby="contato-titulo">
   <div class="container grade">
     <div class="contato__texto">
       <p class="rotulo-secao">{c.rotulo}</p>
@@ -49,9 +50,23 @@ const depois = [
       </div>
     </div>
 
-    <!-- Visual até o Sprint 2: sem method nem action e com o botão desabilitado,
-         nada é enviado (nem pelo Enter). A rota /api/leads liga o envio. -->
-    <form class="formulario">
+    <!-- Com JS, o envio é por fetch e o resultado aparece em .formulario__estado.
+         Sem JS, o POST normal recebe 303 de volta para /?envio=ok|erro#quero-revender. -->
+    <form
+      class="formulario"
+      method="post"
+      action="/api/leads"
+      data-enviando={f.estados.enviando}
+      data-sucesso={f.estados.sucesso}
+      data-erro={f.estados.erro}
+    >
+      <input type="hidden" name="origem" value="/" />
+      <div class="isca" aria-hidden="true">
+        <label>
+          {f.isca}
+          <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
       <div class="campos">
         {antes.map((l) => (
           <label class:list={['campo', { 'campo--inteiro': 'inteiro' in l }]}>
@@ -93,21 +108,88 @@ const depois = [
           </label>
         ))}
       </div>
-      <label class="aceite">
-        <input type="checkbox" name="aceite" required />
-        <span>
-          {f.aceite} <span aria-hidden="true">*</span>
-        </span>
-      </label>
-      <button type="submit" class="botao botao--grande botao--primario" disabled>
+      <div class="aceite">
+        <input id="aceite" type="checkbox" name="aceite" required />
+        <label for="aceite">
+          {f.aceite.texto}
+          <a href={f.aceite.href} target="_blank">
+            {f.aceite.link}
+            <span class="visualmente-oculto"> {f.aceite.novaAba}</span>
+          </a>
+          . <span aria-hidden="true">*</span>
+        </label>
+      </div>
+      <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-language="pt-br"></div>
+      <button type="submit" class="botao botao--grande botao--primario">
         {f.botao} <span aria-hidden="true">→</span>
       </button>
+      <p class="formulario__estado" role="status" tabindex="-1"></p>
       <p class="alternativa">
         <Texto texto={f.alternativa} />
       </p>
     </form>
   </div>
 </section>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+  type Estado = 'enviando' | 'sucesso' | 'erro';
+  const form = document.querySelector<HTMLFormElement>('form.formulario');
+  const estado = form?.querySelector<HTMLElement>('.formulario__estado');
+
+  function mostrar(tipo: Estado) {
+    if (!form || !estado) return;
+    estado.textContent = form.dataset[tipo] ?? '';
+    estado.dataset['tipo'] = tipo;
+    if (tipo !== 'enviando') estado.focus();
+  }
+
+  if (form && estado) {
+    // Página e UTM de origem; nada além de utm_* sai da URL.
+    const utm = new URLSearchParams(
+      [...new URLSearchParams(location.search)].filter(([k]) => k.startsWith('utm_')),
+    ).toString();
+    const origem = form.querySelector<HTMLInputElement>('input[name="origem"]');
+    if (origem) origem.value = location.pathname + (utm ? `?${utm}` : '');
+
+    // Volta do envio sem JS (303 da rota).
+    const envio = new URLSearchParams(location.search).get('envio');
+    if (envio === 'ok' || envio === 'erro') {
+      mostrar(envio === 'ok' ? 'sucesso' : 'erro');
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
+
+    form.addEventListener('submit', async (evento) => {
+      evento.preventDefault();
+      if (form.getAttribute('aria-busy') === 'true') return;
+      form.setAttribute('aria-busy', 'true');
+      mostrar('enviando');
+
+      const corpo = new URLSearchParams();
+      for (const [nome, valor] of new FormData(form)) {
+        if (typeof valor === 'string') corpo.append(nome, valor);
+      }
+      let ok = false;
+      try {
+        const resposta = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: corpo,
+        });
+        ok = resposta.ok && ((await resposta.json()) as { ok?: unknown }).ok === true;
+      } catch {
+        // Rede fora: ok continua false e a mensagem de erro aparece.
+      }
+
+      form.removeAttribute('aria-busy');
+      if (ok) form.reset();
+      // O token do Turnstile vale para um envio só.
+      (window as { turnstile?: { reset(): void } }).turnstile?.reset();
+      mostrar(ok ? 'sucesso' : 'erro');
+    });
+  }
+</script>
 
 <style>
   .contato {
@@ -160,6 +242,7 @@ const depois = [
   }
 
   .formulario {
+    position: relative;
     flex: 1.3 1 480px;
     min-width: 0;
     display: flex;
@@ -211,6 +294,42 @@ const depois = [
     font-size: 0.875rem;
     line-height: 1.5;
     color: var(--cor-aco);
+  }
+  .aceite a {
+    color: var(--cor-acao);
+  }
+  .isca {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .cf-turnstile {
+    min-height: 65px;
+  }
+  .formulario__estado {
+    margin: 0;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .formulario__estado:not(:empty) {
+    padding: var(--espaco-2);
+    border: var(--borda);
+    border-radius: var(--raio-botao);
+    background: var(--cor-superficie);
+  }
+  .formulario__estado[data-tipo='sucesso'],
+  .formulario__estado[data-tipo='erro'] {
+    border-color: var(--cor-acao);
+  }
+  .formulario__estado:focus-visible {
+    outline: var(--foco);
+    outline-offset: 2px;
+  }
+  .formulario[aria-busy='true'] button[type='submit'] {
+    opacity: 0.7;
+    cursor: progress;
   }
   .aceite input {
     flex: none;

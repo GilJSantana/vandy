@@ -6,7 +6,7 @@ home:
     titulo: Conectamos o seu negócio às marcas que movem o esporte e o fitness em
     tituloDestaque: todo o estado de São Paulo.
     subtitulo: Marcas de esporte e fitness com atendimento direto, mix pensado para o seu negócio e reposição sem depender de visita. Do interior ao litoral.
-    botaoRevender: { texto: Quero revender, href: '#contato' }
+    botaoRevender: { texto: Quero revender, href: '#quero-revender' }
     botaoCliente: Já sou cliente · Fazer pedido
     passos:
       titulo: Como começar a revender
@@ -59,7 +59,7 @@ home:
     rotuloEscolha: 1. Seu tipo de negócio
     rotuloSugestao: 2. Mix sugerido
     selo: Ponto de partida
-    botao: { texto: Quero este mix · Falar com a Vandy, href: '#contato' }
+    botao: { texto: Quero este mix · Falar com a Vandy, href: '#quero-revender' }
     segmentos:
       - id: escola
         nome: Escola de natação
@@ -126,7 +126,7 @@ home:
       - { nome: Vale do Paraíba, prazo: '[PRAZO]' }
       - { nome: Baixada Santista, prazo: '[PRAZO]' }
       - { nome: São José do Rio Preto, prazo: '[PRAZO]' }
-    outra: { texto: 'Outra cidade?', chamada: Consulte, href: '#contato' }
+    outra: { texto: 'Outra cidade?', chamada: Consulte, href: '#quero-revender' }
   provas:
     rotuloAcessivel: A Vandy em números
     numeros:
@@ -140,7 +140,7 @@ home:
     rotulo: Para indústrias e marcas
     titulo: Não somos tiradores de pedido. Somos a força de venda da sua marca em São Paulo.
     apoio: Prospecção ativa, carteira de lojistas, escolas e academias em todo o estado, e acompanhamento do que sai da prateleira.
-    botao: { texto: Represente sua marca, href: '#contato' }
+    botao: { texto: Represente sua marca, href: '#quero-revender' }
     prazo: Resposta em até [PRAZO REAL]
   contato:
     rotulo: Quero revender
@@ -171,6 +171,15 @@ home:
       whatsapp: { rotulo: WhatsApp, exemplo: (11) 90000-0000 }
       email: { rotulo: E-mail, exemplo: voce@empresa.com.br }
       cnpj: { rotulo: CNPJ, exemplo: Opcional neste primeiro contato }
-      aceite: Autorizo a Vandy a usar estes dados para contato comercial, conforme a política de privacidade.
+      aceite:
+        texto: Autorizo a Vandy a usar estes dados para contato comercial, conforme a
+        link: política de privacidade
+        href: /politica-de-privacidade
+        novaAba: (abre em nova aba)
+      isca: Não preencha este campo
+      estados:
+        enviando: Enviando seu cadastro…
+        sucesso: Recebemos seu cadastro. A Vandy vai entrar em contato pelo WhatsApp informado.
+        erro: 'Não foi possível enviar agora. Confira os campos e tente de novo, ou chame no WhatsApp [NÚMERO].'
       botao: Quero revender
       alternativa: Prefere conversar? Chame no WhatsApp [NÚMERO]
