@@ -16,6 +16,12 @@ const geral = defineCollection({
     navegacao: z.array(link),
     botaoCliente: z.string(),
     botaoRevender: link,
+    paginaSegmento: z.strictObject({
+      rotulo: z.string(),
+      rotuloMix: z.string(),
+      selo: z.string(),
+      outros: z.string(),
+    }),
     rodape: z.strictObject({
       descricao: z.string(),
       navegacao: z.array(link),
@@ -68,15 +74,7 @@ const home = defineCollection({
       rotuloSugestao: z.string(),
       selo: z.string(),
       botao: link,
-      segmentos: z.array(
-        z.strictObject({
-          id: z.enum(['loja', 'escola', 'academia', 'clube']),
-          nome: z.string(),
-          titulo: z.string(),
-          nota: z.string(),
-          itens: z.array(z.strictObject({ nome: z.string(), marca: z.string() })),
-        }),
-      ),
+      saibaMais: z.string(),
     }),
     marcas: z.strictObject({
       rotulo: z.string(),
@@ -162,4 +160,18 @@ const politica = defineCollection({
   }),
 });
 
-export const collections = { geral, home, politica };
+// Um arquivo por segmento: alimenta o "Monte seu mix" da home e a página /segmentos/<id>.
+// O nome do arquivo é o id usado em #mix-<id> e nos cartões de "Quem atendemos".
+const segmentos = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/segmentos' }),
+  schema: z.strictObject({
+    ordem: z.number().int(),
+    nome: z.string(),
+    titulo: z.string(),
+    descricao: z.string().max(160),
+    nota: z.string(),
+    itens: z.array(z.strictObject({ nome: z.string(), marca: z.string() })).min(1),
+  }),
+});
+
+export const collections = { geral, home, politica, segmentos };

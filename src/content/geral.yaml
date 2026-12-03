@@ -12,6 +12,12 @@ layout:
     - { texto: Para indústrias, href: '/#industrias' }
   botaoCliente: Já sou cliente
   botaoRevender: { texto: Quero revender, href: '/#quero-revender' }
+  # Páginas /segmentos/<id>; o mix de cada uma vem de src/content/segmentos/.
+  paginaSegmento:
+    rotulo: Quem atendemos
+    rotuloMix: Mix sugerido
+    selo: Ponto de partida
+    outros: Outros segmentos
   rodape:
     descricao: Vandy Representações Comerciais · Estado de São Paulo
     navegacao:

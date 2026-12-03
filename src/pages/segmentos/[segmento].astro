@@ -1,0 +1,120 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ItensMix from '../../components/ItensMix.astro';
+import { URL_LOJA } from '../../config';
+
+export async function getStaticPaths() {
+  const segmentos = (await getCollection('segmentos')).sort((a, b) => a.data.ordem - b.data.ordem);
+  return segmentos.map((segmento) => ({
+    params: { segmento: segmento.id },
+    props: { segmento, outros: segmentos.filter((s) => s.id !== segmento.id) },
+  }));
+}
+
+const { segmento, outros } = Astro.props;
+const { data: s } = segmento;
+const { Content } = await render(segmento);
+const geral = (await getEntry('geral', 'layout'))?.data;
+if (!geral) throw new Error('Conteúdo "geral/layout" não encontrado em src/content/geral.yaml');
+const t = geral.paginaSegmento;
+---
+
+<Base titulo={`${s.titulo} · ${geral.nomeSite}`}>
+  <article class="secao">
+    <div class="container segmento">
+      <div class="texto-longo">
+        <p class="rotulo-secao">{t.rotulo}</p>
+        <h1 class="titulo-secao">{s.titulo}</h1>
+        <p class="apoio-secao">{s.nota}</p>
+        <Content />
+      </div>
+
+      <section class="cartao mix" aria-labelledby="mix-titulo">
+        <div class="mix__topo">
+          <h2 id="mix-titulo" class="rotulo-mono">
+            {t.rotuloMix}
+          </h2>
+          <span class="mix__selo">{t.selo}</span>
+        </div>
+        <ItensMix itens={s.itens} />
+        <div class="acoes">
+          <a class="botao botao--grande botao--primario" href={geral.botaoRevender.href}>
+            {geral.botaoRevender.texto}
+          </a>
+          <a class="botao botao--grande botao--secundario" href={URL_LOJA}>
+            {geral.botaoCliente}
+          </a>
+        </div>
+      </section>
+
+      <nav class="outros" aria-labelledby="outros-titulo">
+        <h2 id="outros-titulo" class="rotulo-mono">
+          {t.outros}
+        </h2>
+        <ul>
+          {outros.map((o) => (
+            <li>
+              <a href={`/segmentos/${o.id}`}>{o.data.titulo}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .segmento {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-7);
+  }
+  .mix {
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-3);
+    padding: var(--espaco-6);
+  }
+  .mix__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-1);
+  }
+  .mix__selo {
+    padding: calc(var(--espaco-1) / 2) var(--espaco-1);
+    border-radius: var(--raio-botao);
+    background: var(--cor-acao-fundo);
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo);
+    text-transform: uppercase;
+    color: var(--cor-acao);
+  }
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-2);
+  }
+  .outros ul {
+    list-style: none;
+    margin: var(--espaco-2) 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--espaco-5);
+  }
+  .outros a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-clicavel);
+  }
+  @media (max-width: 640px) {
+    .mix {
+      padding: var(--espaco-3);
+    }
+  }
+</style>

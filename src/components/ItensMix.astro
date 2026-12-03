@@ -1,0 +1,54 @@
+---
+import Texto from './Texto.astro';
+
+interface Props {
+  itens: { nome: string; marca: string }[];
+}
+---
+
+<ul class="itens">
+  {Astro.props.itens.map((item) => (
+    <li>
+      <span>
+        <Texto texto={item.nome} />
+      </span>
+      <span class="item__marca">{item.marca}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .itens {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+  }
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-2);
+    padding: var(--espaco-1) var(--espaco-2);
+    background: var(--cor-superficie);
+    border: var(--borda);
+    border-radius: var(--raio-botao);
+    line-height: 1.4;
+  }
+  .item__marca {
+    flex: none;
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo-pequeno);
+    text-transform: uppercase;
+    color: var(--cor-aco);
+  }
+  @media (max-width: 640px) {
+    li {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: calc(var(--espaco-1) / 2);
+    }
+  }
+</style>

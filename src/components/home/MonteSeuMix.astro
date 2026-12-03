@@ -1,11 +1,12 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import Texto from '../Texto.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ItensMix from '../ItensMix.astro';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['mix'];
 }
 const { conteudo: c } = Astro.props;
+const segmentos = (await getCollection('segmentos')).sort((a, b) => a.data.ordem - b.data.ordem);
 ---
 
 <section id="mix" class="secao" aria-labelledby="mix-titulo">
@@ -24,11 +25,11 @@ const { conteudo: c } = Astro.props;
         <p id="mix-escolha" class="rotulo-mono opcoes__rotulo">
           {c.rotuloEscolha}
         </p>
-        {c.segmentos.map((s, i) => (
+        {segmentos.map(({ id, data: s }, i) => (
           <button
             type="button"
             class="opcao"
-            data-mix={s.id}
+            data-mix={id}
             aria-pressed={i === 0 ? 'true' : 'false'}
           >
             {s.nome}
@@ -38,24 +39,19 @@ const { conteudo: c } = Astro.props;
       </div>
 
       <div class="paineis">
-        {c.segmentos.map((s) => (
-          <div class="painel" id={`mix-${s.id}`} data-painel={s.id}>
+        {segmentos.map(({ id, data: s }) => (
+          <div class="painel" id={`mix-${id}`} data-painel={id}>
             <div class="painel__topo">
               <p class="rotulo-mono">{c.rotuloSugestao}</p>
               <span class="painel__selo">{c.selo}</span>
             </div>
             <h3>{s.titulo}</h3>
             <p class="painel__nota">{s.nota}</p>
-            <ul class="itens">
-              {s.itens.map((item) => (
-                <li>
-                  <span>
-                    <Texto texto={item.nome} />
-                  </span>
-                  <span class="item__marca">{item.marca}</span>
-                </li>
-              ))}
-            </ul>
+            <ItensMix itens={s.itens} />
+            <a class="chamada painel__mais" href={`/segmentos/${id}`}>
+              {c.saibaMais}
+              <span class="visualmente-oculto">: {s.titulo}</span>
+            </a>
             <a class="botao botao--primario painel__botao" href={c.botao.href}>
               {c.botao.texto} <span aria-hidden="true">→</span>
             </a>
@@ -194,42 +190,17 @@ const { conteudo: c } = Astro.props;
   .painel__nota {
     color: var(--cor-aco);
   }
-  .itens {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaco-1);
-  }
-  .itens li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--espaco-2);
-    padding: var(--espaco-1) var(--espaco-2);
-    background: var(--cor-superficie);
-    border: var(--borda);
-    border-radius: var(--raio-botao);
-    line-height: 1.4;
-  }
-  .item__marca {
-    flex: none;
-    font-family: var(--fonte-mono);
-    font-size: var(--tamanho-rotulo-pequeno);
-    text-transform: uppercase;
-    color: var(--cor-aco);
-  }
   @media (max-width: 640px) {
     .mix,
     .painel {
       padding: var(--espaco-3);
     }
-    .itens li {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: calc(var(--espaco-1) / 2);
-    }
+  }
+  .painel__mais {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-clicavel);
   }
   .painel__botao {
     min-height: var(--altura-campo);
