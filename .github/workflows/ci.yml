@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main]
+    branches: [main, producao]
 
 permissions:
   contents: read
@@ -29,6 +29,10 @@ jobs:
         run: npx prettier --check .
       - name: Testes
         run: npm test
+      # Marcadores [ASSIM] não podem chegar à produção; na main só aparecem como aviso.
+      - name: Marcadores pendentes
+        run: npm run verificar:marcadores
+        continue-on-error: ${{ github.ref != 'refs/heads/producao' }}
       - name: Auditoria de dependências
         run: npm audit --audit-level=high
       - name: Build

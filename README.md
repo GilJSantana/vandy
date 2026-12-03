@@ -43,6 +43,7 @@ Comandos principais (definidos no `package.json` no sprint 0):
 | `npm start` | Migra o banco, agenda a limpeza diária e sobe o servidor |
 | `npm run db:generate` | Gera migração a partir do schema |
 | `npm run db:migrate` | Aplica migrações |
+| `npm run verificar:marcadores` | Lista marcadores `[ASSIM]` pendentes em `src/content/` |
 
 ## Dependências
 

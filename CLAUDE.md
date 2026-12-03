@@ -20,6 +20,7 @@ NÃO há integração com a API da Mercos.
 - `npm run build` — build de produção (Astro + `dist/iniciar.mjs`)
 - `npm start` — migra o banco, agenda a limpeza diária e sobe o servidor (ADR 0011)
 - `npm run db:generate` / `npm run db:migrate` — migrações Drizzle
+- `npm run verificar:marcadores` — lista marcadores `[ASSIM]` em `src/content/` (bloqueia a produção)
 
 ## Arquitetura: portas e adaptadores
 

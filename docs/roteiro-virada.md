@@ -10,6 +10,7 @@ para `pedidos.vandy.com.br` e o site institucional assume o domínio principal.
 - [ ] Mercos ativa a loja em `pedidos.vandy.com.br`; testar se abre com HTTPS.
 - [ ] Confirmar se a loja pode responder nos dois endereços por um período.
 - [ ] Obter da Mercos o formato das URLs de produto e configurar os redirecionamentos.
+- [ ] `npm run verificar:marcadores` sem pendências (o CI da `producao` bloqueia se houver).
 
 ## No dia
 

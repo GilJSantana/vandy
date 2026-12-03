@@ -17,7 +17,8 @@
     "test:integracao": "vitest run --dir tests/integracao",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "verificar:marcadores": "node scripts/verificar-marcadores.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",
