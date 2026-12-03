@@ -22,6 +22,16 @@ antes da etapa 1 do Google Ads do piloto.
 7. `docker-compose.yml` com MariaDB na mesma versão da Hostinger.
 8. Tokens da identidade visual em `src/styles/tokens.css` e layout base com cabeçalho e rodapé.
 
+## Adiado
+
+- **Redirecionamento de links antigos da loja** (Sprint 3, ADR 0004). Saiu do Sprint 3 em
+  2026-12-03: depende do formato das URLs do catálogo, que a Mercos ainda não informou
+  (`docs/roteiro-virada.md`). Até lá, link antigo que chegar a `vandy.com.br` cai na 404, que
+  leva ao portal de pedidos. Volta ao backlog quando o formato chegar, e precisa estar
+  pronto antes da virada de DNS (Sprint 4). Plano: lista fixa de prefixos em `src/config.ts`,
+  301 para `URL_LOJA` com o mesmo caminho e host fixo (sem redirecionamento aberto), e teste
+  de que caminhos fora da lista continuam em 404.
+
 ## Fora da Fase 1
 
 - Painel para consultar leads (traz junto o parâmetro de destinatário — ADR 0008)
