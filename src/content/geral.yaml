@@ -1,7 +1,7 @@
 # Textos do cabeçalho e do rodapé. Links para a loja usam URL_LOJA (src/config.ts).
 layout:
   nomeSite: Vandy Representações
-  rotuloInicio: Vandy Representações, início
+  rotuloInicio: Vandy Representações Comerciais, início
   subtituloMarca: [Representações, Comerciais]
   pularParaConteudo: Pular para o conteúdo
   navegacao:
