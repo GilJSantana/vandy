@@ -6,7 +6,7 @@ import { join } from 'node:path';
 
 // Marcador = maiúsculas entre colchetes ([NÚMERO], [R$ VALOR], [Nº]); listas YAML como
 // [Representações, Comerciais] e links Markdown [texto](url) não contam.
-const MARCADOR = /\[[\p{Lu}\d][\p{Lu}\d\s$.,/–ºª-]*\](?!\()/gu;
+const MARCADOR = /\[[\p{Lu}\d][\p{Lu}\d\s$.,:/–ºª-]*\](?!\()/gu;
 
 const encontrados = [];
 for (const arquivo of readdirSync('src/content', { recursive: true })) {

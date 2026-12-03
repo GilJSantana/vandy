@@ -7,7 +7,7 @@ descricao: A Vandy Representações Comerciais leva marcas de esporte e fitness 
 
 ## Nossa história
 
-[HISTÓRIA DA VANDY: ANO DE FUNDAÇÃO, QUEM FUNDOU E COMO COMEÇOU]
+[HISTÓRIA DA VANDY, ANO DE FUNDAÇÃO, QUEM FUNDOU E COMO COMEÇOU]
 
 ## Como trabalhamos
 
