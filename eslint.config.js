@@ -15,7 +15,14 @@ export default defineConfig(
     rules: {
       'no-restricted-imports': [
         'error',
-        { patterns: [{ regex: '^(?!\\./)', message: 'O domínio só importa de src/dominio.' }] },
+        {
+          patterns: [
+            {
+              regex: '^(?!\\./|vitest$)',
+              message: 'O domínio só importa de src/dominio (testes podem usar vitest).',
+            },
+          ],
+        },
       ],
     },
   },

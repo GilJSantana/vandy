@@ -21,6 +21,24 @@ export interface Lead extends NovoLead {
   criadoEm: Date;
 }
 
+/** Aceite LGPD: qual versão da política, quando e de qual IP (só o hash). */
+export interface Consentimento {
+  leadId: string;
+  versaoPolitica: string;
+  aceitoEm: Date;
+  ipHash: string;
+}
+
+/** Leads não convertidos ficam guardados por este prazo (ADR 0009). */
+export const RETENCAO_MESES = 12;
+
 export function criarLead(dados: NovoLead, id: string, agora: Date): Lead {
   return { ...dados, id, status: 'novo', criadoEm: agora };
+}
+
+/** Leads criados antes desta data já passaram do prazo de retenção. */
+export function inicioRetencao(agora: Date): Date {
+  const data = new Date(agora);
+  data.setUTCMonth(data.getUTCMonth() - RETENCAO_MESES);
+  return data;
 }
