@@ -1,5 +1,6 @@
 // Único lugar que liga portas a adaptadores. Configuração só por variável de
 // ambiente (hPanel em hml/produção, .env local); nenhum valor fica no código.
+import { createHmac } from 'node:crypto';
 import { criarBanco, migrar } from './adaptadores/drizzle/conexao';
 import { RepositorioLeadsDrizzle } from './adaptadores/drizzle/repositorio-leads-drizzle';
 import { NotificadorSmtp } from './adaptadores/smtp/notificador-smtp';
@@ -48,6 +49,27 @@ let instancia: Portas | undefined;
 export function portas(): Portas {
   instancia ??= criarPortas();
   return instancia;
+}
+
+export interface Ambiente {
+  /** Origem pública do site (SITE_URL), para comparar com o cabeçalho Origin. */
+  origemSite: string;
+  /** HMAC-SHA256 do IP com IP_HASH_SALT: 64 caracteres hex; o IP não é guardado. */
+  hashIp(ip: string): string;
+}
+
+let ambienteCriado: Ambiente | undefined;
+
+export function ambiente(): Ambiente {
+  if (!ambienteCriado) {
+    const origemSite = new URL(exigir('SITE_URL')).origin;
+    const sal = exigir('IP_HASH_SALT');
+    ambienteCriado = {
+      origemSite,
+      hashIp: (ip) => createHmac('sha256', sal).update(ip).digest('hex'),
+    };
+  }
+  return ambienteCriado;
 }
 
 /** Aplica as migrações pendentes. Roda na inicialização, antes do servidor (ADR 0006). */

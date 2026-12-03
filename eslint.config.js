@@ -10,6 +10,10 @@ export default defineConfig(
   tseslint.configs.strict,
   astro.configs.recommended,
   {
+    // `const { campo, ...resto } = x` para descartar um campo é intencional.
+    rules: { '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }] },
+  },
+  {
     // O domínio não importa nada de fora de src/dominio (ADR 0005).
     files: ['src/dominio/**'],
     rules: {

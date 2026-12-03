@@ -173,4 +173,6 @@ Rollback: reapontar `producao` para a tag anterior.
 | `LEADS_AVISO_PARA` | Destinatários dos avisos, separados por vírgula |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Anti-robô |
 | `IP_HASH_SALT` | Sal do hash de IP |
-| `POLITICA_VERSAO` | Versão vigente da política de privacidade |
+| `SITE_URL` | Endereço público; o `Origin` do formulário é comparado com ele (ADR 0012) |
+
+A versão da política de privacidade fica no frontmatter de `src/content/politica.md`.
