@@ -204,12 +204,15 @@ const segmentos = defineCollection({
 // Uma marca por arquivo: o resumo vai para a home, o corpo para a página /marcas.
 const marcas = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/marcas' }),
-  schema: z.strictObject({
-    ordem: z.number().int(),
-    nome: z.string(),
-    logo: z.string(),
-    resumo: z.string(),
-  }),
+  schema: ({ image }) =>
+    z.strictObject({
+      ordem: z.number().int(),
+      nome: z.string(),
+      // Arquivo em src/assets/marcas/, otimizado no build.
+      logo: image(),
+      logoAlt: z.string().min(20),
+      resumo: z.string(),
+    }),
 });
 
 // Páginas de texto corrido (quem somos, introdução de marcas): título, descrição e corpo.
