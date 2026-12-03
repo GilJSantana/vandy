@@ -2,6 +2,7 @@
 import { getEntry } from 'astro:content';
 import Logo from '../components/Logo.astro';
 import { URL_LOJA } from '../config';
+import { canonica } from '../seo';
 import '@fontsource/roboto/700.css';
 import '@fontsource/roboto/800.css';
 import '@fontsource/roboto/900.css';
@@ -16,9 +17,11 @@ import '../styles/global.css';
 
 interface Props {
   titulo: string;
+  /** Meta description: até 160 caracteres, vinda de src/content/. */
+  descricao: string;
 }
 
-const { titulo } = Astro.props;
+const { titulo, descricao } = Astro.props;
 const texto = (await getEntry('geral', 'layout'))?.data;
 if (!texto) throw new Error('Conteúdo "geral/layout" não encontrado em src/content/geral.yaml');
 const ano = new Date().getFullYear();
@@ -30,6 +33,8 @@ const ano = new Date().getFullYear();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonica(Astro.url.pathname, Astro.site)} />
   </head>
   <body>
     <a class="pular" href="#conteudo">

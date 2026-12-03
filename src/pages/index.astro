@@ -16,7 +16,7 @@ const home = (await getEntry('home', 'home'))?.data;
 if (!home) throw new Error('Conteúdo "home" não encontrado em src/content/home.yaml');
 ---
 
-<Base titulo={nomeSite}>
+<Base titulo={nomeSite} descricao={home.abertura.subtitulo}>
   <Abertura conteudo={home.abertura} />
   <QuemAtendemos conteudo={home.segmentos} />
   <PorQueVandy conteudo={home.porQue} />

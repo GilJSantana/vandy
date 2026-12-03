@@ -3,6 +3,7 @@ titulo: Política de privacidade
 # Muda a cada alteração de texto; cada aceite do formulário grava a versão vigente.
 versao: '2026-12-03'
 atualizadaEm: 3 de dezembro de 2026
+descricao: Como a Vandy Representações Comerciais trata os dados pessoais enviados pelo formulário do site, conforme a LGPD.
 ---
 
 Esta política explica quais dados pessoais a Vandy Representações Comerciais recebe pelo

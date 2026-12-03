@@ -156,6 +156,7 @@ const politica = defineCollection({
     titulo: z.string(),
     versao: z.string().min(1).max(40),
     atualizadaEm: z.string(),
+    descricao: z.string().max(160),
   }),
 });
 

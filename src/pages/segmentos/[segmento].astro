@@ -20,7 +20,7 @@ if (!geral) throw new Error('Conteúdo "geral/layout" não encontrado em src/con
 const t = geral.paginaSegmento;
 ---
 
-<Base titulo={`${s.titulo} · ${geral.nomeSite}`}>
+<Base titulo={`${s.titulo} · ${geral.nomeSite}`} descricao={s.descricao}>
   <article class="secao">
     <div class="container segmento">
       <div class="texto-longo">

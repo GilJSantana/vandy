@@ -173,6 +173,6 @@ Rollback: reapontar `producao` para a tag anterior.
 | `LEADS_AVISO_PARA` | Destinatários dos avisos, separados por vírgula |
 | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY` | Anti-robô |
 | `IP_HASH_SALT` | Sal do hash de IP |
-| `SITE_URL` | Endereço público; o `Origin` do formulário é comparado com ele (ADR 0012) |
+| `SITE_URL` | Endereço público, lido no build e na execução: base da canônica, do `sitemap.xml` e do `robots.txt` (só `https://vandy.com.br` é indexável) e do `Origin` do formulário (ADR 0012) |
 
 A versão da política de privacidade fica no frontmatter de `src/content/politica.md`.
