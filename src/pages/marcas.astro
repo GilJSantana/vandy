@@ -16,7 +16,7 @@ const marcas = await Promise.all(
 const convite = home.marcas.convite;
 ---
 
-<Base titulo={`${pagina.data.titulo} · ${nomeSite}`}>
+<Base titulo={`${pagina.data.titulo} · ${nomeSite}`} descricao={pagina.data.descricao}>
   <article class="secao">
     <div class="container conteudo">
       <div class="texto-longo">

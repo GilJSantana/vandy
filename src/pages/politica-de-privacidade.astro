@@ -8,7 +8,7 @@ const { Content } = await render(politica);
 const nomeSite = (await getEntry('geral', 'layout'))?.data.nomeSite ?? '';
 ---
 
-<Base titulo={`${politica.data.titulo} · ${nomeSite}`}>
+<Base titulo={`${politica.data.titulo} · ${nomeSite}`} descricao={politica.data.descricao}>
   <article class="secao">
     <div class="container texto-longo">
       <h1 class="titulo-secao">{politica.data.titulo}</h1>

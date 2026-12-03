@@ -12,6 +12,8 @@ permissions:
 env:
   # Chave pública de teste da Cloudflare (sempre aprova): o build embute a chave do widget.
   TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+  # Base da canônica, do sitemap e do robots.txt (gerados no build) e do Origin do formulário.
+  SITE_URL: http://localhost:4321
 
 jobs:
   verificar:
@@ -73,7 +75,6 @@ jobs:
       SMTP_PASS: ci
       LEADS_AVISO_PARA: equipe@vandy.local
       TURNSTILE_SECRET_KEY: 1x0000000000000000000000000000000AA
-      SITE_URL: http://localhost:4321
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

@@ -9,7 +9,7 @@ if (!pagina || !geral) throw new Error('Conteúdo de /quem-somos não encontrado
 const { Content } = await render(pagina);
 ---
 
-<Base titulo={`${pagina.data.titulo} · ${geral.nomeSite}`}>
+<Base titulo={`${pagina.data.titulo} · ${geral.nomeSite}`} descricao={pagina.data.descricao}>
   <article class="secao">
     <div class="container texto-longo">
       <h1 class="titulo-secao">{pagina.data.titulo}</h1>
