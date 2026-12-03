@@ -126,8 +126,8 @@ sequenceDiagram
     R-->>V: 200 "Recebemos seu cadastro"
 ```
 
-Falha no e-mail não desfaz o cadastro: o lead fica gravado e o erro vai para o log
-com o ID do lead.
+Falha no e-mail não desfaz o cadastro: o lead fica gravado com `notificado_em` vazio
+e o erro vai para o log com o ID do lead. O envio exige TLS.
 
 ## 5. Modelo de dados
 
@@ -145,12 +145,15 @@ com o ID do lead.
 | origem | texto | Página e UTM de origem |
 | status | enum | novo, em contato, virou cliente, descartado |
 | criado_em | data e hora | UTC |
+| notificado_em | data e hora | UTC; vazio quando o aviso por e-mail falhou |
 
 **consentimentos**: id, lead_id, versao_politica, aceito_em, ip_hash (hash do IP com sal).
 
 **limite_envios**: chave (hash do IP), janela, contagem.
 
-Retenção: leads não convertidos são apagados 12 meses após `criado_em` (ADR 0009).
+Retenção: leads não convertidos são apagados 12 meses após `criado_em` (ADR 0009), com o
+consentimento (`ON DELETE CASCADE`). A mesma rotina diária apaga janelas de `limite_envios`
+com mais de um dia. Ela roda dentro do processo da aplicação (ADR 0011).
 
 ## 6. Ambientes e deploy
 

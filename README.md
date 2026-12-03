@@ -36,9 +36,11 @@ Comandos principais (definidos no `package.json` no sprint 0):
 | --- | --- |
 | `npm run dev` | Servidor local do Astro |
 | `npm run check` | `astro check` + ESLint + Prettier |
-| `npm test` | Vitest |
+| `npm test` | Testes de unidade (Vitest) |
+| `npm run test:integracao` | Testes de integração contra MariaDB e Mailpit (`docker compose up -d`) |
 | `npm run test:e2e` | Playwright |
-| `npm run build` | Build de produção |
+| `npm run build` | Build de produção (Astro + `dist/iniciar.mjs`) |
+| `npm start` | Migra o banco, agenda a limpeza diária e sobe o servidor |
 | `npm run db:generate` | Gera migração a partir do schema |
 | `npm run db:migrate` | Aplica migrações |
 

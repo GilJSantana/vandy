@@ -14,9 +14,11 @@ NÃO há integração com a API da Mercos.
 
 - `npm run dev` — servidor local
 - `npm run check` — `astro check` + ESLint (rode antes de concluir qualquer tarefa)
-- `npm test` — Vitest
+- `npm test` — Vitest (unidade, em `src/`)
+- `npm run test:integracao` — Vitest contra MariaDB e Mailpit (`docker compose up -d`)
 - `npm run test:e2e` — Playwright
-- `npm run build` — build de produção
+- `npm run build` — build de produção (Astro + `dist/iniciar.mjs`)
+- `npm start` — migra o banco, agenda a limpeza diária e sobe o servidor (ADR 0011)
 - `npm run db:generate` / `npm run db:migrate` — migrações Drizzle
 
 ## Arquitetura: portas e adaptadores
@@ -78,5 +80,6 @@ Referência visual da home: `docs/design/home-fase1.dc.html`.
 
 - Hostinger acompanha `main` (homologação) e `producao` (produção).
 - Variáveis de ambiente ficam no hPanel de cada aplicação.
-- Migrações rodam no comando de inicialização da aplicação, antes do servidor subir.
+- Migrações rodam no comando de inicialização da aplicação (`npm start` → `dist/iniciar.mjs`),
+  antes do servidor subir.
 - Node 22.

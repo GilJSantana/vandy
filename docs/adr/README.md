@@ -26,3 +26,4 @@ com a data e o que mudou:
 | [0008](0008-destinatario-de-avisos-em-variavel.md) | Destinatário dos avisos em variável de ambiente, sem painel | Aceito |
 | [0009](0009-retencao-de-leads-12-meses.md) | Retenção de leads não convertidos por 12 meses | Aceito |
 | [0010](0010-protecao-do-formulario.md) | Proteção do formulário em camadas | Aceito |
+| [0011](0011-inicializacao-compilada-e-limpeza-no-processo.md) | Inicialização compilada no build e limpeza diária no processo | Aceito |
