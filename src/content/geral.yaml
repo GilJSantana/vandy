@@ -19,5 +19,6 @@ layout:
       - { texto: Marcas, href: '/#marcas' }
       - { texto: Onde atendemos, href: '/#regioes' }
       - { texto: Para indústrias, href: '/#industrias' }
+      - { texto: Política de privacidade, href: '/politica-de-privacidade' }
     textoLoja: Portal de pedidos
     direitos: Vandy Representações Comerciais. Marcas citadas pertencem aos seus titulares.
