@@ -74,6 +74,24 @@ SVG vetorizado no template original: "V" duplo com asa esquerda e "Y" final em
 laranja, demais letras em branco. O símbolo ® foi retirado até a confirmação do
 registro no INPI.
 
+## Favicon
+
+Derivado de `src/assets/marca/base-limpa.png` (símbolo "V" em 1024×1024), arquivo-fonte de
+todos os ícones. Cores: `#000` (fundo), `#FFF` (traço principal) e `#E89D0C` (asa, a
+`--cor-acao`).
+
+| Arquivo em `public/` | Tamanho | Uso |
+| --- | --- | --- |
+| `favicon.ico` | 16×16 e 32×32 | Aba do navegador, favoritos |
+| `favicon-32.png` | 32×32 | Aba em navegadores que preferem PNG |
+| `apple-touch-icon.png` | 180×180 | Atalho na tela inicial do iOS |
+| `icon-192.png`, `icon-512.png` | 192×192, 512×512 | `site.webmanifest` (Android, atalhos) |
+
+Os links ficam no `<head>` de `src/layouts/Base.astro`, com `theme-color` `#0A0A0A`.
+
+**Pendência:** gerar a versão em SVG do favicon (`favicon.svg`, com `rel="icon"
+type="image/svg+xml"`), que fica nítida em qualquer tamanho e substitui os PNG pequenos.
+
 ## Acessibilidade
 
 - Contraste mínimo 4,5:1 para texto; 3:1 para elementos gráficos.
