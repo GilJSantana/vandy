@@ -13,6 +13,10 @@ layout:
     - { texto: Para indústrias, href: '/#industrias' }
   botaoCliente: Já sou cliente
   botaoRevender: { texto: Quero revender, href: '/#quero-revender' }
+  # Página 404: o texto fica em src/content/paginas/nao-encontrada.md.
+  paginaNaoEncontrada:
+    inicio: Voltar ao início
+    catalogo: Ver o catálogo
   # Páginas /segmentos/<id>; o mix de cada uma vem de src/content/segmentos/.
   paginaSegmento:
     rotulo: Quem atendemos

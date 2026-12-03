@@ -16,6 +16,7 @@ const geral = defineCollection({
     navegacao: z.array(link),
     botaoCliente: z.string(),
     botaoRevender: link,
+    paginaNaoEncontrada: z.strictObject({ inicio: z.string(), catalogo: z.string() }),
     paginaSegmento: z.strictObject({
       rotulo: z.string(),
       rotuloMix: z.string(),
