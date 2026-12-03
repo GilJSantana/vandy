@@ -52,6 +52,8 @@ Regras:
 
 ## Regras que não podem ser quebradas
 
+- Nunca fazer push direto na `main` ou na `producao`; tudo entra por PR (o hook `pre-push`
+  bloqueia localmente; no GitHub, a proteção da `main` faz o mesmo no servidor).
 - Nunca escrever segredo em código, teste, exemplo ou commit. Valores só no `.env` local
   (ignorado pelo git) e nas variáveis do hPanel. `.env.example` só com nomes.
 - Todo link para a loja usa a constante `URL_LOJA` (`https://pedidos.vandy.com.br`),

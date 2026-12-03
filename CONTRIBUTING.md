@@ -7,7 +7,8 @@
    (ex.: `feat/formulario-revenda`).
 3. Commits em Conventional Commits, em português:
    `feat: adiciona validação de CNPJ`, `fix: corrige contraste do rodapé`.
-4. Pull request para a `main` usando o modelo do repositório.
+4. Pull request para a `main` usando o modelo do repositório. Nunca push direto na `main`
+   ou na `producao`: o hook `pre-push` bloqueia.
 5. CI verde e revisão do diff antes do merge.
 6. A Hostinger publica a `main` em homologação. Promoção para produção pelo `promover.yml`.
 

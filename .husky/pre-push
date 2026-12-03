@@ -1,0 +1,9 @@
+# Nunca push direto na main nem na producao: só por pull request.
+while read -r _ref_local _sha_local ref_remota _sha_remoto; do
+  case "$ref_remota" in
+    refs/heads/main | refs/heads/producao)
+      echo "Push direto em ${ref_remota#refs/heads/} bloqueado. Use uma branch e abra um PR." >&2
+      exit 1
+      ;;
+  esac
+done
