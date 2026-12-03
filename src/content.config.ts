@@ -79,7 +79,6 @@ const home = defineCollection({
     marcas: z.strictObject({
       rotulo: z.string(),
       titulo: z.string(),
-      itens: z.array(z.strictObject({ nome: z.string(), logo: z.string(), texto: z.string() })),
       convite: z.strictObject({
         rotulo: z.string(),
         titulo: z.string(),
@@ -174,4 +173,21 @@ const segmentos = defineCollection({
   }),
 });
 
-export const collections = { geral, home, politica, segmentos };
+// Uma marca por arquivo: o resumo vai para a home, o corpo para a página /marcas.
+const marcas = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/marcas' }),
+  schema: z.strictObject({
+    ordem: z.number().int(),
+    nome: z.string(),
+    logo: z.string(),
+    resumo: z.string(),
+  }),
+});
+
+// Páginas de texto corrido (quem somos, introdução de marcas): título, descrição e corpo.
+const paginas = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/paginas' }),
+  schema: z.strictObject({ titulo: z.string(), descricao: z.string().max(160) }),
+});
+
+export const collections = { geral, home, politica, segmentos, marcas, paginas };

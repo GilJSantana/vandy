@@ -1,0 +1,8 @@
+---
+ordem: 2
+nome: Vistho
+logo: '[LOGO VISTHO]'
+resumo: '[DESCRIÇÃO DA LINHA VISTHO]'
+---
+
+[LINHAS VISTHO QUE A VANDY REPRESENTA E REGRA DE USO DA MARCA]

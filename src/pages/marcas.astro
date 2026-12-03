@@ -1,0 +1,112 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Texto from '../components/Texto.astro';
+
+const pagina = await getEntry('paginas', 'marcas');
+const home = (await getEntry('home', 'home'))?.data;
+const nomeSite = (await getEntry('geral', 'layout'))?.data.nomeSite ?? '';
+if (!pagina || !home) throw new Error('Conteúdo de /marcas não encontrado em src/content/');
+const { Content: Introducao } = await render(pagina);
+const marcas = await Promise.all(
+  (await getCollection('marcas'))
+    .sort((a, b) => a.data.ordem - b.data.ordem)
+    .map(async (m) => ({ ...m.data, id: m.id, Corpo: (await render(m)).Content })),
+);
+const convite = home.marcas.convite;
+---
+
+<Base titulo={`${pagina.data.titulo} · ${nomeSite}`}>
+  <article class="secao">
+    <div class="container conteudo">
+      <div class="texto-longo">
+        <h1 class="titulo-secao">{pagina.data.titulo}</h1>
+        <Introducao />
+      </div>
+
+      {marcas.map(({ id, nome, logo, resumo, Corpo }) => (
+        <section class="cartao marca" aria-labelledby={`marca-${id}`}>
+          <div class="marca__logo">
+            <Texto texto={logo} />
+          </div>
+          <div class="texto-longo">
+            <h2 id={`marca-${id}`}>{nome}</h2>
+            <p class="marca__resumo">
+              <Texto texto={resumo} />
+            </p>
+            <Corpo />
+          </div>
+        </section>
+      ))}
+
+      <a class="convite" href={convite.href}>
+        <span class="rotulo-mono">{convite.rotulo}</span>
+        <span class="convite__titulo">{convite.titulo}</span>
+        <span class="chamada">
+          {convite.chamada} <span aria-hidden="true">→</span>
+        </span>
+      </a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-6);
+  }
+  .marca {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-6);
+    padding: var(--espaco-6);
+    border-radius: var(--raio-card-grande);
+  }
+  .marca__logo {
+    flex: 0 1 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 96px;
+    border: 1px dashed var(--cor-aco);
+    border-radius: var(--raio-botao);
+    font-size: var(--tamanho-rotulo);
+  }
+  .marca .texto-longo {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+  .marca h2 {
+    margin-top: 0;
+  }
+  .marca__resumo {
+    color: var(--cor-aco);
+  }
+  .convite {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    padding: var(--espaco-6);
+    border: 2px dashed var(--cor-borda);
+    border-radius: var(--raio-card-grande);
+    color: var(--cor-texto);
+    text-decoration: none;
+  }
+  .convite:hover {
+    border-color: var(--cor-acao);
+    color: var(--cor-texto);
+  }
+  .convite__titulo {
+    font-family: var(--fonte-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+  @media (max-width: 640px) {
+    .marca,
+    .convite {
+      padding: var(--espaco-3);
+    }
+  }
+</style>

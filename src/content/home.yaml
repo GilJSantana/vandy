@@ -65,18 +65,12 @@ home:
   marcas:
     rotulo: Marcas representadas
     titulo: Marcas que o seu cliente já procura.
-    itens:
-      - nome: Hammerhead
-        logo: '[LOGO HAMMERHEAD]'
-        texto: Natação e triathlon desde 1998. Óculos, toucas, maiôs, sungas e linha infantil.
-      - nome: Vistho
-        logo: '[LOGO VISTHO]'
-        texto: '[DESCRIÇÃO DA LINHA VISTHO]'
+    # As marcas ficam em src/content/marcas/*.md (também usadas em /marcas).
     convite:
       rotulo: Para indústrias
       titulo: Sua marca pode estar aqui.
       chamada: Represente sua marca
-      href: '#industrias'
+      href: '/#industrias'
   regioes:
     rotulo: Onde atendemos
     titulo: Do interior ao litoral, sem depender de visita.

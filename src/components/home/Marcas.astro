@@ -1,11 +1,12 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import Texto from '../Texto.astro';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['marcas'];
 }
 const { conteudo: c } = Astro.props;
+const marcas = (await getCollection('marcas')).sort((a, b) => a.data.ordem - b.data.ordem);
 ---
 
 <section id="marcas" class="secao secao--superficie" aria-labelledby="marcas-titulo">
@@ -15,14 +16,14 @@ const { conteudo: c } = Astro.props;
       {c.titulo}
     </h2>
     <ul class="marcas">
-      {c.itens.map((marca) => (
+      {marcas.map(({ data: marca }) => (
         <li class="cartao marca">
           <div class="marca__logo">
             <Texto texto={marca.logo} />
           </div>
           <h3>{marca.nome}</h3>
           <p class="marca__texto">
-            <Texto texto={marca.texto} />
+            <Texto texto={marca.resumo} />
           </p>
         </li>
       ))}
