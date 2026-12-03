@@ -11,7 +11,6 @@ Quando a resposta chegar: troque o marcador no arquivo indicado, marque o item a
 
 | | Arquivo e marcador | Pergunta para o dono |
 | --- | --- | --- |
-| [ ] | `marcas/vistho.md` `[DESCRIÇÃO DA LINHA VISTHO]` | Quais linhas da Vistho a Vandy representa, e como você descreveria a marca em uma frase? Se houver produtos Vistho no mix de lojas ou de academias, quais são? |
 | [ ] | `politica.md` `[RAZÃO SOCIAL]`, `[CNPJ DA VANDY]`, `[ENDEREÇO]` | Qual é a razão social, o CNPJ e o endereço da sede da Vandy, como estão no cartão CNPJ? |
 | [ ] | `politica.md` `[E-MAIL DE PRIVACIDADE]` (2 vezes) | Os pedidos de acesso, correção ou exclusão de dados podem ir para `representacoes@vandy.com.br`, ou haverá outro e-mail? Quem vai responder? |
 | [ ] | `politica.md` `[PRAZO DE RESPOSTA]` | Em quantos dias a Vandy se compromete a responder um pedido sobre dados pessoais? |
@@ -43,6 +42,7 @@ de cada ano.
 | --- | --- | --- |
 | [x] | Início (2015), clientes ativos (44), cidades atendidas (89), revisado em 2026-12-03 | A cada trimestre, ou antes de campanha: pergunte ao dono se os números de clientes ativos e de cidades atendidas mudaram, e atualize `revisadoEm`. |
 | [x] | WhatsApp comercial e e-mail `representacoes@vandy.com.br` | Quando o número ou o e-mail mudar. |
+| [x] | Descrição da Vistho Meias (`marcas/vistho.md`), confirmada em 2026-12-03 | Quando a Vandy mudar as linhas Vistho que representa. |
 
 ## Retirado do site até haver o dado
 
@@ -58,6 +58,7 @@ Cada um volta quando o dono responder.
 | [ ] | Prazo de resposta para indústrias | Em quanto tempo a Vandy responde a uma indústria que pede representação? |
 | [ ] | Apresentação e história em Quem somos | Como você apresentaria a Vandy em duas ou três frases, e em que ano ela começou, quem fundou e como foi o começo? |
 | [ ] | Texto próprio de cada página de segmento | Como a Vandy atende cada segmento (escola de natação, loja, academia, clube de triathlon): o que mais gira, como é a reposição e o que o cliente ganha comprando com vocês? |
+| [ ] | Itens Vistho Meias nos mixes de loja e de academia | Quais meias Vistho entram no mix sugerido para lojas de artigos esportivos e para academias? |
 | [ ] | Linhas Hammerhead representadas (página Marcas) | Quais linhas da Hammerhead a Vandy representa? |
 
 ## Fora do site
