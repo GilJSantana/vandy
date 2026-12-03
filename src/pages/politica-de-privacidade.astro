@@ -10,7 +10,7 @@ const nomeSite = (await getEntry('geral', 'layout'))?.data.nomeSite ?? '';
 
 <Base titulo={`${politica.data.titulo} · ${nomeSite}`}>
   <article class="secao">
-    <div class="container politica">
+    <div class="container texto-longo">
       <h1 class="titulo-secao">{politica.data.titulo}</h1>
       <p class="versao">
         Atualizada em {politica.data.atualizadaEm} · versão {politica.data.versao}
@@ -21,26 +21,10 @@ const nomeSite = (await getEntry('geral', 'layout'))?.data.nomeSite ?? '';
 </Base>
 
 <style>
-  .politica {
-    max-width: 760px;
-    line-height: var(--altura-linha-corpo);
-  }
   .versao {
     font-family: var(--fonte-mono);
     font-size: var(--tamanho-rotulo);
     color: var(--cor-aco);
     margin-bottom: var(--espaco-6);
-  }
-  .politica :global(h2) {
-    font-family: var(--fonte-display);
-    font-size: var(--tamanho-h3);
-    margin: var(--espaco-6) 0 var(--espaco-2);
-  }
-  .politica :global(p),
-  .politica :global(ul) {
-    margin: 0 0 var(--espaco-3);
-  }
-  .politica :global(li) {
-    margin-bottom: var(--espaco-1);
   }
 </style>
