@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { PAGINAS } from './paginas';
+import { PAGINA_404, PAGINAS } from './paginas';
 
 // Teste de teclado nas duas larguras de referência: desktop a 1440px, celular a 390px.
 const TELA = {
@@ -41,7 +41,7 @@ async function percorrer(page: Page): Promise<Parada[]> {
   return paradas;
 }
 
-for (const pagina of PAGINAS) {
+for (const pagina of [...PAGINAS, PAGINA_404]) {
   test(`${pagina}: Tab passa por tudo com foco visível e sem rolagem lateral`, async ({ page }) => {
     await page.goto(pagina);
     const paradas = await percorrer(page);

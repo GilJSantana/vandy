@@ -9,3 +9,6 @@ export const PAGINAS = [
   '/segmentos/clube',
   '/politica-de-privacidade',
 ];
+
+/** Caminho que não existe: cai na 404 (fora do sitemap, mas com axe e teclado). */
+export const PAGINA_404 = '/pagina-que-nao-existe';

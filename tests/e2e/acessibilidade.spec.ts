@@ -1,8 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { PAGINAS } from './paginas';
+import { PAGINA_404, PAGINAS } from './paginas';
 
-for (const pagina of PAGINAS) {
+for (const pagina of [...PAGINAS, PAGINA_404]) {
   test(`${pagina} sem violações de acessibilidade (axe, WCAG 2.2 AA)`, async ({ page }) => {
     await page.goto(pagina);
     const { violations } = await new AxeBuilder({ page })
