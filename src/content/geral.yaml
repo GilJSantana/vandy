@@ -11,7 +11,7 @@ layout:
     - { texto: Onde atendemos, href: '/#regioes' }
     - { texto: Para indústrias, href: '/#industrias' }
   botaoCliente: Já sou cliente
-  botaoRevender: { texto: Quero revender, href: '/#contato' }
+  botaoRevender: { texto: Quero revender, href: '/#quero-revender' }
   rodape:
     descricao: Vandy Representações Comerciais · Estado de São Paulo
     navegacao:
