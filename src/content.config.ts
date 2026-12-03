@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { FORMATO_WHATSAPP } from './components/contato';
 
 // Links internos começam com "/" ou "#"; links externos (como a loja) vêm de src/config.ts.
 const link = z.strictObject({ texto: z.string(), href: z.string().regex(/^[/#]/) });
@@ -15,6 +16,17 @@ const geral = defineCollection({
     pularParaConteudo: z.string(),
     navegacao: z.array(link),
     botaoCliente: z.string(),
+    empresa: z.strictObject({
+      desde: z.number().int().min(1900).max(new Date().getFullYear()),
+      clientesAtivos: z.number().int().positive(),
+      cidadesAtendidas: z.number().int().positive(),
+      revisadoEm: z.date(),
+    }),
+    contato: z.strictObject({
+      whatsapp: z.string().regex(FORMATO_WHATSAPP, 'Use 55 + DDD + celular, só dígitos'),
+      mensagemWhatsapp: z.string().min(1).max(200),
+      email: z.email(),
+    }),
     botaoRevender: link,
     paginaNaoEncontrada: z.strictObject({ inicio: z.string(), catalogo: z.string() }),
     paginaSegmento: z.strictObject({
@@ -108,6 +120,14 @@ const home = defineCollection({
         href: z.string().regex(/^[/#]/),
       }),
     }),
+    provas: z.strictObject({
+      rotuloAcessivel: z.string(),
+      anos: z.string(),
+      desde: z.string(),
+      clientes: z.string(),
+      cidades: z.string(),
+      revisado: z.string(),
+    }),
     industrias: z.strictObject({
       rotulo: z.string(),
       titulo: z.string(),
@@ -118,7 +138,11 @@ const home = defineCollection({
       rotulo: z.string(),
       titulo: z.string(),
       apoio: z.string(),
-      canais: z.array(z.strictObject({ rotulo: z.string(), valor: z.string() })),
+      canais: z.strictObject({
+        whatsapp: z.string(),
+        email: z.string(),
+        atendimento: z.strictObject({ rotulo: z.string(), valor: z.string() }),
+      }),
       cliente: z.strictObject({ titulo: z.string(), texto: z.string(), chamada: z.string() }),
       formulario: z.strictObject({
         nome: campo,
@@ -146,6 +170,7 @@ const home = defineCollection({
         isca: z.string(),
         estados: z.strictObject({ enviando: z.string(), sucesso: z.string(), erro: z.string() }),
         botao: z.string(),
+        alternativa: z.string(),
       }),
     }),
   }),

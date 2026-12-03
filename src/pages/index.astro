@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import QueroRevender from '../components/home/QueroRevender.astro';
 import ParaIndustrias from '../components/home/ParaIndustrias.astro';
 import OndeAtendemos from '../components/home/OndeAtendemos.astro';
+import Provas from '../components/home/Provas.astro';
 import Marcas from '../components/home/Marcas.astro';
 import MonteSeuMix from '../components/home/MonteSeuMix.astro';
 import PorQueVandy from '../components/home/PorQueVandy.astro';
@@ -22,6 +23,7 @@ if (!home) throw new Error('Conteúdo "home" não encontrado em src/content/home
   <MonteSeuMix conteudo={home.mix} />
   <Marcas conteudo={home.marcas} />
   <OndeAtendemos conteudo={home.regioes} />
+  <Provas conteudo={home.provas} />
   <ParaIndustrias conteudo={home.industrias} />
   <QueroRevender conteudo={home.contato} />
 </Base>

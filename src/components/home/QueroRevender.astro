@@ -1,14 +1,20 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 import { TURNSTILE_SITE_KEY } from 'astro:env/client';
 import { URL_LOJA } from '../../config';
-import Texto from '../Texto.astro';
+import { formatarWhatsapp, linkWhatsapp } from '../contato';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['contato'];
 }
 const { conteudo: c } = Astro.props;
 const f = c.formulario;
+const contato = (await getEntry('geral', 'layout'))?.data.contato;
+if (!contato) throw new Error('Contato não encontrado em src/content/geral.yaml');
+const whatsapp = {
+  texto: formatarWhatsapp(contato.whatsapp),
+  href: linkWhatsapp(contato.whatsapp, contato.mensagemWhatsapp),
+};
 
 // Nomes iguais aos campos de NovoLead (src/dominio/lead.ts).
 const antes = [
@@ -32,14 +38,22 @@ const depois = [
       </h2>
       <p class="apoio-secao">{c.apoio}</p>
       <dl class="canais">
-        {c.canais.map((canal) => (
-          <div>
-            <dt class="rotulo-mono">{canal.rotulo}</dt>
-            <dd>
-              <Texto texto={canal.valor} />
-            </dd>
-          </div>
-        ))}
+        <div>
+          <dt class="rotulo-mono">{c.canais.whatsapp}</dt>
+          <dd>
+            <a href={whatsapp.href}>{whatsapp.texto}</a>
+          </dd>
+        </div>
+        <div>
+          <dt class="rotulo-mono">{c.canais.email}</dt>
+          <dd>
+            <a href={`mailto:${contato.email}`}>{contato.email}</a>
+          </dd>
+        </div>
+        <div>
+          <dt class="rotulo-mono">{c.canais.atendimento.rotulo}</dt>
+          <dd>{c.canais.atendimento.valor}</dd>
+        </div>
       </dl>
       <div class="cartao cliente">
         <h3>{c.cliente.titulo}</h3>
@@ -124,6 +138,9 @@ const depois = [
         {f.botao} <span aria-hidden="true">→</span>
       </button>
       <p class="formulario__estado" role="status" tabindex="-1"></p>
+      <p class="alternativa">
+        {f.alternativa} <a href={whatsapp.href}>{whatsapp.texto}</a>
+      </p>
     </form>
   </div>
 </section>
@@ -221,6 +238,17 @@ const depois = [
   }
   .canais dd {
     margin: calc(var(--espaco-1) / 2) 0 0;
+  }
+  .canais a,
+  .alternativa a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-clicavel);
+  }
+  .alternativa {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--cor-aco);
   }
   .cliente {
     display: flex;
