@@ -1,0 +1,44 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { URL_LOJA } from '../config';
+
+// Estática: o adaptador Node serve este HTML com status 404 para qualquer caminho desconhecido,
+// inclusive links antigos da loja que chegarem a vandy.com.br depois da virada (ADR 0004).
+const pagina = await getEntry('paginas', 'nao-encontrada');
+const geral = (await getEntry('geral', 'layout'))?.data;
+if (!pagina || !geral) throw new Error('Conteúdo da 404 não encontrado em src/content/');
+const { Content } = await render(pagina);
+const t = geral.paginaNaoEncontrada;
+---
+
+<Base
+  titulo={`${pagina.data.titulo} · ${geral.nomeSite}`}
+  descricao={pagina.data.descricao}
+  indexavel={false}
+>
+  <article class="secao">
+    <div class="container texto-longo">
+      <p class="rotulo-secao">404</p>
+      <h1 class="titulo-secao">{pagina.data.titulo}</h1>
+      <Content />
+      <div class="acoes">
+        <a class="botao botao--grande botao--primario" href={URL_LOJA}>
+          {t.catalogo}
+        </a>
+        <a class="botao botao--grande botao--secundario" href="/">
+          {t.inicio}
+        </a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    margin-top: var(--espaco-6);
+  }
+</style>

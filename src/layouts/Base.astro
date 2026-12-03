@@ -19,9 +19,11 @@ interface Props {
   titulo: string;
   /** Meta description: até 160 caracteres, vinda de src/content/. */
   descricao: string;
+  /** false na 404: sem canônica e com noindex. */
+  indexavel?: boolean;
 }
 
-const { titulo, descricao } = Astro.props;
+const { titulo, descricao, indexavel = true } = Astro.props;
 const texto = (await getEntry('geral', 'layout'))?.data;
 if (!texto) throw new Error('Conteúdo "geral/layout" não encontrado em src/content/geral.yaml');
 const ano = new Date().getFullYear();
@@ -36,7 +38,11 @@ const atual = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
-    <link rel="canonical" href={canonica(Astro.url.pathname, Astro.site)} />
+    {indexavel ? (
+      <link rel="canonical" href={canonica(Astro.url.pathname, Astro.site)} />
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
   </head>
   <body>
     <a class="pular" href="#conteudo">
