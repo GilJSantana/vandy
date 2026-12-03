@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 // Links internos começam com "/" ou "#"; links externos (como a loja) vêm de src/config.ts.
@@ -145,4 +145,14 @@ const home = defineCollection({
   }),
 });
 
-export const collections = { geral, home };
+// Política de privacidade: a versão do frontmatter é gravada em cada aceite do formulário.
+const politica = defineCollection({
+  loader: glob({ pattern: 'politica.md', base: './src/content' }),
+  schema: z.strictObject({
+    titulo: z.string(),
+    versao: z.string().min(1).max(40),
+    atualizadaEm: z.string(),
+  }),
+});
+
+export const collections = { geral, home, politica };

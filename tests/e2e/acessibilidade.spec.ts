@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const paginas = ['/'];
+const paginas = ['/', '/politica-de-privacidade'];
 
 for (const pagina of paginas) {
   test(`${pagina} sem violações de acessibilidade (axe, WCAG 2.2 AA)`, async ({ page }) => {

@@ -38,4 +38,4 @@ Mix de partida (produtos Hammerhead verificados no varejo em nov/2026):
 - [ ] Número de WhatsApp e e-mail comercial a publicar
 - [ ] Prazo real de resposta para indústrias
 - [ ] Confirmação do registro da marca Vandy no INPI (para usar o ®)
-- [ ] Texto da política de privacidade (prazo de 12 meses, backups nos EUA, canal de exclusão)
+- [ ] Política de privacidade (`src/content/politica.md`): razão social, CNPJ e endereço da Vandy, e-mail de privacidade, prazo de resposta, prazo de guarda para clientes e uso de cookies; revisão jurídica do texto
