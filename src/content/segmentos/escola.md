@@ -11,5 +11,3 @@ itens:
   - { nome: Maiôs e sungas infantis, marca: Hammerhead }
   - { nome: Óculos Energy para alunos adultos, marca: Hammerhead }
 ---
-
-[COMO A VANDY ATENDE ESCOLAS DE NATAÇÃO]

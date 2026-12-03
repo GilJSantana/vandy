@@ -65,7 +65,15 @@ const home = defineCollection({
       rotulo: z.string(),
       titulo: z.string(),
       apoio: z.string(),
-      itens: z.array(z.strictObject({ rotulo: z.string(), titulo: z.string(), texto: z.string() })),
+      itens: z.array(
+        z.strictObject({
+          rotulo: z.string(),
+          titulo: z.string(),
+          texto: z.string(),
+          // Texto de um link para o portal de pedidos (URL_LOJA).
+          chamadaLoja: z.string().optional(),
+        }),
+      ),
     }),
     mix: z.strictObject({
       rotulo: z.string(),
@@ -80,6 +88,7 @@ const home = defineCollection({
     marcas: z.strictObject({
       rotulo: z.string(),
       titulo: z.string(),
+      titularidade: z.string(),
       convite: z.strictObject({
         rotulo: z.string(),
         titulo: z.string(),
@@ -91,26 +100,19 @@ const home = defineCollection({
       rotulo: z.string(),
       titulo: z.string(),
       apoio: z.string(),
-      itens: z.array(z.strictObject({ nome: z.string(), prazo: z.string() })),
+      itens: z.array(z.string()),
+      entrega: z.strictObject({ texto: z.string(), chamada: z.string() }),
       outra: z.strictObject({
         texto: z.string(),
         chamada: z.string(),
         href: z.string().regex(/^[/#]/),
       }),
     }),
-    provas: z.strictObject({
-      rotuloAcessivel: z.string(),
-      numeros: z.array(
-        z.strictObject({ rotulo: z.string(), valor: z.string(), destaque: z.boolean() }),
-      ),
-      depoimento: z.strictObject({ texto: z.string(), autor: z.string() }),
-    }),
     industrias: z.strictObject({
       rotulo: z.string(),
       titulo: z.string(),
       apoio: z.string(),
       botao: link,
-      prazo: z.string(),
     }),
     contato: z.strictObject({
       rotulo: z.string(),
@@ -144,7 +146,6 @@ const home = defineCollection({
         isca: z.string(),
         estados: z.strictObject({ enviando: z.string(), sucesso: z.string(), erro: z.string() }),
         botao: z.string(),
-        alternativa: z.string(),
       }),
     }),
   }),

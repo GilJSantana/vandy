@@ -10,5 +10,3 @@ itens:
   - { nome: Sunga Boxer MH04 e maiô Helanca, marca: Hammerhead }
   - { nome: Toucas de silicone, marca: Hammerhead }
 ---
-
-[COMO A VANDY ATENDE CLUBES E ASSESSORIAS DE TRIATHLON]

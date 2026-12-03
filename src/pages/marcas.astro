@@ -46,6 +46,8 @@ const convite = home.marcas.convite;
           {convite.chamada} <span aria-hidden="true">→</span>
         </span>
       </a>
+
+      <p class="titularidade">{home.marcas.titularidade}</p>
     </div>
   </article>
 </Base>
@@ -102,6 +104,10 @@ const convite = home.marcas.convite;
     font-weight: 700;
     font-size: 1.5rem;
     line-height: 1.2;
+  }
+  .titularidade {
+    font-size: 0.8125rem;
+    color: var(--cor-aco);
   }
   @media (max-width: 640px) {
     .marca,
