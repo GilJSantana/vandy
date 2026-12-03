@@ -5,9 +5,10 @@ layout:
   subtituloMarca: [Representações, Comerciais]
   pularParaConteudo: Pular para o conteúdo
   navegacao:
+    - { texto: Quem somos, href: '/quem-somos' }
     - { texto: Quem atendemos, href: '/#segmentos' }
     - { texto: Monte seu mix, href: '/#mix' }
-    - { texto: Marcas, href: '/#marcas' }
+    - { texto: Marcas, href: '/marcas' }
     - { texto: Onde atendemos, href: '/#regioes' }
     - { texto: Para indústrias, href: '/#industrias' }
   botaoCliente: Já sou cliente
@@ -21,8 +22,9 @@ layout:
   rodape:
     descricao: Vandy Representações Comerciais · Estado de São Paulo
     navegacao:
+      - { texto: Quem somos, href: '/quem-somos' }
       - { texto: Quem atendemos, href: '/#segmentos' }
-      - { texto: Marcas, href: '/#marcas' }
+      - { texto: Marcas, href: '/marcas' }
       - { texto: Onde atendemos, href: '/#regioes' }
       - { texto: Para indústrias, href: '/#industrias' }
       - { texto: Política de privacidade, href: '/politica-de-privacidade' }
