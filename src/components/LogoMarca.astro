@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  altura: number;
+}
+const { src, alt, altura } = Astro.props;
+---
+
+<Image class="logo-marca" src={src} alt={alt} height={altura} densities={[1, 2]} />
+
+<style>
+  /* ponytail: provisório. Os logos recebidos são PNG preto sobre branco, sem transparência.
+     invert deixa o logo branco e o fundo preto; screen apaga o preto sobre o fundo escuro.
+     Trocar pelos vetores oficiais para fundo escuro (docs/pendencias-conteudo.md) e remover. */
+  .logo-marca {
+    width: auto;
+    max-width: 100%;
+    filter: invert(1);
+    mix-blend-mode: screen;
+  }
+</style>

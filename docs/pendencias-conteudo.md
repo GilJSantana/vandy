@@ -23,8 +23,9 @@ texto exige nova `versao` no frontmatter.
 
 ## Marcas: logos e autorização
 
-Os logos em `src/assets/marcas/` são provisórios: imagens sem versão vetorial, com a cor
-invertida por CSS para o fundo escuro.
+Os logos em `src/assets/marcas/` são provisórios: PNG preto sobre branco, sem transparência,
+só com as margens brancas aparadas. A cor é invertida por CSS para o fundo escuro
+(`src/components/LogoMarca.astro`); com os vetores oficiais para fundo escuro, a inversão sai.
 
 | | Pendência | Pergunta para o dono |
 | --- | --- | --- |
