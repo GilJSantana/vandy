@@ -1,7 +1,7 @@
 // Compilado no build para dist/iniciar.mjs; é o que `npm start` roda (ADR 0011).
 // 1. migra o banco (GET_LOCK), 2. agenda a limpeza diária, 3. sobe o servidor Astro.
 import { apagarLeadsVencidos } from '../src/casos-de-uso/apagar-leads-vencidos';
-import { portas, prepararBanco } from '../src/composicao';
+import { ambiente, portas, prepararBanco } from '../src/composicao';
 
 const UM_DIA = 24 * 60 * 60 * 1000;
 
@@ -16,7 +16,9 @@ async function limpar(): Promise<void> {
 }
 
 await prepararBanco();
-portas(); // falha na subida se faltar alguma variável de ambiente
+// Falha na subida se faltar alguma variável de ambiente.
+portas();
+ambiente();
 
 void limpar();
 // ponytail: timer no processo; reinício zera a contagem, mas a limpeza roda de novo ao subir.

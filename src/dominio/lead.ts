@@ -9,9 +9,9 @@ export interface NovoLead {
   tipoNegocio: TipoNegocio;
   cidade: string;
   whatsapp: string;
-  email?: string;
-  cnpj?: string;
-  mensagem?: string;
+  email?: string | undefined;
+  cnpj?: string | undefined;
+  mensagem?: string | undefined;
   origem: string;
 }
 
