@@ -1,15 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { PAGINAS } from './paginas';
 
-const SITE = 'http://localhost:4321';
-
 test('sitemap lista todas as páginas, cada uma com título, descrição e canônica próprios', async ({
   page,
   request,
+  baseURL,
 }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  expect(locs).toEqual(PAGINAS.map((p) => new URL(p, SITE).href));
+  expect(locs).toEqual(PAGINAS.map((p) => new URL(p, baseURL).href));
 
   const titulos = new Set<string>();
   const descricoes = new Set<string>();
