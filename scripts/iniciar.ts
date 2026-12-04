@@ -14,8 +14,8 @@ import {
 } from '../src/composicao';
 
 const UM_DIA = 24 * 60 * 60 * 1000;
-// dist/iniciar.mjs → raiz/logs; se a Hostinger publicar só dist/, cai na raiz da aplicação.
-const PASTA_LOGS = fileURLToPath(new URL('../logs/', import.meta.url));
+// Ao lado do iniciar.mjs: dist/logs no repositório, logs/ na raiz quando só dist/ é publicado.
+const PASTA_LOGS = fileURLToPath(new URL('./logs/', import.meta.url));
 
 function registrar(linha: string, erro = false): void {
   const texto = ocultarSegredos(linha);

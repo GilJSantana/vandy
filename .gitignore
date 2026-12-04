@@ -10,4 +10,3 @@ test-results/
 .idea/
 .DS_Store
 *.log
-logs/
