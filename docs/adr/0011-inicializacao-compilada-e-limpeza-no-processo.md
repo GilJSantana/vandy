@@ -14,8 +14,14 @@ TypeScript, em `src/`, e deve passar pelos casos de uso e por `src/composicao.ts
 ## Decisão
 
 - `scripts/iniciar.ts` é compilado pelo esbuild no `npm run build` para
-  `dist/iniciar.mjs` (dependências externas, nada de TypeScript em produção).
-  `npm start` roda esse arquivo.
+  `dist/iniciar.mjs`, sem TypeScript em produção. `npm start` roda esse arquivo.
+- O `dist/` é autossuficiente: roda sem `node_modules`. O `iniciar.mjs` embute
+  todas as dependências, e um banner com `createRequire` atende as dependências
+  CommonJS (`mysql2`, `nodemailer`). No build de produção, o Astro embute as
+  dependências do servidor (`vite.ssr.noExternal`). Só o `sharp` fica de fora:
+  ele é binário nativo e só é usado no build, porque as páginas com imagem são
+  pré-renderizadas. Em produção, o `/_image` aponta para um endpoint que
+  responde 404. No `astro dev` nada disso se aplica.
 - Ele aplica as migrações segurando `GET_LOCK('vandy_migracoes')`, para que duas
   instâncias subindo juntas não migrem ao mesmo tempo; falha na subida se faltar
   alguma variável de ambiente.
@@ -31,6 +37,9 @@ TypeScript, em `src/`, e deve passar pelos casos de uso e por `src/composicao.ts
 - **Cron do hPanel:** mais uma configuração manual fora do repositório, fácil de esquecer
   ao recriar a aplicação.
 - **Migrações pelo CI:** descartado no ADR 0006.
+- **Publicar `node_modules` com o `dist/` (ou rodar `npm ci --omit=dev` no servidor):**
+  o ambiente publicado da Hostinger não trazia os pacotes (`Cannot find package
+  'drizzle-orm'`). Depender disso é depender de um passo que não controlamos.
 
 ## Consequências
 
@@ -40,5 +49,11 @@ TypeScript, em `src/`, e deve passar pelos casos de uso e por `src/composicao.ts
 - O build copia `drizzle/` para `dist/drizzle`. `dist/iniciar.mjs` procura as migrações
   a partir do próprio arquivo: primeiro em `dist/drizzle`, depois em `drizzle/` na raiz.
   Não depende do diretório de execução, e funciona mesmo que a Hostinger publique só `dist/`.
-- Cada etapa da subida é registrada no console e em `logs/inicializacao.log`, sem valores
-  secretos. Qualquer falha encerra com código 1 (veja "Quando o deploy falha" no README).
+- Cada etapa da subida é registrada no console e em `logs/inicializacao.log`, ao lado do
+  `iniciar.mjs`, sem valores secretos. Se o arquivo não puder ser gravado, fica só o console.
+  Qualquer falha encerra com código 1 (veja "Quando o deploy falha" no README).
+- Custo do `dist/` autossuficiente: o bundle fica maior (cerca de 2 MB no `iniciar.mjs`
+  e 3 MB no `dist/server`), e as atualizações de dependência só chegam à produção com
+  um novo build. Um pacote que dependa de arquivo próprio em tempo de execução, ou um
+  novo binário nativo, quebra o bundle. O teste de integração detecta isso, porque roda
+  o `dist/` copiado para uma pasta temporária, sem `node_modules`.
