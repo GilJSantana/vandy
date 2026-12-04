@@ -83,9 +83,10 @@ describe('RepositorioLeadsDrizzle', () => {
   });
 
   it('conta envios por chave e janela', async () => {
-    // Relativo ao relógio: a limpeza do iniciar.mjs (rota-leads.test.ts, em paralelo) apaga
-    // janelas com mais de 24 h. A janela é a hora cheia anterior, não a atual, porque o corte
-    // abaixo apaga janelas de todas as chaves, e a hora atual é a que o rota-leads está contando.
+    // Relativo ao relógio: a limpeza do iniciar.mjs apaga janelas com mais de 24 h. A janela
+    // é a hora cheia anterior, não a atual, porque o corte abaixo apaga janelas de todas as
+    // chaves: assim não toca no limite real da hora corrente, mesmo que alguém rode os
+    // arquivos em paralelo (o test:integracao roda em sequência).
     const UMA_HORA = 3_600_000;
     const horaAtual = Math.floor(Date.now() / UMA_HORA) * UMA_HORA;
     const janela = new Date(horaAtual - UMA_HORA);
