@@ -14,7 +14,7 @@
     "check": "astro check && eslint . && prettier --check .",
     "format": "prettier --write .",
     "prepare": "husky",
-    "test:integracao": "vitest run --dir tests/integracao",
+    "test:integracao": "vitest run --dir tests/integracao --no-file-parallelism",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "test:e2e": "playwright test",

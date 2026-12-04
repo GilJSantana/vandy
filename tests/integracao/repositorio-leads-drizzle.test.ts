@@ -55,7 +55,8 @@ afterAll(async () => {
 
 describe('RepositorioLeadsDrizzle', () => {
   it('grava lead e consentimento e lê as datas em UTC', async () => {
-    const lead = novoLead(new Date('2026-12-03T10:15:30.123Z'), { email: 'teste@exemplo.com' });
+    // Agora, não data fixa: a limpeza diária apagaria o lead depois de 12 meses (ADR 0009).
+    const lead = novoLead(new Date(), { email: 'teste@exemplo.com' });
     await repo.salvar(lead, aceite(lead));
 
     const [gravado] = await banco.select().from(leads).where(eq(leads.id, lead.id));
@@ -82,14 +83,23 @@ describe('RepositorioLeadsDrizzle', () => {
   });
 
   it('conta envios por chave e janela', async () => {
-    const janela = new Date('2026-12-03T10:00:00.000Z');
+    // Relativo ao relógio: a limpeza do iniciar.mjs apaga janelas com mais de 24 h. A janela
+    // é a hora cheia anterior, não a atual, porque o corte abaixo apaga janelas de todas as
+    // chaves: assim não toca no limite real da hora corrente, mesmo que alguém rode os
+    // arquivos em paralelo (o test:integracao roda em sequência).
+    const UMA_HORA = 3_600_000;
+    const horaAtual = Math.floor(Date.now() / UMA_HORA) * UMA_HORA;
+    const janela = new Date(horaAtual - UMA_HORA);
+    const seguinte = new Date(horaAtual);
     expect(await repo.contarEnvio(chave, janela)).toBe(1);
     expect(await repo.contarEnvio(chave, janela)).toBe(2);
-    expect(await repo.contarEnvio(chave, new Date('2026-12-03T11:00:00.000Z'))).toBe(1);
+    expect(await repo.contarEnvio(chave, seguinte)).toBe(1);
     expect(
-      await repo.apagarLimitesAntesDe(new Date('2026-12-03T10:30:00.000Z')),
+      await repo.apagarLimitesAntesDe(new Date(janela.getTime() + UMA_HORA / 2)),
     ).toBeGreaterThanOrEqual(1);
     expect(await repo.contarEnvio(chave, janela)).toBe(1);
+    // A janela seguinte, depois do corte, continua lá.
+    expect(await repo.contarEnvio(chave, seguinte)).toBe(2);
   });
 
   it('apaga só leads não convertidos antes da data, com o consentimento', async () => {
