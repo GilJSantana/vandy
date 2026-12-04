@@ -45,6 +45,39 @@ Comandos principais (definidos no `package.json` no sprint 0):
 | `npm run db:migrate` | Aplica migrações |
 | `npm run verificar:marcadores` | Lista marcadores `[ASSIM]` pendentes em `src/content/` |
 
+## Quando o deploy falha
+
+A Hostinger costuma mostrar só "Deployment failed unexpectedly". O `npm start`
+(`dist/iniciar.mjs`) registra cada etapa no log de execução da aplicação no hPanel
+e também em `logs/inicializacao.log`, na raiz da aplicação (fora do git). Nenhuma
+linha traz valor de variável nem dado pessoal: o valor de toda variável cujo nome
+contém `SENHA`, `SECRET`, `SALT`, `PASS`, `TOKEN` ou `URL` vira `***`. Em qualquer
+falha o processo termina com código 1.
+
+Uma subida normal registra, em ordem:
+
+```
+variáveis: ok
+migrações: pasta em /…/dist/drizzle/, existe=sim
+migrações: usando /…/dist/drizzle/
+banco: conectado
+migrações aplicadas: 0
+servidor: subindo
+```
+
+| Linha | O que verificar |
+| --- | --- |
+| Nenhuma linha | O build falhou antes (veja o log do build) ou o comando de início não é `npm start`. Confira também se a versão do Node é a 22. |
+| `variáveis: faltando X, Y` | Cadastre as variáveis citadas no hPanel da aplicação e reinicie. |
+| `variáveis: falhou: …` | Há uma variável com formato inválido: `SMTP_PORT` precisa ser um número e `SITE_URL` uma URL completa. |
+| `migrações: … existe=não` em todas as pastas | `dist/drizzle` não foi gerada. O `npm run build` copia `drizzle/` para lá; confira se o build rodou até o fim. |
+| `banco: falhou: ENOTFOUND …` / `ECONNREFUSED` / `ETIMEDOUT` | O host ou a porta do `DATABASE_URL` estão errados, ou o banco não aceita conexões dessa aplicação. |
+| `banco: falhou: ER_ACCESS_DENIED_ERROR …` | Usuário ou senha do `DATABASE_URL` errados, ou o usuário não tem acesso a esse banco no hPanel. |
+| `banco: falhou: ER_BAD_DB_ERROR …` | O nome do banco no `DATABASE_URL` não existe. |
+| `migrações: falhou: …` | O banco conectou, mas uma migração falhou (inclusive se o lock de migração não for obtido em 60 s). A mensagem diz qual. |
+| `servidor: falhou: …` | O servidor do Astro não subiu: falta `dist/server/entry.mjs` (build incompleto) ou a porta está ocupada. |
+| `erro não tratado: …` | Um erro escapou do fluxo normal. A mensagem indica a origem. |
+
 ## Dependências
 
 O Dependabot abre PRs semanais para as dependências npm, exceto atualizações
