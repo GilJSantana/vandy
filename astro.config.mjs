@@ -22,6 +22,24 @@ export default defineConfig({
       TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public' }),
     },
   },
+  integrations: [
+    {
+      // Só no build de produção: o dist/ sai autossuficiente, sem node_modules (ADR 0011).
+      // O dev continua com dependências externas e com o /_image padrão do Astro.
+      name: 'dist-autossuficiente',
+      hooks: {
+        'astro:config:setup': ({ command, updateConfig }) => {
+          if (command !== 'build') return;
+          updateConfig({
+            // sharp é binário nativo e só roda no build: as imagens saem nas páginas pré-renderizadas.
+            vite: { ssr: { noExternal: true, external: ['sharp'] } },
+            // Sem sharp em execução, o /_image padrão responderia 500; este responde 404.
+            image: { endpoint: { entrypoint: './src/imagem-desativada.ts' } },
+          });
+        },
+      },
+    },
+  ],
   security: {
     // Atrás do proxy da Hostinger a URL da requisição não é a pública, e a checagem do
     // Astro responde com mensagem própria. /api/leads compara Origin com SITE_URL (ADR 0012).

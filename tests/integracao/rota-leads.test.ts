@@ -1,25 +1,32 @@
 import { spawn, type ChildProcess } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { eq, like } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { criarBanco, type Banco } from '../../src/adaptadores/drizzle/conexao';
 import { consentimentos, leads } from '../../src/adaptadores/drizzle/schema';
 import { variavel } from './ambiente';
 
-// Sobe o build real (npm run build antes) e fala com ele por HTTP.
+// Sobe o build real (npm run build antes) e fala com ele por HTTP. Teste de aceite do
+// deploy (ADR 0011): roda uma cópia só de dist/, numa pasta temporária sem node_modules.
 const PORTA = 4322;
 const SITE = `http://localhost:${PORTA}`;
 const URL_ROTA = `${SITE}/api/leads`;
 const MARCA = `Rota${Date.now()}`;
 
 let servidor: ChildProcess;
+let pastaIsolada = '';
 let log = '';
 let banco: Banco;
 
 beforeAll(async () => {
   if (!existsSync('dist/iniciar.mjs')) throw new Error('Rode npm run build antes deste teste');
   banco = criarBanco(variavel('DATABASE_URL'));
-  servidor = spawn('node', ['dist/iniciar.mjs'], {
+  pastaIsolada = mkdtempSync(join(tmpdir(), 'vandy-dist-'));
+  cpSync('dist', pastaIsolada, { recursive: true });
+  servidor = spawn('node', ['iniciar.mjs'], {
+    cwd: pastaIsolada,
     env: {
       ...process.env,
       PORT: String(PORTA),
@@ -48,6 +55,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   servidor?.kill();
+  if (pastaIsolada) rmSync(pastaIsolada, { recursive: true, force: true });
   if (!banco) return;
   await banco.delete(leads).where(like(leads.nome, `${MARCA}%`));
   await banco.$client.end();
@@ -116,6 +124,19 @@ async function esperarAviso(id: string) {
   }
   return 0;
 }
+
+describe('dist/ isolado', () => {
+  it('migra, sobe e responde a home sem node_modules', async () => {
+    expect(log).toContain('banco: conectado');
+    expect(log).toMatch(/migrações aplicadas: \d+/);
+    expect(log).toContain('servidor: subindo');
+    expect((await fetch(SITE)).status).toBe(200);
+  });
+
+  it('não processa imagem em execução: /_image responde 404', async () => {
+    expect((await fetch(`${SITE}/_image?href=/favicon.ico&w=16&f=webp`)).status).toBe(404);
+  });
+});
 
 describe('POST /api/leads', () => {
   it('grava lead e consentimento, avisa por e-mail e responde ok', async () => {
