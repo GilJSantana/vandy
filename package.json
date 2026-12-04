@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && esbuild scripts/iniciar.ts --bundle --platform=node --format=esm --target=node22 --packages=external --log-level=warning --outfile=dist/iniciar.mjs",
+    "build": "astro build && esbuild scripts/iniciar.ts --bundle --platform=node --format=esm --target=node22 --packages=external --log-level=warning --outfile=dist/iniciar.mjs && node -e \"require('node:fs').cpSync('drizzle', 'dist/drizzle', { recursive: true })\"",
     "preview": "astro preview",
     "start": "node dist/iniciar.mjs",
     "test": "vitest run --dir src",

@@ -72,7 +72,42 @@ export function ambiente(): Ambiente {
   return ambienteCriado;
 }
 
-/** Aplica as migrações pendentes. Roda na inicialização, antes do servidor (ADR 0006). */
-export function prepararBanco(): Promise<void> {
-  return migrar(exigir('DATABASE_URL'));
+/** Variáveis exigidas na execução (o build só precisa de TURNSTILE_SITE_KEY e SITE_URL). */
+const VARIAVEIS = [
+  'DATABASE_URL',
+  'SMTP_HOST',
+  'SMTP_PORT',
+  'SMTP_USER',
+  'SMTP_PASS',
+  'LEADS_AVISO_PARA',
+  'TURNSTILE_SECRET_KEY',
+  'SITE_URL',
+  'IP_HASH_SALT',
+];
+
+/** Nomes (nunca valores) das variáveis exigidas que estão vazias ou ausentes. */
+export function variaveisFaltando(env = process.env): string[] {
+  return VARIAVEIS.filter((nome) => !env[nome]?.trim());
+}
+
+const NOME_SECRETO = /SENHA|SECRET|SALT|PASS|TOKEN|URL/i;
+
+/** Troca por *** o valor de toda variável com nome de segredo que aparecer no texto. */
+export function ocultarSegredos(texto: string, env = process.env): string {
+  const valores = Object.entries(env)
+    .flatMap(([nome, valor]) => {
+      const v = valor?.trim();
+      if (!v || !NOME_SECRETO.test(nome)) return [];
+      // A senha dentro de DATABASE_URL também pode aparecer sozinha numa mensagem.
+      const senha = URL.canParse(v) ? decodeURIComponent(new URL(v).password) : '';
+      return senha ? [v, senha] : [v];
+    })
+    // Maiores primeiro: a URL inteira some antes da senha que está dentro dela.
+    .sort((a, b) => b.length - a.length);
+  return valores.reduce((t, v) => t.replaceAll(v, '***'), texto);
+}
+
+/** Aplica as migrações pendentes e devolve quantas. Roda antes do servidor (ADR 0006). */
+export function prepararBanco(pasta: string, aoConectar?: () => void): Promise<number> {
+  return migrar(exigir('DATABASE_URL'), pasta, aoConectar);
 }
