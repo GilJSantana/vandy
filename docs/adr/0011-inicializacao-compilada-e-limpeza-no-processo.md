@@ -37,5 +37,8 @@ TypeScript, em `src/`, e deve passar pelos casos de uso e por `src/composicao.ts
 - Reiniciar a aplicação zera a contagem das 24 horas, mas a limpeza roda de novo ao subir.
 - O processo do servidor e o da rotina são o mesmo: cada um tem seu pool de conexões
   (o script e o bundle do Astro carregam `composicao.ts` separadamente).
-- `dist/iniciar.mjs` lê as migrações de `drizzle/` a partir da raiz do projeto;
-  a pasta precisa ir junto no deploy (vai, porque a Hostinger usa o repositório).
+- O build copia `drizzle/` para `dist/drizzle`. `dist/iniciar.mjs` procura as migrações
+  a partir do próprio arquivo: primeiro em `dist/drizzle`, depois em `drizzle/` na raiz.
+  Não depende do diretório de execução, e funciona mesmo que a Hostinger publique só `dist/`.
+- Cada etapa da subida é registrada no console e em `logs/inicializacao.log`, sem valores
+  secretos. Qualquer falha encerra com código 1 (veja "Quando o deploy falha" no README).
