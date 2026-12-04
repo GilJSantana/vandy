@@ -45,11 +45,26 @@ Comandos principais (definidos no `package.json` no sprint 0):
 | `npm run db:migrate` | Aplica migrações |
 | `npm run verificar:marcadores` | Lista marcadores `[ASSIM]` pendentes em `src/content/` |
 
+## Publicação
+
+O `npm run build` gera um `dist/` autossuficiente: o servidor do Astro, o
+`iniciar.mjs` e as migrações (`dist/drizzle`) já levam todas as dependências
+embutidas. Para rodar em produção, basta o `dist/` e o comando `node iniciar.mjs`
+dentro dele (ou `npm start` na raiz), sem `node_modules`. O teste de integração
+`tests/integracao/rota-leads.test.ts` confere isso a cada PR: ele copia só o
+`dist/` para uma pasta temporária e sobe a aplicação de lá.
+
+As imagens são geradas no build. Em produção não há `sharp`, e o endpoint
+`/_image` responde 404. No `npm run dev`, o Astro continua processando as
+imagens normalmente.
+
 ## Quando o deploy falha
 
 A Hostinger costuma mostrar só "Deployment failed unexpectedly". O `npm start`
 (`dist/iniciar.mjs`) registra cada etapa no log de execução da aplicação no hPanel
-e também em `logs/inicializacao.log`, na raiz da aplicação (fora do git). Nenhuma
+e também em `logs/inicializacao.log`, ao lado do `iniciar.mjs` (`dist/logs/` quando
+o repositório inteiro é publicado). Se o arquivo não puder ser gravado, a subida
+continua só com o log do console. Nenhuma
 linha traz valor de variável nem dado pessoal: o valor de toda variável cujo nome
 contém `SENHA`, `SECRET`, `SALT`, `PASS`, `TOKEN` ou `URL` vira `***`. Em qualquer
 falha o processo termina com código 1.
@@ -67,6 +82,7 @@ servidor: subindo
 
 | Linha | O que verificar |
 | --- | --- |
+| `Cannot find package '…'` | O `dist/` não foi gerado por este `npm run build` (as dependências deveriam estar embutidas). Refaça o build e confira se o `dist/` publicado é o novo. |
 | Nenhuma linha | O build falhou antes (veja o log do build) ou o comando de início não é `npm start`. Confira também se a versão do Node é a 22. |
 | `variáveis: faltando X, Y` | Cadastre as variáveis citadas no hPanel da aplicação e reinicie. |
 | `variáveis: falhou: …` | Há uma variável com formato inválido: `SMTP_PORT` precisa ser um número e `SITE_URL` uma URL completa. |
