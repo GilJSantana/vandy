@@ -32,7 +32,20 @@ function registrar(linha: string, erro = false): void {
 function descrever(erro: unknown): string {
   if (!(erro instanceof Error)) return String(erro);
   const codigo = (erro as { code?: string }).code;
-  return codigo ? `${codigo} ${erro.message}` : erro.message;
+  const texto = codigo ? `${codigo} ${erro.message}` : erro.message;
+  // O Drizzle embrulha o erro do mysql2: o código real (ER_ACCESS_DENIED_ERROR,
+  // ECONNREFUSED) fica em cause. Da causa sai só o código, porque a mensagem do
+  // banco pode repetir valores (ER_DUP_ENTRY).
+  const causa = erro.cause;
+  if (causa === undefined) return texto;
+  const codigoCausa = causa instanceof Error ? (causa as { code?: string }).code : undefined;
+  return `${texto} (causa: ${codigoCausa ?? (causa instanceof Error ? causa.name : String(causa))})`;
+}
+
+/** Falha antes do servidor: registra e sai já, sem esperar conexão pendurada. */
+function abortar(linha: string): never {
+  registrar(linha, true);
+  process.exit(1);
 }
 
 process.on('unhandledRejection', (erro) => {
@@ -66,9 +79,7 @@ async function iniciar(): Promise<void> {
   try {
     const faltando = variaveisFaltando();
     if (faltando.length > 0) {
-      registrar(`variáveis: faltando ${faltando.join(', ')}`, true);
-      process.exitCode = 1;
-      return;
+      abortar(`variáveis: faltando ${faltando.join(', ')}`);
     }
     // Valida formatos (SMTP_PORT, SITE_URL) antes de tocar no banco.
     portas();
@@ -78,9 +89,7 @@ async function iniciar(): Promise<void> {
     etapa = 'migrações';
     const pasta = acharMigracoes();
     if (!pasta) {
-      registrar('migrações: nenhuma pasta drizzle encontrada', true);
-      process.exitCode = 1;
-      return;
+      abortar('migrações: nenhuma pasta drizzle encontrada');
     }
     registrar(`migrações: usando ${pasta}`);
 
@@ -100,8 +109,7 @@ async function iniciar(): Promise<void> {
     // Caminho montado em tempo de execução: o esbuild não tenta empacotar o servidor.
     await import(new URL('./server/entry.mjs', import.meta.url).href);
   } catch (erro) {
-    registrar(`${etapa}: falhou: ${descrever(erro)}`, true);
-    process.exitCode = 1;
+    abortar(`${etapa}: falhou: ${descrever(erro)}`);
   }
 }
 
