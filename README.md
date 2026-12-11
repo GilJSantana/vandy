@@ -83,6 +83,7 @@ servidor: subindo
 | Linha | O que verificar |
 | --- | --- |
 | `Cannot find package '…'` | O `dist/` não foi gerado por este `npm run build` (as dependências deveriam estar embutidas). Refaça o build e confira se o `dist/` publicado é o novo. |
+| `Entry file not found` logo após um build sem erros (no log do deploy, não no da aplicação) | Com o framework Astro, a Hostinger procura o *Entry file* dentro do *Output directory*. Em Deployments → Deployment settings, use `dist` como *Output directory* e `iniciar.mjs` como *Entry file*, sem repetir `dist/`. |
 | Nenhuma linha | O build falhou antes (veja o log do build) ou o comando de início não é `npm start`. Confira também se a versão do Node é a 22. |
 | `variáveis: faltando X, Y` | Cadastre as variáveis citadas no hPanel da aplicação e reinicie. |
 | `variáveis: falhou: …` | Há uma variável com formato inválido: `SMTP_PORT` precisa ser um número e `SITE_URL` uma URL completa. |
