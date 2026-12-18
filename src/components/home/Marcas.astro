@@ -20,7 +20,12 @@ const marcas = (await getCollection('marcas')).sort((a, b) => a.data.ordem - b.d
       {marcas.map(({ data: marca }) => (
         <li class="cartao marca">
           <div class="marca__logo">
-            <LogoMarca src={marca.logo} alt={marca.logoAlt} altura={56} />
+            <LogoMarca
+              src={marca.logo}
+              alt={marca.logoAlt}
+              altura={56}
+              fundoEscuro={marca.logoFundoEscuro}
+            />
           </div>
           <h3>{marca.nome}</h3>
           <p class="marca__texto">
