@@ -4,6 +4,7 @@ export const PAGINAS = [
   '/quem-somos',
   '/marcas',
   '/onde-atendemos',
+  '/para-industrias',
   '/segmentos/escola',
   '/segmentos/loja',
   '/segmentos/academia',

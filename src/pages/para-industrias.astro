@@ -1,0 +1,208 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Texto from '../components/Texto.astro';
+import { formatarWhatsapp, linkWhatsapp } from '../components/contato';
+
+const pagina = await getEntry('paginas', 'para-industrias');
+const geral = (await getEntry('geral', 'layout'))?.data;
+const home = (await getEntry('home', 'home'))?.data;
+const cobertura = (await getEntry('cobertura', 'cobertura'))?.data;
+if (!pagina || !geral || !home || !cobertura)
+  throw new Error('Conteúdo de /para-industrias não encontrado em src/content/');
+const { Content } = await render(pagina);
+const t = geral.paginaIndustrias;
+const faixa = home.industrias;
+const marcas = (await getCollection('marcas')).sort((a, b) => a.data.ordem - b.data.ordem);
+
+const numeros = [
+  { rotulo: home.provas.cidades, valor: Object.values(cobertura.cidades).flat().length },
+  { rotulo: geral.paginaCobertura.estados, valor: Object.keys(cobertura.cidades).length },
+  { rotulo: home.provas.clientes, valor: cobertura.clientesAtivos },
+];
+const dataCarteira = new Intl.DateTimeFormat('pt-BR', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(cobertura.atualizadoEm);
+const whatsapp = {
+  texto: formatarWhatsapp(geral.contato.whatsapp),
+  href: linkWhatsapp(geral.contato.whatsapp, t.mensagemWhatsapp),
+};
+---
+
+<Base titulo={`${pagina.data.titulo} · ${geral.nomeSite}`} descricao={pagina.data.descricao}>
+  <article class="secao">
+    <div class="container conteudo">
+      <header class="abertura">
+        <p class="rotulo-secao">{faixa.rotulo}</p>
+        <h1 class="titulo-secao">{faixa.titulo}</h1>
+        <p class="apoio-secao">{faixa.apoio}</p>
+        <a class="botao botao--grande botao--primario" href={t.botao.href}>
+          {t.botao.texto} <span aria-hidden="true">→</span>
+        </a>
+      </header>
+
+      <div class="texto-longo">
+        <Content />
+      </div>
+
+      <section aria-labelledby="categorias">
+        <h2 id="categorias" class="subtitulo">
+          {t.categorias}
+        </h2>
+        <ul class="grade">
+          {marcas.map(({ data: m }) => (
+            <li class="cartao item">
+              <h3>{m.nome}</h3>
+              <p>
+                <Texto texto={m.resumo} />
+              </p>
+            </li>
+          ))}
+        </ul>
+        <a class="chamada" href="/marcas">
+          {t.verMarcas} <span aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <section aria-labelledby="cobertura">
+        <h2 id="cobertura" class="subtitulo">
+          {t.cobertura}
+        </h2>
+        <dl class="numeros">
+          {numeros.map((n) => (
+            <div class="cartao numero">
+              <dt class="rotulo-mono">{n.rotulo}</dt>
+              <dd>{n.valor}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="chamada" href="/onde-atendemos">
+          {t.verMapa} <span aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <section aria-labelledby="perfil">
+        <h2 id="perfil" class="subtitulo">
+          {t.perfil}
+        </h2>
+        <ul class="segmentos">
+          {cobertura.segmentos.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+        <p class="nota">
+          {t.perfilApoio} {dataCarteira}.
+        </p>
+      </section>
+
+      <section class="cartao contato" aria-labelledby="contato">
+        <h2 id="contato" class="subtitulo">
+          {t.contato}
+        </h2>
+        <p>{t.contatoApoio}</p>
+        <div class="contato__acoes">
+          <a class="botao botao--grande botao--primario" href={t.botao.href}>
+            {t.botao.texto} <span aria-hidden="true">→</span>
+          </a>
+          <a class="chamada" href={whatsapp.href}>
+            WhatsApp {whatsapp.texto}
+          </a>
+          <a class="chamada" href={`mailto:${geral.contato.email}`}>
+            {geral.contato.email}
+          </a>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-7);
+  }
+  .abertura {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espaco-3);
+  }
+  .abertura .titulo-secao {
+    margin: 0;
+  }
+  .subtitulo {
+    font-size: var(--tamanho-h3);
+    margin: 0 0 var(--espaco-3);
+  }
+  .grade,
+  .numeros,
+  .segmentos {
+    list-style: none;
+    margin: 0 0 var(--espaco-2);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+  .item {
+    flex: 1 1 280px;
+    min-width: 0;
+    padding: var(--espaco-5);
+  }
+  .item h3 {
+    font-size: 1.25rem;
+    margin: 0 0 var(--espaco-1);
+  }
+  .item p {
+    margin: 0;
+    color: var(--cor-aco);
+  }
+  .numero {
+    flex: 1 1 200px;
+    padding: var(--espaco-4) var(--espaco-5);
+  }
+  .numero dd {
+    margin: var(--espaco-1) 0 0;
+    font-family: var(--fonte-display);
+    font-weight: 800;
+    font-size: var(--tamanho-h2);
+    line-height: 1;
+    color: var(--cor-acao);
+  }
+  .segmentos li {
+    padding: var(--espaco-1) var(--espaco-2);
+    border: var(--borda);
+    border-radius: var(--raio-botao);
+    background: var(--cor-superficie);
+  }
+  .nota {
+    margin: 0;
+    font-size: var(--tamanho-rotulo);
+    color: var(--cor-aco);
+  }
+  .chamada {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5ch;
+    min-height: var(--altura-clicavel);
+  }
+  .contato {
+    padding: var(--espaco-6);
+  }
+  .contato p {
+    margin: 0 0 var(--espaco-4);
+  }
+  .contato__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-2) var(--espaco-5);
+  }
+  @media (max-width: 640px) {
+    .contato {
+      padding: var(--espaco-4);
+    }
+  }
+</style>

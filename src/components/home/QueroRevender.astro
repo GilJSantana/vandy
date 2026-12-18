@@ -167,6 +167,11 @@ const depois = [
     const origem = form.querySelector<HTMLInputElement>('input[name="origem"]');
     if (origem) origem.value = location.pathname + (utm ? `?${utm}` : '');
 
+    // ?negocio=industria (link de /para-industrias) pré-seleciona o tipo, se a opção existir.
+    const negocio = new URLSearchParams(location.search).get('negocio');
+    const tipo = form.querySelector<HTMLSelectElement>('select[name="tipoNegocio"]');
+    if (tipo && negocio && [...tipo.options].some((o) => o.value === negocio)) tipo.value = negocio;
+
     // Volta do envio sem JS (303 da rota).
     const envio = new URLSearchParams(location.search).get('envio');
     if (envio === 'ok' || envio === 'erro') {
