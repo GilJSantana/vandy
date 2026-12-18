@@ -2,9 +2,11 @@ import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { FORMATO_WHATSAPP } from './components/contato';
+import { CATEGORIAS_MIX } from './components/mix';
 
 // Links internos começam com "/" ou "#"; links externos (como a loja) vêm de src/config.ts.
 const link = z.strictObject({ texto: z.string(), href: z.string().regex(/^[/#]/) });
+const categoriaMix = z.enum(CATEGORIAS_MIX);
 const campo = z.strictObject({ rotulo: z.string(), exemplo: z.string() });
 
 const geral = defineCollection({
@@ -32,6 +34,12 @@ const geral = defineCollection({
       selo: z.string(),
       outros: z.string(),
     }),
+    categoriasMix: z.strictObject(
+      Object.fromEntries(CATEGORIAS_MIX.map((c) => [c, z.string()])) as Record<
+        (typeof CATEGORIAS_MIX)[number],
+        z.ZodString
+      >,
+    ),
     paginaIndustrias: z.strictObject({
       botao: link,
       categorias: z.string(),
@@ -135,7 +143,8 @@ const home = defineCollection({
       rotuloEscolha: z.string(),
       rotuloSugestao: z.string(),
       selo: z.string(),
-      botao: link,
+      // O destino é o formulário com o tipo de negócio do mix (linkFormulario).
+      botao: z.strictObject({ texto: z.string() }),
       saibaMais: z.string(),
     }),
     marcas: z.strictObject({
@@ -240,7 +249,9 @@ const segmentos = defineCollection({
     titulo: z.string(),
     descricao: z.string().max(160),
     nota: z.string(),
-    itens: z.array(z.strictObject({ nome: z.string(), marca: z.string() })).min(1),
+    itens: z
+      .array(z.strictObject({ nome: z.string(), marca: z.string(), categoria: categoriaMix }))
+      .min(1),
   }),
 });
 

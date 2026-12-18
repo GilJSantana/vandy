@@ -3,6 +3,7 @@ import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ItensMix from '../../components/ItensMix.astro';
 import { URL_LOJA } from '../../config';
+import { linkFormulario } from '../../components/contato';
 
 export async function getStaticPaths() {
   const segmentos = (await getCollection('segmentos')).sort((a, b) => a.data.ordem - b.data.ordem);
@@ -37,9 +38,9 @@ const t = geral.paginaSegmento;
           </h2>
           <span class="mix__selo">{t.selo}</span>
         </div>
-        <ItensMix itens={s.itens} />
+        <ItensMix id="mix-itens" itens={s.itens} />
         <div class="acoes">
-          <a class="botao botao--grande botao--primario" href={geral.botaoRevender.href}>
+          <a class="botao botao--grande botao--primario" href={linkFormulario(segmento.id)}>
             {geral.botaoRevender.texto}
           </a>
           <a class="botao botao--grande botao--secundario" href={URL_LOJA}>

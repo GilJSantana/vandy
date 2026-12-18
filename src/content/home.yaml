@@ -60,7 +60,8 @@ home:
     rotuloEscolha: 1. Seu tipo de negócio
     rotuloSugestao: 2. Mix sugerido
     selo: Ponto de partida
-    botao: { texto: Quero este mix · Falar com a Vandy, href: '#quero-revender' }
+    # Leva ao formulário com o tipo de negócio do mix já escolhido.
+    botao: { texto: Quero este mix · Falar com a Vandy }
     # Os mixes de cada segmento ficam em src/content/segmentos/*.md.
     saibaMais: Mais sobre o segmento
   marcas:

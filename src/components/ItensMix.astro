@@ -1,23 +1,48 @@
 ---
+import { getEntry } from 'astro:content';
 import Texto from './Texto.astro';
+import { agruparPorCategoria, type CategoriaMix } from './mix';
 
 interface Props {
-  itens: { nome: string; marca: string }[];
+  /** Prefixo único na página (a home tem um mix por segmento). */
+  id: string;
+  itens: { nome: string; marca: string; categoria: CategoriaMix }[];
 }
+const { id, itens } = Astro.props;
+const nomes = (await getEntry('geral', 'layout'))?.data.categoriasMix;
+if (!nomes) throw new Error('categoriasMix não encontrado em src/content/geral.yaml');
 ---
 
-<ul class="itens">
-  {Astro.props.itens.map((item) => (
-    <li>
-      <span>
-        <Texto texto={item.nome} />
-      </span>
-      <span class="item__marca">{item.marca}</span>
-    </li>
+<div class="grupos">
+  {agruparPorCategoria(itens).map((grupo) => (
+    <div class="grupo">
+      <p class="rotulo-mono grupo__titulo" id={`${id}-${grupo.categoria}`}>
+        {nomes[grupo.categoria]}
+      </p>
+      <ul class="itens" aria-labelledby={`${id}-${grupo.categoria}`}>
+        {grupo.itens.map((item) => (
+          <li>
+            <span>
+              <Texto texto={item.nome} />
+            </span>
+            <span class="item__marca">{item.marca}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   ))}
-</ul>
+</div>
 
 <style>
+  .grupos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-3);
+  }
+  .grupo__titulo {
+    margin: 0 0 var(--espaco-1);
+    color: var(--cor-aco);
+  }
   .itens {
     list-style: none;
     margin: 0;
