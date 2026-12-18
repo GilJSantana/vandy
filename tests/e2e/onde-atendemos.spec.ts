@@ -5,7 +5,7 @@ test('mapa destaca as cidades atendidas e a busca filtra lista e mapa', async ({
   const mapa = page.getByRole('img', { name: /Mapa do estado de São Paulo/ });
   await expect(mapa).toBeVisible();
   const cidades = page.locator('.mapa__cidade');
-  const lista = page.getByRole('region', { name: 'Cidades atendidas no estado de São Paulo' });
+  const lista = page.getByRole('region', { name: 'Cidades na carteira no estado de São Paulo' });
   await expect(lista.getByRole('listitem')).toHaveCount(await cidades.count());
 
   await page.getByLabel('Buscar cidade').fill('birigui');
@@ -13,7 +13,7 @@ test('mapa destaca as cidades atendidas e a busca filtra lista e mapa', async ({
   await expect(page.locator('.mapa__cidade--busca')).toHaveCount(1);
 
   await page.getByLabel('Buscar cidade').fill('cidade que não existe');
-  await expect(page.getByRole('status')).toContainText('Nenhuma cidade atendida');
+  await expect(page.getByRole('status')).toContainText('Nenhuma cidade da carteira');
 });
 
 test.describe('sem JavaScript', () => {

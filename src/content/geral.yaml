@@ -34,13 +34,13 @@ layout:
     outros: Outros segmentos
   # Página /onde-atendemos; os números e as cidades vêm de src/content/cobertura.yaml.
   paginaCobertura:
-    rotuloMapa: Mapa do estado de São Paulo com as cidades atendidas pela Vandy em destaque
-    legenda: Cidade atendida
-    cidades: Cidades atendidas
+    rotuloMapa: Mapa do estado de São Paulo com as cidades da carteira da Vandy em destaque
+    legenda: Cidade na carteira
+    cidades: Cidades na carteira
     estados: Estados
     busca: Buscar cidade
-    nenhuma: Nenhuma cidade atendida com esse nome. Fale com a gente mesmo assim.
-    tituloSP: Cidades atendidas no estado de São Paulo
+    nenhuma: Nenhuma cidade da carteira com esse nome. Fale com a gente mesmo assim.
+    tituloSP: Cidades na carteira no estado de São Paulo
     outrosEstados: Também atendemos em outros estados
     dadosDe: Dados da carteira de clientes em
   rodape:
