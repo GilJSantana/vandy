@@ -2,7 +2,8 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { URL_LOJA } from '../config';
-import { agruparPorRegiao, chaveCidade, localizarCidades, nomeEstado } from '../dominio/cobertura';
+import { agruparPorRegiao, chaveCidade, localizarCidades } from '../dominio/cobertura';
+import { nomeEstado } from '../dominio/estados';
 import malha from '../assets/mapa/sp.json';
 
 const pagina = await getEntry('paginas', 'onde-atendemos');

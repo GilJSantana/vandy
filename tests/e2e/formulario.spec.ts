@@ -18,6 +18,7 @@ async function preencher(page: Page, nome: string, whatsapp: string) {
   await form.getByRole('textbox', { name: 'Empresa', exact: true }).fill('Loja E2E');
   await form.getByRole('combobox', { name: 'Tipo de negócio' }).selectOption('academia');
   await form.getByRole('textbox', { name: 'Cidade', exact: true }).fill('Bauru');
+  await expect(form.getByRole('combobox', { name: 'Estado' })).toHaveValue('SP');
   await form.getByRole('textbox', { name: 'WhatsApp', exact: true }).fill(whatsapp);
   await form.getByLabel(/Autorizo/).check();
   // O widget de teste do Turnstile gera o token sozinho.
@@ -49,6 +50,7 @@ test('envia o cadastro: aparece o sucesso, o lead chega ao banco e o aviso ao e-
     expect(lead).toMatchObject({
       tipo: 'revenda',
       tipoNegocio: 'academia',
+      uf: 'SP',
       whatsapp: '+5514998765432',
       origem: '/?utm_source=e2e',
     });

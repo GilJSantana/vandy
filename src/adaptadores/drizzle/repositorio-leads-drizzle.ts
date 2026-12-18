@@ -11,6 +11,7 @@ export class RepositorioLeadsDrizzle implements RepositorioLeads {
     await this.banco.transaction(async (tx) => {
       await tx.insert(leads).values({
         ...lead,
+        uf: lead.uf ?? null,
         email: lead.email ?? null,
         cnpj: lead.cnpj ?? null,
         mensagem: lead.mensagem ?? null,

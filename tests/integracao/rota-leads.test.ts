@@ -70,6 +70,7 @@ function campos(extra: Record<string, string> = {}) {
     empresa: 'Empresa Teste',
     tipoNegocio: 'loja',
     cidade: 'Cidade Teste',
+    uf: 'SP',
     whatsapp: '(14) 99876-5432',
     email: '',
     cnpj: '11.222.333/0001-81',
@@ -148,6 +149,7 @@ describe('POST /api/leads', () => {
     const lead = await leadPorNome(dados.nome);
     expect(lead).toMatchObject({
       tipo: 'revenda',
+      uf: 'SP',
       whatsapp: '+5514998765432',
       cnpj: '11222333000181',
       email: null,
@@ -174,6 +176,22 @@ describe('POST /api/leads', () => {
     expect(erro.headers.get('location')).toBe('/?envio=erro#quero-revender');
   });
 
+  it('sem Accept JSON, envio vindo de /contato volta para /contato', async () => {
+    const ok = await enviar(campos({ origem: '/contato?utm_source=teste' }), { json: false });
+    expect(ok.headers.get('location')).toBe('/contato?envio=ok#quero-revender');
+    const erro = await enviar(campos({ origem: '/contato', aceite: '' }), { json: false });
+    expect(erro.headers.get('location')).toBe('/contato?envio=erro#quero-revender');
+    // Origem desconhecida nunca vira destino: volta para a home.
+    const outra = await enviar(campos({ origem: '//exemplo.com' }), { json: false });
+    expect(outra.headers.get('location')).toBe('/?envio=ok#quero-revender');
+  });
+
+  it('aceita envio sem UF (página antiga aberta no navegador) e grava UF nula', async () => {
+    const { uf: _semUf, ...dados } = campos();
+    expect((await enviar(dados)).status).toBe(200);
+    expect((await leadPorNome(dados.nome))?.uf).toBeNull();
+  });
+
   const recusas: [string, () => Promise<Response>][] = [
     ['Origin de outro site', () => enviar(campos(), { origin: 'https://exemplo.com' })],
     ['sem Origin', () => enviar(campos(), { origin: null })],
@@ -196,6 +214,7 @@ describe('POST /api/leads', () => {
     ['CNPJ com dígito errado', () => enviar(campos({ cnpj: '11.222.333/0001-82' }))],
     ['sem aceite', () => enviar(campos({ aceite: '' }))],
     ['tipo de negócio fora da lista', () => enviar(campos({ tipoNegocio: 'banco' }))],
+    ['UF fora da lista', () => enviar(campos({ uf: 'XX' }))],
   ];
 
   it.each(recusas)('recusa %s com a mesma resposta genérica e sem gravar', async (_, chamar) => {

@@ -134,6 +134,8 @@ home:
           - { valor: industria, texto: Indústria ou marca }
           - { valor: outro, texto: Outro }
       cidade: { rotulo: Cidade, exemplo: 'Ex.: Bauru' }
+      # Estado da cidade; a maior parte da carteira está em SP.
+      uf: { rotulo: Estado, padrao: SP }
       whatsapp: { rotulo: WhatsApp, exemplo: (11) 90000-0000 }
       email: { rotulo: E-mail, exemplo: voce@empresa.com.br }
       cnpj: { rotulo: CNPJ, exemplo: Opcional neste primeiro contato }

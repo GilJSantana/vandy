@@ -3,11 +3,15 @@ import { getEntry, type CollectionEntry } from 'astro:content';
 import { TURNSTILE_SITE_KEY } from 'astro:env/client';
 import { URL_LOJA } from '../../config';
 import { formatarWhatsapp, linkWhatsapp } from '../contato';
+import { ESTADOS, UFS } from '../../dominio/estados';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['contato'];
+  /** Página onde o formulário está: sem JavaScript, o envio volta para ela (/ ou /contato). */
+  origem?: string;
 }
-const { conteudo: c } = Astro.props;
+const { conteudo: c, origem = '/' } = Astro.props;
+const estados = [...UFS].sort((a, b) => ESTADOS[a].localeCompare(ESTADOS[b], 'pt-BR'));
 const f = c.formulario;
 const contato = (await getEntry('geral', 'layout'))?.data.contato;
 if (!contato) throw new Error('Contato não encontrado em src/content/geral.yaml');
@@ -20,12 +24,12 @@ const whatsapp = {
 const antes = [
   { nome: 'nome', tipo: 'text', obrigatorio: true, auto: 'name', campo: f.nome },
   { nome: 'empresa', tipo: 'text', obrigatorio: true, auto: 'organization', campo: f.empresa },
+  { nome: 'cidade', tipo: 'text', obrigatorio: true, auto: 'address-level2', campo: f.cidade },
 ] as const;
 const depois = [
-  { nome: 'cidade', tipo: 'text', obrigatorio: true, auto: 'address-level2', campo: f.cidade },
   { nome: 'whatsapp', tipo: 'tel', obrigatorio: true, auto: 'tel', campo: f.whatsapp },
   { nome: 'email', tipo: 'email', obrigatorio: false, auto: 'email', campo: f.email },
-  { nome: 'cnpj', tipo: 'text', obrigatorio: false, auto: 'off', campo: f.cnpj, inteiro: true },
+  { nome: 'cnpj', tipo: 'text', obrigatorio: false, auto: 'off', campo: f.cnpj },
 ] as const;
 ---
 
@@ -65,7 +69,8 @@ const depois = [
     </div>
 
     <!-- Com JS, o envio é por fetch e o resultado aparece em .formulario__estado.
-         Sem JS, o POST normal recebe 303 de volta para /?envio=ok|erro#quero-revender. -->
+         Sem JS, o POST normal recebe 303 de volta para a página de origem (/ ou /contato),
+         com ?envio=ok|erro#quero-revender. -->
     <form
       class="formulario"
       method="post"
@@ -74,7 +79,7 @@ const depois = [
       data-sucesso={f.estados.sucesso}
       data-erro={f.estados.erro}
     >
-      <input type="hidden" name="origem" value="/" />
+      <input type="hidden" name="origem" value={origem} />
       <div class="isca" aria-hidden="true">
         <label>
           {f.isca}
@@ -96,6 +101,18 @@ const depois = [
             />
           </label>
         ))}
+        <label class="campo">
+          <span class="campo__rotulo">
+            {f.uf.rotulo} <span aria-hidden="true">*</span>
+          </span>
+          <select name="uf" required autocomplete="address-level1">
+            {estados.map((uf) => (
+              <option value={uf} selected={uf === f.uf.padrao}>
+                {ESTADOS[uf]}
+              </option>
+            ))}
+          </select>
+        </label>
         <label class="campo">
           <span class="campo__rotulo">
             {f.tipoNegocio.rotulo} <span aria-hidden="true">*</span>

@@ -1,0 +1,79 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import QueroRevender from '../components/home/QueroRevender.astro';
+import { URL_LOJA } from '../config';
+
+const pagina = await getEntry('paginas', 'contato');
+const geral = (await getEntry('geral', 'layout'))?.data;
+const home = (await getEntry('home', 'home'))?.data;
+if (!pagina || !geral || !home)
+  throw new Error('Conteúdo de /contato não encontrado em src/content/');
+const { Content } = await render(pagina);
+const t = geral.paginaContato;
+const caminhos = [
+  { ...t.lojistas, href: t.lojistas.chamada.href, chamada: t.lojistas.chamada.texto },
+  { ...t.industrias, href: t.industrias.chamada.href, chamada: t.industrias.chamada.texto },
+  { ...t.clientes, href: URL_LOJA },
+];
+---
+
+<Base titulo={`${pagina.data.titulo} · ${geral.nomeSite}`} descricao={pagina.data.descricao}>
+  <article>
+    <div class="secao secao--curta">
+      <div class="container">
+        <div class="texto-longo">
+          <h1 class="titulo-secao">{pagina.data.titulo}</h1>
+          <Content />
+        </div>
+        <ul class="caminhos">
+          {caminhos.map((c) => (
+            <li class="cartao caminho">
+              <h2>{c.titulo}</h2>
+              <p>{c.texto}</p>
+              <a class="chamada" href={c.href}>
+                {c.chamada} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <QueroRevender conteudo={home.contato} origem="/contato" />
+  </article>
+</Base>
+
+<style>
+  .secao--curta {
+    padding-bottom: var(--espaco-7);
+  }
+  .caminhos {
+    list-style: none;
+    margin: var(--espaco-6) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--espaco-3);
+  }
+  .caminho {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    padding: var(--espaco-5);
+  }
+  .caminho h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+  .caminho p {
+    margin: 0;
+    flex: 1;
+    color: var(--cor-aco);
+  }
+  .caminho .chamada {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5ch;
+    min-height: var(--altura-clicavel);
+  }
+</style>

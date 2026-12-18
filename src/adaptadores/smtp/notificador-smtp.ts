@@ -41,6 +41,7 @@ export class NotificadorSmtp implements Notificador {
       ['Empresa', lead.empresa],
       ['Tipo de negócio', lead.tipoNegocio],
       ['Cidade', lead.cidade],
+      ['UF', lead.uf],
       ['WhatsApp', lead.whatsapp],
       ['E-mail', lead.email],
       ['CNPJ', lead.cnpj],

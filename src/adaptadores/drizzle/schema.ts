@@ -29,6 +29,8 @@ export const leads = mysqlTable(
       'outro',
     ]).notNull(),
     cidade: varchar('cidade', { length: 120 }).notNull(),
+    // Nula nos leads anteriores ao campo (2026-12).
+    uf: char('uf', { length: 2 }),
     whatsapp: varchar('whatsapp', { length: 20 }).notNull(),
     email: varchar('email', { length: 254 }),
     cnpj: char('cnpj', { length: 14 }),

@@ -11,6 +11,7 @@ export const GET: APIRoute = async ({ site }) => {
     '/marcas',
     '/onde-atendemos',
     '/para-industrias',
+    '/contato',
     ...segmentos.map((s) => `/segmentos/${s.id}`),
     '/politica-de-privacidade',
   ];

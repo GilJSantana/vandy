@@ -11,6 +11,7 @@ layout:
     - { texto: Marcas, href: '/marcas' }
     - { texto: Onde atendemos, href: '/onde-atendemos' }
     - { texto: Para indústrias, href: '/para-industrias' }
+    - { texto: Contato, href: '/contato' }
   botaoCliente: Já sou cliente
   # Os anos de mercado são calculados no build a partir de "desde" (src/dominio/empresa.ts).
   # Clientes ativos e cidades vêm de src/content/cobertura.yaml (scripts/agregar-carteira.py).
@@ -39,6 +40,20 @@ layout:
     moda-praia: Moda praia
     meias: Meias
     mochilas: Mochilas
+  # Página /contato: um caminho para cada público. O portal usa URL_LOJA (src/config.ts).
+  paginaContato:
+    lojistas:
+      titulo: Lojistas e compradores
+      texto: Quer revender as marcas da Vandy? Preencha o cadastro e receba catálogo, condições e um mix sugerido.
+      chamada: { texto: Ir para o cadastro, href: '#quero-revender' }
+    industrias:
+      titulo: Indústrias e marcas
+      texto: Quer que a Vandy represente a sua marca no estado de São Paulo? Veja como trabalhamos.
+      chamada: { texto: Para indústrias, href: '/para-industrias' }
+    clientes:
+      titulo: Já é cliente
+      texto: Faça pedidos e consulte condições no portal, com o catálogo completo.
+      chamada: Acessar portal de pedidos
   # Página /para-industrias; título e apoio vêm de home.industrias, números de cobertura.yaml.
   paginaIndustrias:
     botao: { texto: Represente sua marca, href: '/?negocio=industria#quero-revender' }
@@ -81,7 +96,7 @@ layout:
       - { texto: Marcas, href: '/marcas' }
       - { texto: Onde atendemos, href: '/onde-atendemos' }
       - { texto: Para indústrias, href: '/para-industrias' }
-      - { texto: Contato, href: '/#quero-revender' }
+      - { texto: Contato, href: '/contato' }
       - { texto: Política de privacidade, href: '/politica-de-privacidade' }
     textoLoja: Portal de pedidos
     direitos: Vandy Representações Comerciais. Marcas citadas pertencem aos seus titulares.

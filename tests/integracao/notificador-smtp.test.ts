@@ -14,6 +14,7 @@ it('envia o aviso por STARTTLS para todos os destinatários, em texto puro', asy
       empresa: 'Empresa <b>Teste</b>',
       tipoNegocio: 'loja',
       cidade: 'Cidade Teste',
+      uf: 'SP',
       whatsapp: '+5500000000000',
       origem: '/',
     },
@@ -43,6 +44,7 @@ it('envia o aviso por STARTTLS para todos os destinatários, em texto puro', asy
     HTML: string;
   };
   expect(mensagem.Text).toContain('Empresa: Empresa <b>Teste</b>');
+  expect(mensagem.Text).toContain('UF: SP');
   expect(mensagem.HTML).toBe('');
 });
 
