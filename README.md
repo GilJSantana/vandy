@@ -97,8 +97,9 @@ servidor: subindo
 
 ## Dependências
 
-O Dependabot abre PRs semanais para as dependências npm, exceto atualizações
-major do `typescript`. O projeto está fixado no TypeScript 6 porque o
+O Dependabot abre PRs semanais para as dependências npm: atualizações de patch e
+correções de segurança em qualquer nível. Minor e major sem aviso de segurança
+entram por PR manual. Major do `typescript` fica de fora mesmo com aviso. O projeto está fixado no TypeScript 6 porque o
 `@astrojs/check` (usado no `npm run check` e no CI) só aceita TypeScript 5 ou 6.
 Quando ele passar a aceitar a versão 7, remova a regra `ignore` de
 `.github/dependabot.yml` e atualize o `typescript`.
