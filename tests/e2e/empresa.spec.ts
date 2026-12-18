@@ -8,6 +8,14 @@ test('números da Vandy com anos calculados no build', async ({ page }) => {
   await expect(numeros).toContainText(String(anosDeMercado(2015, new Date())));
   await expect(numeros).toContainText('44');
   await expect(numeros).toContainText('89');
+  // Estados, marcas e categorias: regras em docs/indicadores.md.
+  for (const [rotulo, valor] of [
+    ['Estados na carteira', '6'],
+    ['Marcas representadas', '3'],
+    ['Categorias de produtos', '3'],
+  ] as const) {
+    await expect(numeros.locator('.numero', { hasText: rotulo }).locator('dd')).toHaveText(valor);
+  }
   await expect(numeros).toContainText('Números revisados em 3 de dezembro de 2026.');
 });
 

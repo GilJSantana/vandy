@@ -39,6 +39,10 @@ jobs:
       - name: Marcadores pendentes
         run: npm run verificar:marcadores
         continue-on-error: ${{ github.ref != 'refs/heads/producao' }}
+      # Números do site com mais de 3 meses não chegam à produção (docs/indicadores.md).
+      - name: Indicadores em dia
+        run: npm run verificar:indicadores
+        continue-on-error: ${{ github.ref != 'refs/heads/producao' }}
       - name: Auditoria de dependências
         run: npm audit --audit-level=high
       - name: Build

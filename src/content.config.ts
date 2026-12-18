@@ -177,6 +177,9 @@ const home = defineCollection({
       desde: z.string(),
       clientes: z.string(),
       cidades: z.string(),
+      estados: z.string(),
+      marcas: z.string(),
+      categorias: z.string(),
       revisado: z.string(),
     }),
     industrias: z.strictObject({
