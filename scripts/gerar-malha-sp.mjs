@@ -49,17 +49,20 @@ const caminho = (g) =>
     )
     .join('');
 
-const nomePorCodigo = new Map(nomes.map((m) => [String(m.id), m.nome]));
+const porCodigo = new Map(nomes.map((m) => [String(m.id), m]));
 const saida = {
   fonte: 'IBGE, malha municipal (qualidade mínima)',
   viewBox: `0 0 ${LARGURA} ${altura}`,
   contorno: estado.features.map((f) => caminho(f.geometry)).join(''),
   municipios: municipios.features.map((f) => ({
     codigo: f.properties.codarea,
-    nome: nomePorCodigo.get(f.properties.codarea),
+    nome: porCodigo.get(f.properties.codarea)?.nome,
+    // Região geográfica intermediária do IBGE (2017): usada no filtro por região.
+    regiao: porCodigo.get(f.properties.codarea)?.['regiao-imediata']['regiao-intermediaria'].nome,
     d: caminho(f.geometry),
   })),
 };
-if (saida.municipios.some((m) => !m.nome)) throw new Error('Município da malha sem nome no IBGE');
+if (saida.municipios.some((m) => !m.nome || !m.regiao))
+  throw new Error('Município da malha sem nome ou região no IBGE');
 writeFileSync('src/assets/mapa/sp.json', JSON.stringify(saida));
 console.info(`${saida.municipios.length} municípios, viewBox ${saida.viewBox}`);

@@ -2,7 +2,7 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { URL_LOJA } from '../config';
-import { chaveCidade, localizarCidades } from '../dominio/cobertura';
+import { agruparPorRegiao, chaveCidade, localizarCidades, nomeEstado } from '../dominio/cobertura';
 import malha from '../assets/mapa/sp.json';
 
 const pagina = await getEntry('paginas', 'onde-atendemos');
@@ -20,13 +20,20 @@ const { encontrados, faltando } = localizarCidades(cidadesSP, malha.municipios);
 // Cidade da carteira sem par no IBGE derruba o build: corrija a grafia na Mercos ou aqui.
 if (faltando.length > 0)
   throw new Error(`Cidades sem par na malha do IBGE: ${faltando.join(', ')}`);
+const grupos = agruparPorRegiao(encontrados);
 
 const totalCidades = Object.values(cobertura.cidades).flat().length;
 const totalEstados = Object.keys(cobertura.cidades).length;
+// Só o número de cidades por estado: com 1 a 3 registros, o de clientes identificaria a loja.
+const porEstado = Object.entries(cobertura.cidades)
+  .map(([uf, nomes]) => ({ uf, nome: nomeEstado(uf), cidades: nomes.length }))
+  .sort((a, b) => b.cidades - a.cidades || a.nome.localeCompare(b.nome, 'pt-BR'));
 const dadosDe = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(
   cobertura.atualizadoEm,
 );
 const juntar = new Intl.ListFormat('pt-BR', { type: 'conjunction' });
+const contagem = (n: number) => `${n} ${n === 1 ? t.cidade : t.cidadesPlural}`;
+const idRegiao = (regiao: string) => `regiao-${chaveCidade(regiao).replace(/[^a-z0-9]+/g, '-')}`;
 ---
 
 <Base titulo={`${pagina.data.titulo} · ${geral.nomeSite}`} descricao={pagina.data.descricao}>
@@ -48,41 +55,112 @@ const juntar = new Intl.ListFormat('pt-BR', { type: 'conjunction' });
         </div>
       </dl>
 
-      <figure class="mapa">
-        <svg viewBox={malha.viewBox} role="img" aria-label={t.rotuloMapa}>
-          <path class="mapa__estado" d={malha.contorno}></path>
-          {encontrados.map((m) => (
-            <path class="mapa__cidade" data-chave={chaveCidade(m.nome)} d={m.d}>
-              <title>{m.nome}</title>
-            </path>
-          ))}
-        </svg>
-        <figcaption>
-          <span class="legenda">
-            <span class="legenda__cor" aria-hidden="true"></span>
-            {t.legenda}
-          </span>
-          <span>
-            {t.dadosDe} {dadosDe}.
-          </span>
-        </figcaption>
-      </figure>
+      <div class="explorar" data-explorar>
+        <!-- Sem JavaScript os filtros e o painel somem; a lista por região continua completa. -->
+        <div class="filtros" data-filtros hidden>
+          <div class="campo">
+            <label for="filtro-regiao">{t.regiao}</label>
+            <select id="filtro-regiao">
+              <option value="">{t.todasRegioes}</option>
+              {grupos.map((g) => (
+                <option value={g.regiao}>
+                  {g.regiao} ({contagem(g.municipios.length)})
+                </option>
+              ))}
+            </select>
+          </div>
+          <div class="campo">
+            <label for="busca-cidade">{t.busca}</label>
+            <input id="busca-cidade" type="search" autocomplete="off" />
+          </div>
+          <p class="filtros__vazio" role="status" aria-live="polite" data-nenhuma={t.nenhuma}></p>
+        </div>
+
+        <figure class="mapa">
+          <svg viewBox={malha.viewBox} role="img" aria-label={t.rotuloMapa}>
+            <path class="mapa__estado" d={malha.contorno}></path>
+            {encontrados.map((m) => (
+              <path
+                class="mapa__cidade"
+                data-chave={chaveCidade(m.nome)}
+                data-regiao={m.regiao}
+                d={m.d}
+              >
+                <title>{m.nome}</title>
+              </path>
+            ))}
+          </svg>
+          <figcaption>
+            <span class="legenda">
+              <span class="legenda__cor" aria-hidden="true"></span>
+              {t.legenda}
+            </span>
+            <span>
+              {t.dadosDe} {dadosDe}.
+            </span>
+          </figcaption>
+        </figure>
+
+        <div
+          class="detalhe cartao"
+          data-detalhe
+          data-regiao-de={t.regiaoDe}
+          data-outras={t.outrasNaRegiao}
+          data-unica={t.unicaNaRegiao}
+          hidden
+        >
+          <p class="detalhe__dica" data-dica>
+            {t.dicaMapa}
+          </p>
+          <div aria-live="polite" data-detalhe-conteudo></div>
+        </div>
+      </div>
 
       <section aria-labelledby="cidades-sp">
         <h2 id="cidades-sp" class="subtitulo">
           {t.tituloSP}
         </h2>
-        <!-- Sem JavaScript a busca some e a lista completa continua visível. -->
-        <div class="busca" hidden>
-          <label for="busca-cidade">{t.busca}</label>
-          <input id="busca-cidade" type="search" autocomplete="off" />
-          <p class="busca__vazia" role="status" aria-live="polite"></p>
-        </div>
-        <ul class="cidades" data-nenhuma={t.nenhuma}>
-          {encontrados.map((m) => (
-            <li data-chave={chaveCidade(m.nome)}>{m.nome}</li>
+        <div class="regioes">
+          {grupos.map((g) => (
+            <section class="regiao" data-regiao={g.regiao} aria-labelledby={idRegiao(g.regiao)}>
+              <h3 id={idRegiao(g.regiao)} class="regiao__titulo">
+                {t.regiaoDe} {g.regiao}{' '}
+                <span class="regiao__total">({contagem(g.municipios.length)})</span>
+              </h3>
+              <ul class="cidades">
+                {g.municipios.map((m) => (
+                  <li data-chave={chaveCidade(m.nome)} data-regiao={m.regiao}>
+                    <span data-nome>{m.nome}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="por-estado">
+        <h2 id="por-estado" class="subtitulo">
+          {t.porEstado}
+        </h2>
+        <table class="estados">
+          <thead>
+            <tr>
+              <th scope="col">{t.colunaEstado}</th>
+              <th scope="col">{t.cidades}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {porEstado.map((e) => (
+              <tr>
+                <th scope="row">
+                  {e.nome} ({e.uf})
+                </th>
+                <td>{e.cidades}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       {Object.keys(outros).length > 0 && (
@@ -113,29 +191,101 @@ const juntar = new Intl.ListFormat('pt-BR', { type: 'conjunction' });
 </Base>
 
 <script>
-  const caixa = document.querySelector<HTMLElement>('.busca');
+  const raiz = document.querySelector<HTMLElement>('[data-explorar]');
+  const filtros = raiz?.querySelector<HTMLElement>('[data-filtros]');
+  const regiao = document.querySelector<HTMLSelectElement>('#filtro-regiao');
   const campo = document.querySelector<HTMLInputElement>('#busca-cidade');
-  const lista = document.querySelector<HTMLElement>('.cidades');
-  const aviso = document.querySelector<HTMLElement>('.busca__vazia');
-  if (caixa && campo && lista && aviso) {
-    caixa.hidden = false;
+  const vazio = raiz?.querySelector<HTMLElement>('.filtros__vazio');
+  const detalhe = raiz?.querySelector<HTMLElement>('[data-detalhe]');
+  const conteudo = raiz?.querySelector<HTMLElement>('[data-detalhe-conteudo]');
+  const dica = raiz?.querySelector<HTMLElement>('[data-dica]');
+
+  if (filtros && regiao && campo && vazio && detalhe && conteudo && dica) {
+    const textos = {
+      regiaoDe: detalhe.dataset['regiaoDe'] ?? '',
+      outras: detalhe.dataset['outras'] ?? '',
+      unica: detalhe.dataset['unica'] ?? '',
+    };
+    filtros.hidden = false;
+    detalhe.hidden = false;
+    const caminhos = [...document.querySelectorAll<SVGPathElement>('.mapa__cidade')];
+    const itens = [...document.querySelectorAll<HTMLLIElement>('.regiao li[data-chave]')];
+    const secoes = [...document.querySelectorAll<HTMLElement>('section.regiao')];
+    const nomePorChave = new Map(
+      itens.map((li) => [li.dataset['chave'] ?? '', li.textContent?.trim() ?? '']),
+    );
     // Mesma regra de src/dominio/cobertura.ts (chaveCidade), aplicada ao que o visitante digita.
     const chave = (texto: string) =>
       texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
-    campo.addEventListener('input', () => {
+
+    // Com JavaScript, cada cidade da lista vira botão: é o caminho de teclado até o painel.
+    for (const li of itens) {
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'cidade';
+      botao.textContent = li.textContent?.trim() ?? '';
+      botao.dataset['chave'] = li.dataset['chave'] ?? '';
+      botao.setAttribute('aria-pressed', 'false');
+      li.replaceChildren(botao);
+    }
+    const botoes = [...document.querySelectorAll<HTMLButtonElement>('button.cidade')];
+
+    const selecionar = (alvo: string) => {
+      const caminho = caminhos.find((c) => c.dataset['chave'] === alvo);
+      const nomeRegiao = caminho?.dataset['regiao'];
+      if (!caminho || !nomeRegiao) return;
+      for (const c of caminhos) c.classList.toggle('mapa__cidade--escolhida', c === caminho);
+      for (const b of botoes) b.setAttribute('aria-pressed', String(b.dataset['chave'] === alvo));
+      const vizinhas = caminhos
+        .filter((c) => c.dataset['regiao'] === nomeRegiao && c !== caminho)
+        .map((c) => nomePorChave.get(c.dataset['chave'] ?? '') ?? '')
+        .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+      const titulo = document.createElement('h3');
+      titulo.className = 'detalhe__titulo';
+      titulo.textContent = nomePorChave.get(alvo) ?? '';
+      const linhaRegiao = document.createElement('p');
+      linhaRegiao.textContent = `${textos.regiaoDe} ${nomeRegiao}`;
+      const linhaVizinhas = document.createElement('p');
+      linhaVizinhas.className = 'detalhe__vizinhas';
+      linhaVizinhas.textContent =
+        vizinhas.length === 0
+          ? textos.unica
+          : `${textos.outras}: ${new Intl.ListFormat('pt-BR', { type: 'conjunction' }).format(vizinhas)}.`;
+      conteudo.replaceChildren(titulo, linhaRegiao, linhaVizinhas);
+      dica.hidden = true;
+    };
+
+    for (const c of caminhos) {
+      c.addEventListener('click', () => selecionar(c.dataset['chave'] ?? ''));
+    }
+    for (const b of botoes) {
+      b.addEventListener('click', () => selecionar(b.dataset['chave'] ?? ''));
+    }
+
+    const filtrar = () => {
       const busca = chave(campo.value);
+      const escolhida = regiao.value;
+      const passa = (el: HTMLElement | SVGElement) =>
+        (escolhida === '' || el.dataset['regiao'] === escolhida) &&
+        (el.dataset['chave']?.includes(busca) ?? false);
       let visiveis = 0;
-      for (const item of lista.querySelectorAll<HTMLElement>('li[data-chave]')) {
-        const casa = item.dataset['chave']?.includes(busca) ?? false;
-        item.hidden = !casa;
-        if (casa) visiveis++;
+      for (const li of itens) {
+        li.hidden = !passa(li);
+        if (!li.hidden) visiveis++;
       }
-      for (const caminho of document.querySelectorAll<SVGElement>('.mapa__cidade')) {
-        const casa = busca !== '' && (caminho.dataset['chave']?.includes(busca) ?? false);
-        caminho.classList.toggle('mapa__cidade--busca', casa);
+      for (const s of secoes) {
+        s.hidden = ![...s.querySelectorAll<HTMLLIElement>('li')].some((li) => !li.hidden);
       }
-      aviso.textContent = visiveis === 0 ? (lista.dataset['nenhuma'] ?? '') : '';
-    });
+      const filtrando = busca !== '' || escolhida !== '';
+      for (const c of caminhos) {
+        const dentro = passa(c);
+        c.classList.toggle('mapa__cidade--busca', filtrando && dentro);
+        c.classList.toggle('mapa__cidade--fora', filtrando && !dentro);
+      }
+      vazio.textContent = visiveis === 0 ? (vazio.dataset['nenhuma'] ?? '') : '';
+    };
+    regiao.addEventListener('change', filtrar);
+    campo.addEventListener('input', filtrar);
   }
 </script>
 
@@ -185,9 +335,157 @@ const juntar = new Intl.ListFormat('pt-BR', { type: 'conjunction' });
     stroke: var(--cor-fundo);
     stroke-width: 0.5;
   }
+  .mapa__cidade {
+    cursor: pointer;
+  }
   .mapa__cidade:hover,
   .mapa__cidade--busca {
     fill: var(--cor-texto);
+  }
+  .mapa__cidade--fora {
+    opacity: 0.25;
+  }
+  .mapa__cidade--escolhida {
+    fill: var(--cor-texto);
+    stroke: var(--cor-acao);
+    stroke-width: 3;
+  }
+  .explorar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+    grid-template-areas:
+      'filtros filtros'
+      'mapa detalhe';
+    gap: var(--espaco-3);
+    align-items: start;
+  }
+  .filtros {
+    grid-area: filtros;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--espaco-2) var(--espaco-4);
+  }
+  .filtros[hidden],
+  .detalhe[hidden] {
+    display: none;
+  }
+  .mapa {
+    grid-area: mapa;
+  }
+  .detalhe {
+    grid-area: detalhe;
+    padding: var(--espaco-4);
+  }
+  .explorar:has(.detalhe[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'filtros'
+      'mapa';
+  }
+  @media (max-width: 800px) {
+    .explorar {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        'filtros'
+        'mapa'
+        'detalhe';
+    }
+  }
+  .detalhe__dica {
+    margin: 0;
+    color: var(--cor-aco);
+  }
+  .detalhe :global(.detalhe__titulo) {
+    margin: 0 0 var(--espaco-1);
+    font-size: var(--tamanho-h3);
+  }
+  .detalhe :global(p) {
+    margin: 0 0 var(--espaco-1);
+  }
+  .detalhe :global(.detalhe__vizinhas) {
+    color: var(--cor-aco);
+  }
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-1);
+    flex: 1 1 240px;
+    max-width: 360px;
+  }
+  .campo select,
+  .campo input {
+    min-height: var(--altura-clicavel);
+    padding-inline: var(--espaco-2);
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    border: var(--borda);
+    border-radius: var(--raio-botao);
+    font: inherit;
+  }
+  .filtros__vazio {
+    flex-basis: 100%;
+    margin: 0;
+  }
+  .filtros__vazio:empty {
+    display: none;
+  }
+  .regioes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-4);
+  }
+  .regiao[hidden] {
+    display: none;
+  }
+  .regiao__titulo {
+    margin: 0 0 var(--espaco-1);
+    font-size: 1rem;
+  }
+  .regiao__total {
+    font-weight: 400;
+    color: var(--cor-aco);
+  }
+  .cidades :global(button.cidade) {
+    min-height: var(--altura-clicavel);
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--cor-texto);
+    font: inherit;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--cor-borda);
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .cidades :global(button.cidade:hover),
+  .cidades :global(button.cidade[aria-pressed='true']) {
+    color: var(--cor-acao);
+    text-decoration-color: currentColor;
+  }
+  .estados {
+    border-collapse: collapse;
+    min-width: min(100%, 420px);
+  }
+  .estados th,
+  .estados td {
+    padding: var(--espaco-1) var(--espaco-2);
+    border-bottom: var(--borda);
+    text-align: left;
+  }
+  .estados td {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .estados thead th {
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo);
+    text-transform: uppercase;
+    color: var(--cor-aco);
+  }
+  .estados thead th:last-child {
+    text-align: right;
   }
   figcaption {
     display: flex;
@@ -212,28 +510,6 @@ const juntar = new Intl.ListFormat('pt-BR', { type: 'conjunction' });
   .subtitulo {
     font-size: var(--tamanho-h3);
     margin-bottom: var(--espaco-3);
-  }
-  .busca {
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaco-1);
-    max-width: 420px;
-    margin-bottom: var(--espaco-3);
-  }
-  .busca[hidden] {
-    display: none;
-  }
-  .busca input {
-    min-height: var(--altura-clicavel);
-    padding-inline: var(--espaco-2);
-    background: var(--cor-fundo);
-    color: var(--cor-texto);
-    border: var(--borda);
-    border-radius: var(--raio-botao);
-    font: inherit;
-  }
-  .busca__vazia:empty {
-    display: none;
   }
   .cidades {
     list-style: none;

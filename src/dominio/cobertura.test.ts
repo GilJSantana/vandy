@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { chaveCidade, localizarCidades } from './cobertura';
+import { agruparPorRegiao, chaveCidade, localizarCidades, nomeEstado } from './cobertura';
 
 describe('chaveCidade', () => {
   it('ignora acento, trema, caixa e espaços sobrando', () => {
@@ -29,5 +29,25 @@ describe('localizarCidades', () => {
     expect(localizarCidades(['Cidade Inventada'], municipios).faltando).toEqual([
       'Cidade Inventada',
     ]);
+  });
+});
+
+describe('agruparPorRegiao', () => {
+  it('região com mais cidades primeiro, empate em ordem alfabética, cidades em ordem', () => {
+    const grupos = agruparPorRegiao([
+      { nome: 'Sumaré', regiao: 'Campinas' },
+      { nome: 'Bauru', regiao: 'Bauru' },
+      { nome: 'Atibaia', regiao: 'Campinas' },
+      { nome: 'Assis', regiao: 'Marília' },
+    ]);
+    expect(grupos.map((g) => g.regiao)).toEqual(['Campinas', 'Bauru', 'Marília']);
+    expect(grupos[0]?.municipios.map((m) => m.nome)).toEqual(['Atibaia', 'Sumaré']);
+  });
+});
+
+describe('nomeEstado', () => {
+  it('traduz a sigla e devolve a desconhecida como veio', () => {
+    expect(nomeEstado('MT')).toBe('Mato Grosso');
+    expect(nomeEstado('XX')).toBe('XX');
   });
 });
