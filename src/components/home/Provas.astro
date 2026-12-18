@@ -1,5 +1,5 @@
 ---
-import { getEntry, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { anosDeMercado } from '../../dominio/empresa';
 
 interface Props {
@@ -9,7 +9,13 @@ const { conteudo: c } = Astro.props;
 const empresa = (await getEntry('geral', 'layout'))?.data.empresa;
 const cobertura = (await getEntry('cobertura', 'cobertura'))?.data;
 if (!empresa || !cobertura) throw new Error('Dados da empresa não encontrados em src/content/');
+// Regra e fonte de cada número: docs/indicadores.md.
 const cidades = Object.values(cobertura.cidades).flat().length;
+const estados = Object.keys(cobertura.cidades).length;
+const marcas = (await getCollection('marcas')).length;
+const categorias = new Set(
+  (await getCollection('segmentos')).flatMap((s) => s.data.itens.map((i) => i.categoria)),
+).size;
 
 // Calculado no build: o número muda na primeira publicação depois da virada do ano.
 const anos = anosDeMercado(empresa.desde, new Date());
@@ -20,6 +26,9 @@ const numeros = [
   { rotulo: c.anos, valor: anos, apoio: `${c.desde} ${empresa.desde}`, destaque: true },
   { rotulo: c.clientes, valor: cobertura.clientesAtivos, destaque: false },
   { rotulo: c.cidades, valor: cidades, destaque: true },
+  { rotulo: c.estados, valor: estados, destaque: false },
+  { rotulo: c.marcas, valor: marcas, destaque: true },
+  { rotulo: c.categorias, valor: categorias, destaque: false },
 ];
 ---
 
@@ -47,13 +56,10 @@ const numeros = [
     padding-block: calc(var(--espaco-secao) - var(--espaco-1));
   }
   .numeros {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: var(--espaco-4);
     margin: 0;
-  }
-  .numero {
-    flex: 1 1 200px;
   }
   .numero__valor {
     margin: var(--espaco-1) 0 0;

@@ -96,6 +96,10 @@ home:
     desde: Desde
     clientes: Clientes ativos
     cidades: Cidades na carteira
+    # Regra e fonte de cada número: docs/indicadores.md.
+    estados: Estados na carteira
+    marcas: Marcas representadas
+    categorias: Categorias de produtos
     revisado: Números revisados em
   industrias:
     rotulo: Para indústrias e marcas

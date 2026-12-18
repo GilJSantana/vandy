@@ -43,7 +43,7 @@ de cada ano.
 
 | | Dado | Quando revisar |
 | --- | --- | --- |
-| [x] | Início (2015), clientes ativos (44), cidades atendidas (89), carteira de 2026-12-03 | A cada trimestre, ou antes de campanha: exporte da Mercos a "Carteira detalhada de clientes" com todas as situações e rode `python3 scripts/agregar-carteira.py <arquivo.xlsx>`. A planilha não entra no repositório. |
+| [x] | Início (2015), clientes ativos (44), cidades (89) e estados (6) na carteira, carteira de 2026-12-03 | A cada trimestre, ou antes de campanha: siga a revisão trimestral de `docs/indicadores.md`. A planilha não entra no repositório. |
 | [x] | WhatsApp comercial e e-mail `representacoes@vandy.com.br` | Quando o número ou o e-mail mudar. |
 | [x] | Descrição da Vistho Meias (`marcas/vistho.md`), confirmada em 2026-12-03 | Quando a Vandy mudar as linhas Vistho que representa. |
 
@@ -58,6 +58,7 @@ Cada um volta quando o dono responder.
 | [ ] | Depoimento de cliente na home (a seção de números voltou sem ele) | Algum cliente aceita dar um depoimento de uma ou duas frases, com nome, empresa e cidade, e autorizar por escrito o uso no site? |
 | [ ] | Pedido mínimo e condições de pagamento (card "Condições" da home) | Qual é o pedido mínimo, quais são as condições de pagamento e como funciona o frete? |
 | [ ] | Prazo de entrega por região (Onde atendemos) | Qual é o prazo de entrega, em dias úteis, para cada região: Grande São Paulo, Campinas, Ribeirão Preto, Sorocaba, Vale do Paraíba, Baixada Santista e São José do Rio Preto? |
+| [ ] | Responsável pelos indicadores (`docs/indicadores.md`) | Quem na Vandy fica responsável por exportar a carteira da Mercos a cada trimestre e conferir os números antes de publicar? |
 | [ ] | Prazo de resposta para indústrias | Em quanto tempo a Vandy responde a uma indústria que pede representação? |
 | [ ] | Modelo de representação (página Para indústrias) | Como funciona o contrato com uma indústria: há exclusividade por região, como é a remuneração (comissão sobre venda faturada?) e há prazo mínimo? O que pode ser dito no site? |
 | [ ] | História em Quem somos (apresentação, missão, visão e valores já publicados; ano de fundação 2015 confirmado) | Quem fundou a Vandy e como foi o começo? Há algum marco que possa ser divulgado? |

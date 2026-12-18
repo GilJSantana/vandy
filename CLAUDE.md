@@ -21,6 +21,7 @@ NÃO há integração com a API da Mercos.
 - `npm start` — migra o banco, agenda a limpeza diária e sobe o servidor (ADR 0011)
 - `npm run db:generate` / `npm run db:migrate` — migrações Drizzle
 - `npm run verificar:marcadores` — lista marcadores `[ASSIM]` em `src/content/` (bloqueia a produção)
+- `npm run verificar:indicadores` — falha se os números do site passam de 3 meses (bloqueia a produção; `docs/indicadores.md`)
 
 ## Arquitetura: portas e adaptadores
 
