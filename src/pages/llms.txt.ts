@@ -13,7 +13,9 @@ export const GET: APIRoute = async ({ site }) => {
   const pagina = (id: string) => paginas.find((p) => p.id === id)?.data;
   const quemSomos = pagina('quem-somos');
   const marcas = pagina('marcas');
-  if (!quemSomos || !marcas) throw new Error('Páginas do llms.txt não encontradas');
+  const ondeAtendemos = pagina('onde-atendemos');
+  if (!quemSomos || !marcas || !ondeAtendemos)
+    throw new Error('Páginas do llms.txt não encontradas');
   const segmentos = (await getCollection('segmentos')).sort((a, b) => a.data.ordem - b.data.ordem);
   const link = (titulo: string, caminho: string, descricao: string) =>
     `- [${titulo}](${canonica(caminho, site)}): ${descricao}`;
@@ -29,6 +31,7 @@ ${quemSomos.descricao}
 ${link('Início', '/', home.abertura.subtitulo)}
 ${link(quemSomos.titulo, '/quem-somos', quemSomos.descricao)}
 ${link(marcas.titulo, '/marcas', marcas.descricao)}
+${link(ondeAtendemos.titulo, '/onde-atendemos', ondeAtendemos.descricao)}
 ${link(politica.data.titulo, '/politica-de-privacidade', politica.data.descricao)}
 
 ## Segmentos atendidos

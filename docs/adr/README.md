@@ -28,3 +28,4 @@ com a data e o que mudou:
 | [0010](0010-protecao-do-formulario.md) | Proteção do formulário em camadas | Aceito |
 | [0011](0011-inicializacao-compilada-e-limpeza-no-processo.md) | Inicialização compilada no build e limpeza diária no processo | Aceito |
 | [0012](0012-origem-e-ip-atras-do-proxy.md) | Origem e IP do visitante atrás do proxy da Hostinger | Aceito |
+| [0013](0013-mapa-de-cobertura-em-svg-com-dados-agregados.md) | Mapa de cobertura em SVG próprio, com dados agregados da carteira | Aceito |

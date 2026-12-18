@@ -7,17 +7,19 @@ interface Props {
 }
 const { conteudo: c } = Astro.props;
 const empresa = (await getEntry('geral', 'layout'))?.data.empresa;
-if (!empresa) throw new Error('Dados da empresa não encontrados em src/content/geral.yaml');
+const cobertura = (await getEntry('cobertura', 'cobertura'))?.data;
+if (!empresa || !cobertura) throw new Error('Dados da empresa não encontrados em src/content/');
+const cidades = Object.values(cobertura.cidades).flat().length;
 
 // Calculado no build: o número muda na primeira publicação depois da virada do ano.
 const anos = anosDeMercado(empresa.desde, new Date());
 const revisadoEm = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' }).format(
-  empresa.revisadoEm,
+  cobertura.atualizadoEm,
 );
 const numeros = [
   { rotulo: c.anos, valor: anos, apoio: `${c.desde} ${empresa.desde}`, destaque: true },
-  { rotulo: c.clientes, valor: empresa.clientesAtivos, destaque: false },
-  { rotulo: c.cidades, valor: empresa.cidadesAtendidas, destaque: true },
+  { rotulo: c.clientes, valor: cobertura.clientesAtivos, destaque: false },
+  { rotulo: c.cidades, valor: cidades, destaque: true },
 ];
 ---
 

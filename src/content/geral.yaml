@@ -9,16 +9,13 @@ layout:
     - { texto: Quem atendemos, href: '/#segmentos' }
     - { texto: Monte seu mix, href: '/#mix' }
     - { texto: Marcas, href: '/marcas' }
-    - { texto: Onde atendemos, href: '/#regioes' }
+    - { texto: Onde atendemos, href: '/onde-atendemos' }
     - { texto: Para indústrias, href: '/#industrias' }
   botaoCliente: Já sou cliente
-  # Dados da empresa confirmados pelo dono em revisadoEm. Os anos de mercado são calculados
-  # no build a partir de "desde" (src/dominio/empresa.ts).
+  # Os anos de mercado são calculados no build a partir de "desde" (src/dominio/empresa.ts).
+  # Clientes ativos e cidades vêm de src/content/cobertura.yaml (scripts/agregar-carteira.py).
   empresa:
     desde: 2015
-    clientesAtivos: 44
-    cidadesAtendidas: 89
-    revisadoEm: 2026-12-03
   # WhatsApp: 55 + DDD + celular, só dígitos; o site formata e monta o link wa.me.
   contato:
     whatsapp: '5511991926890'
@@ -35,13 +32,24 @@ layout:
     rotuloMix: Mix sugerido
     selo: Ponto de partida
     outros: Outros segmentos
+  # Página /onde-atendemos; os números e as cidades vêm de src/content/cobertura.yaml.
+  paginaCobertura:
+    rotuloMapa: Mapa do estado de São Paulo com as cidades atendidas pela Vandy em destaque
+    legenda: Cidade atendida
+    cidades: Cidades atendidas
+    estados: Estados
+    busca: Buscar cidade
+    nenhuma: Nenhuma cidade atendida com esse nome. Fale com a gente mesmo assim.
+    tituloSP: Cidades atendidas no estado de São Paulo
+    outrosEstados: Também atendemos em outros estados
+    dadosDe: Dados da carteira de clientes em
   rodape:
     descricao: Vandy Representações Comerciais · Estado de São Paulo
     navegacao:
       - { texto: Quem somos, href: '/quem-somos' }
       - { texto: Quem atendemos, href: '/#segmentos' }
       - { texto: Marcas, href: '/marcas' }
-      - { texto: Onde atendemos, href: '/#regioes' }
+      - { texto: Onde atendemos, href: '/onde-atendemos' }
       - { texto: Para indústrias, href: '/#industrias' }
       - { texto: Contato, href: '/#quero-revender' }
       - { texto: Política de privacidade, href: '/politica-de-privacidade' }

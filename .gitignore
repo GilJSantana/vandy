@@ -10,3 +10,6 @@ test-results/
 .idea/
 .DS_Store
 *.log
+# Planilhas da carteira (dados de clientes): só o agregado em src/content/cobertura.yaml entra.
+*.xlsx
+*.csv
