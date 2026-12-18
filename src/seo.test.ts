@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canonica, robotsTxt, sitemapXml } from './seo';
+import { canonica, dadosEstruturados, robotsTxt, sitemapXml } from './seo';
 
 const PRODUCAO = new URL('https://vandy.com.br');
 const HML = new URL('https://hml.vandy.com.br');
@@ -17,9 +17,9 @@ describe('canonica', () => {
 });
 
 describe('robotsTxt', () => {
-  it('produção libera o site, bloqueia a API e aponta o sitemap', () => {
+  it('produção libera o site, sinaliza o uso por IA, bloqueia a API e aponta o sitemap', () => {
     expect(robotsTxt(PRODUCAO)).toBe(
-      'User-agent: *\nDisallow: /api/\n\nSitemap: https://vandy.com.br/sitemap.xml\n',
+      'User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nDisallow: /api/\n\nSitemap: https://vandy.com.br/sitemap.xml\n',
     );
   });
 
@@ -31,9 +31,40 @@ describe('robotsTxt', () => {
 });
 
 describe('sitemapXml', () => {
-  it('lista os endereços canônicos', () => {
-    const xml = sitemapXml(['/', '/marcas'], PRODUCAO);
-    expect(xml).toContain('<loc>https://vandy.com.br/</loc>');
-    expect(xml).toContain('<loc>https://vandy.com.br/marcas</loc>');
+  it('lista os endereços canônicos com a data do build', () => {
+    const xml = sitemapXml(['/', '/marcas'], PRODUCAO, new Date('2026-12-18T21:00:00Z'));
+    expect(xml).toContain(
+      '<url><loc>https://vandy.com.br/</loc><lastmod>2026-12-18</lastmod></url>',
+    );
+    expect(xml).toContain(
+      '<url><loc>https://vandy.com.br/marcas</loc><lastmod>2026-12-18</lastmod></url>',
+    );
+  });
+});
+
+describe('dadosEstruturados', () => {
+  const empresa = {
+    nome: 'Vandy Representações',
+    descricao: 'Texto </script><b>',
+    email: 'contato@exemplo.com',
+    whatsapp: '5511999999999',
+    desde: 2015,
+  };
+
+  it('monta Organization e WebSite com endereços canônicos', () => {
+    const dados = JSON.parse(dadosEstruturados(empresa, PRODUCAO));
+    const [org, site] = dados['@graph'];
+    expect(org).toMatchObject({
+      '@type': 'Organization',
+      url: 'https://vandy.com.br/',
+      logo: 'https://vandy.com.br/icon-512.png',
+      telephone: '+5511999999999',
+      foundingDate: '2015',
+    });
+    expect(site).toMatchObject({ '@type': 'WebSite', publisher: { '@id': org['@id'] } });
+  });
+
+  it('não deixa o texto fechar a tag script', () => {
+    expect(dadosEstruturados(empresa, PRODUCAO)).not.toContain('<');
   });
 });

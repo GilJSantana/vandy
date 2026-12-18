@@ -50,6 +50,8 @@ const atual = (href: string) =>
     ) : (
       <meta name="robots" content="noindex" />
     )}
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="Resumo para agentes de IA" />
+    <slot name="head" />
   </head>
   <body>
     <a class="pular" href="#conteudo">
