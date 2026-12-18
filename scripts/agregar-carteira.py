@@ -1,13 +1,15 @@
 """Agrega a carteira exportada da Mercos em src/content/cobertura.yaml.
 
 Uso: python3 scripts/agregar-carteira.py ~/Downloads/Carteira_de_clientes.xlsx
+     npx prettier --write src/content/cobertura.yaml
 
 Entrada: relatório "Carteira detalhada de clientes" da Mercos (.xlsx), com todas as situações.
 Saída: só números e nomes de cidades. Nenhum dado de cliente sai da planilha, e a planilha
 nunca entra no repositório (*.xlsx está no .gitignore).
 
-Regra (decidida pelo dono em 2026-12-18): cidade atendida = cidade com qualquer registro na
-carteira (ativo, inativo ou prospect); cliente ativo = situação "Ativo" na Mercos.
+Regras (decididas pelo dono em 2026-12-18): cidade na carteira = cidade com qualquer registro
+(ativo, inativo ou prospect); cliente ativo = situação "Ativo" na Mercos; segmentos publicados
+= os da carteira inteira com pelo menos MINIMO_SEGMENTO registros, do mais frequente ao menos.
 """
 
 import json
@@ -16,10 +18,13 @@ import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
+from collections import Counter
 from datetime import datetime
 
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 SAIDA = "src/content/cobertura.yaml"
+# Abaixo disso o segmento é cauda (1 ou 2 registros) e não descreve o perfil da carteira.
+MINIMO_SEGMENTO = 5
 
 
 def linhas(caminho):
@@ -41,7 +46,7 @@ def linhas(caminho):
 
 
 def agregar(caminho):
-    data, cabecalho, cidades, ativos = None, None, {}, 0
+    data, cabecalho, cidades, ativos, segmentos = None, None, {}, 0, Counter()
     for linha in linhas(caminho):
         primeira = linha.get("A", "")
         if primeira.startswith("Período:"):
@@ -51,12 +56,14 @@ def agregar(caminho):
         elif cabecalho and linha.get(cabecalho["Situação"]):
             if linha[cabecalho["Situação"]] == "Ativo":
                 ativos += 1
+            if linha.get(cabecalho["Segmento"]):
+                segmentos[linha[cabecalho["Segmento"]]] += 1
             uf, cidade = linha.get(cabecalho["Estado"]), linha.get(cabecalho["Cidade"])
             if uf and cidade:
                 cidades.setdefault(uf, set()).add(cidade)
     if not data or not cabecalho:
         raise SystemExit("Planilha fora do formato esperado: falta 'Período:' ou o cabeçalho")
-    return data, ativos, cidades
+    return data, ativos, cidades, segmentos
 
 
 def sem_acento(texto):
@@ -66,7 +73,12 @@ def sem_acento(texto):
 def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
-    data, ativos, cidades = agregar(sys.argv[1])
+    data, ativos, cidades, segmentos = agregar(sys.argv[1])
+    publicados = [
+        nome
+        for nome, total in sorted(segmentos.items(), key=lambda s: (-s[1], sem_acento(s[0])))
+        if total >= MINIMO_SEGMENTO
+    ]
     # Estado com mais cidades primeiro; cidades em ordem alfabética.
     ufs = sorted(cidades, key=lambda uf: (-len(cidades[uf]), uf))
     corpo = "\n".join(
@@ -81,9 +93,13 @@ def main():
             f"  atualizadoEm: {data.isoformat()}\n"
             f"  clientesAtivos: {ativos}\n"
             f"  cidades:\n{corpo}\n"
+            f"  segmentos: [{', '.join(json.dumps(s, ensure_ascii=False) for s in publicados)}]\n"
         )
     total = sum(len(c) for c in cidades.values())
-    print(f"{SAIDA}: {ativos} clientes ativos, {total} cidades em {len(ufs)} UFs, data {data}")
+    print(
+        f"{SAIDA}: {ativos} clientes ativos, {total} cidades em {len(ufs)} UFs, "
+        f"{len(publicados)} segmentos, data {data}"
+    )
 
 
 if __name__ == "__main__":

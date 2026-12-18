@@ -32,6 +32,18 @@ const geral = defineCollection({
       selo: z.string(),
       outros: z.string(),
     }),
+    paginaIndustrias: z.strictObject({
+      botao: link,
+      categorias: z.string(),
+      verMarcas: z.string(),
+      cobertura: z.string(),
+      verMapa: z.string(),
+      perfil: z.string(),
+      perfilApoio: z.string(),
+      contato: z.string(),
+      contatoApoio: z.string(),
+      mensagemWhatsapp: z.string().min(1).max(200),
+    }),
     paginaCobertura: z.strictObject({
       rotuloMapa: z.string(),
       legenda: z.string(),
@@ -59,6 +71,7 @@ const cobertura = defineCollection({
     atualizadoEm: z.date(),
     clientesAtivos: z.number().int().nonnegative(),
     cidades: z.record(z.string().regex(/^[A-Z]{2}$/), z.array(z.string()).min(1)),
+    segmentos: z.array(z.string()).min(1),
   }),
 });
 
@@ -152,6 +165,7 @@ const home = defineCollection({
       titulo: z.string(),
       apoio: z.string(),
       botao: link,
+      saibaMais: link,
     }),
     contato: z.strictObject({
       rotulo: z.string(),

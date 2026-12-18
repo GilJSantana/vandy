@@ -95,3 +95,15 @@ cobertura:
     MG: ['Alfenas']
     RO: ['Ji-Paraná']
     SC: ['Garopaba']
+  segmentos:
+    [
+      'Loja de Esportes',
+      'Moda Praia e Fitness',
+      'Academia de Natação',
+      'E-commerce',
+      'Lingerie, Praia e Fitness',
+      'Loja de Ballet',
+      'Magazine',
+      'Uniformes',
+      'Lingerie',
+    ]
