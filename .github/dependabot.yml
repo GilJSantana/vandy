@@ -4,8 +4,14 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Atualização de versão só de patch. Minor e major entram por PR manual.
+    # O allow não afeta as atualizações de segurança: essas saem em qualquer nível.
+    allow:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-patch']
     ignore:
       # @astrojs/check só aceita TypeScript 5 ou 6. Ver "Dependências" no README.
+      # O ignore vale também para atualizações de segurança.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
 
