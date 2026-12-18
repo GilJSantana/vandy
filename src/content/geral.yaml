@@ -55,6 +55,17 @@ layout:
     tituloSP: Cidades na carteira no estado de São Paulo
     outrosEstados: Também atendemos em outros estados
     dadosDe: Dados da carteira de clientes em
+    # Regiões intermediárias do IBGE (2017), vindas de src/assets/mapa/sp.json.
+    regiao: Região
+    todasRegioes: Todas as regiões
+    regiaoDe: Região de
+    cidade: cidade
+    cidadesPlural: cidades
+    dicaMapa: Toque numa cidade do mapa ou da lista para ver a região e as cidades vizinhas da carteira.
+    outrasNaRegiao: Outras cidades da carteira na região
+    unicaNaRegiao: É a única cidade da carteira nesta região.
+    porEstado: Cidades na carteira por estado
+    colunaEstado: Estado
   rodape:
     descricao: Vandy Representações Comerciais · Estado de São Paulo
     navegacao:

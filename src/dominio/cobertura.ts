@@ -21,3 +21,50 @@ export function localizarCidades<M extends { nome: string }>(
   }
   return { encontrados, faltando };
 }
+
+/** Agrupa municípios por região: região com mais cidades primeiro, cidades em ordem alfabética. */
+export function agruparPorRegiao<M extends { nome: string; regiao: string }>(
+  municipios: M[],
+): { regiao: string; municipios: M[] }[] {
+  const grupos = new Map<string, M[]>();
+  for (const m of municipios) grupos.set(m.regiao, [...(grupos.get(m.regiao) ?? []), m]);
+  const ordem = (a: string, b: string) => a.localeCompare(b, 'pt-BR');
+  return [...grupos]
+    .map(([regiao, lista]) => ({ regiao, municipios: lista.sort((a, b) => ordem(a.nome, b.nome)) }))
+    .sort((a, b) => b.municipios.length - a.municipios.length || ordem(a.regiao, b.regiao));
+}
+
+/** Nome do estado pela sigla; sigla desconhecida volta como veio. */
+export function nomeEstado(uf: string): string {
+  return ESTADOS[uf] ?? uf;
+}
+
+const ESTADOS: Record<string, string> = {
+  AC: 'Acre',
+  AL: 'Alagoas',
+  AP: 'Amapá',
+  AM: 'Amazonas',
+  BA: 'Bahia',
+  CE: 'Ceará',
+  DF: 'Distrito Federal',
+  ES: 'Espírito Santo',
+  GO: 'Goiás',
+  MA: 'Maranhão',
+  MT: 'Mato Grosso',
+  MS: 'Mato Grosso do Sul',
+  MG: 'Minas Gerais',
+  PA: 'Pará',
+  PB: 'Paraíba',
+  PR: 'Paraná',
+  PE: 'Pernambuco',
+  PI: 'Piauí',
+  RJ: 'Rio de Janeiro',
+  RN: 'Rio Grande do Norte',
+  RS: 'Rio Grande do Sul',
+  RO: 'Rondônia',
+  RR: 'Roraima',
+  SC: 'Santa Catarina',
+  SP: 'São Paulo',
+  SE: 'Sergipe',
+  TO: 'Tocantins',
+};
