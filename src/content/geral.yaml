@@ -32,6 +32,13 @@ layout:
     rotuloMix: Mix sugerido
     selo: Ponto de partida
     outros: Outros segmentos
+  # Categorias dos itens do Monte seu mix (src/content/segmentos/), na ordem de exibição.
+  categoriasMix:
+    oculos: Óculos
+    toucas: Toucas
+    moda-praia: Moda praia
+    meias: Meias
+    mochilas: Mochilas
   # Página /para-industrias; título e apoio vêm de home.industrias, números de cobertura.yaml.
   paginaIndustrias:
     botao: { texto: Represente sua marca, href: '/?negocio=industria#quero-revender' }

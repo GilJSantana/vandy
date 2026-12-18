@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import ItensMix from '../ItensMix.astro';
+import { linkFormulario } from '../contato';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['mix'];
@@ -47,12 +48,12 @@ const segmentos = (await getCollection('segmentos')).sort((a, b) => a.data.ordem
             </div>
             <h3>{s.titulo}</h3>
             <p class="painel__nota">{s.nota}</p>
-            <ItensMix itens={s.itens} />
+            <ItensMix id={`mix-${id}-itens`} itens={s.itens} />
             <a class="chamada painel__mais" href={`/segmentos/${id}`}>
               {c.saibaMais}
               <span class="visualmente-oculto">: {s.titulo}</span>
             </a>
-            <a class="botao botao--primario painel__botao" href={c.botao.href}>
+            <a class="botao botao--primario painel__botao" href={linkFormulario(id)}>
               {c.botao.texto} <span aria-hidden="true">→</span>
             </a>
           </div>

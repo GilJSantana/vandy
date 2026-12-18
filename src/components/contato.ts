@@ -12,3 +12,8 @@ export function linkWhatsapp(numero: string, mensagem: string): string {
   if (!FORMATO_WHATSAPP.test(numero)) throw new Error('WhatsApp fora do formato 55DDD9XXXXXXXX');
   return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
 }
+
+/** Formulário da home com o tipo de negócio pré-selecionado (QueroRevender lê ?negocio=). */
+export function linkFormulario(negocio: string): string {
+  return `/?negocio=${encodeURIComponent(negocio)}#quero-revender`;
+}
