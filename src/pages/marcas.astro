@@ -25,10 +25,10 @@ const convite = home.marcas.convite;
         <Introducao />
       </div>
 
-      {marcas.map(({ id, nome, logo, logoAlt, resumo, Corpo }) => (
+      {marcas.map(({ id, nome, logo, logoAlt, logoFundoEscuro, resumo, Corpo }) => (
         <section class="cartao marca" aria-labelledby={`marca-${id}`}>
           <div class="marca__logo">
-            <LogoMarca src={logo} alt={logoAlt} altura={96} />
+            <LogoMarca src={logo} alt={logoAlt} altura={96} fundoEscuro={logoFundoEscuro} />
           </div>
           <div class="texto-longo">
             <h2 id={`marca-${id}`}>{nome}</h2>

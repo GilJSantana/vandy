@@ -210,6 +210,8 @@ const marcas = defineCollection({
       nome: z.string(),
       // Arquivo em src/assets/marcas/, otimizado no build.
       logo: image(),
+      // true quando o logo oficial já é feito para fundo escuro: sai sem a inversão de cor.
+      logoFundoEscuro: z.boolean().default(false),
       logoAlt: z.string().min(20),
       resumo: z.string(),
     }),

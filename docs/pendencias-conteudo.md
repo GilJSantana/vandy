@@ -22,14 +22,16 @@ texto exige nova `versao` no frontmatter.
 
 ## Marcas: logos e autorização
 
-Os logos em `src/assets/marcas/` são provisórios: PNG preto sobre branco, sem transparência,
+Os logos da Hammerhead e da Vistho em `src/assets/marcas/` são provisórios: PNG preto sobre branco, sem transparência,
 só com as margens brancas aparadas. A cor é invertida por CSS para o fundo escuro
-(`src/components/LogoMarca.astro`); com os vetores oficiais para fundo escuro, a inversão sai.
+(`src/components/LogoMarca.astro`); com os vetores oficiais para fundo escuro, a inversão sai. O logo da Ciclos 360 é o oficial
+para fundo escuro e já entra sem inversão (`logoFundoEscuro: true`).
 
 | | Pendência | Pergunta para o dono |
 | --- | --- | --- |
 | [ ] | Logos vetoriais (SVG ou PDF) da Hammerhead e da Vistho, com a versão para fundo escuro | Você pode pedir à Hammerhead e à Vistho os logos oficiais em vetor (SVG ou PDF), incluindo a versão para fundo escuro, e o manual de uso da marca? |
-| [ ] | Autorização de uso das marcas no site | A Hammerhead e a Vistho autorizam, por escrito (e-mail serve), o uso do logo e do nome no site da Vandy como representante? Há alguma regra (tamanho, cor, texto obrigatório)? |
+| [ ] | Relação comercial com a Ciclos 360 | A Vandy representa diretamente o Grupo Mizza / Ciclos 360, compra por meio de um distribuidor ou trabalha em outro modelo? Até a resposta, o site não diz que a Vandy é representante da Ciclos 360. |
+| [ ] | Autorização de uso das marcas no site | A Hammerhead, a Vistho e a Ciclos 360 autorizam, por escrito (e-mail serve), o uso do logo e do nome no site da Vandy como representante? Há alguma regra (tamanho, cor, texto obrigatório)? |
 
 ## Dados confirmados
 

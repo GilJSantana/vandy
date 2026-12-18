@@ -67,7 +67,7 @@ home:
     rotulo: Marcas representadas
     titulo: Marcas que o seu cliente já procura.
     # As marcas ficam em src/content/marcas/*.md (também usadas em /marcas).
-    titularidade: Hammerhead e Vistho são marcas de seus respectivos titulares. A Vandy é representante comercial e não detém essas marcas.
+    titularidade: Hammerhead, Vistho e Ciclos 360 são marcas de seus respectivos titulares. A Vandy não detém essas marcas.
     convite:
       rotulo: Para indústrias
       titulo: Sua marca pode estar aqui.
