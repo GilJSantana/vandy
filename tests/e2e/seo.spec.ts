@@ -28,3 +28,20 @@ test('sitemap lista todas as páginas, cada uma com título, descrição e canô
 test('robots.txt fora da produção bloqueia tudo', async ({ request }) => {
   expect(await (await request.get('/robots.txt')).text()).toBe('User-agent: *\nDisallow: /\n');
 });
+
+test('home publica JSON-LD válido de Organization e WebSite', async ({ page }) => {
+  await page.goto('/');
+  const json = await page.locator('script[type="application/ld+json"]').textContent();
+  const tipos = JSON.parse(json ?? '')['@graph'].map((n: { '@type': string }) => n['@type']);
+  expect(tipos).toEqual(['Organization', 'WebSite']);
+});
+
+test('llms.txt lista as páginas do sitemap', async ({ request }) => {
+  const resposta = await request.get('/llms.txt');
+  expect(resposta.status()).toBe(200);
+  const texto = await resposta.text();
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const [, loc] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    expect(texto).toContain(`(${loc})`);
+  }
+});

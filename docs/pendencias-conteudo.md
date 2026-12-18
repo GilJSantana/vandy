@@ -69,3 +69,12 @@ Cada um volta quando o dono responder.
 | [ ] | Marca Vandy no INPI, para usar o ® | A marca Vandy está registrada no INPI? Se sim, qual é o número do registro? |
 | [ ] | Revisão jurídica da política de privacidade | Quem faz a revisão jurídica da política, e até quando? |
 | [ ] | Aprovação das páginas da Fase 1 (critério de pronto do Sprint 3) | Você pode revisar `hml.vandy.com.br` e aprovar, página por página, ou mandar o que precisa mudar? |
+
+## Dados estruturados (JSON-LD)
+
+O JSON-LD da home (`src/seo.ts`, `dadosEstruturados`) sai sem `sameAs` até haver perfis
+oficiais confirmados.
+
+| | Pendência | Pergunta para o dono |
+| --- | --- | --- |
+| [ ] | `sameAs` em `dadosEstruturados` | Quais são os endereços dos perfis oficiais da Vandy (Instagram, LinkedIn, Facebook, Google Meu Negócio)? Mande só os que estão ativos. |

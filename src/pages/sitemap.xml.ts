@@ -12,5 +12,5 @@ export const GET: APIRoute = async ({ site }) => {
     ...segmentos.map((s) => `/segmentos/${s.id}`),
     '/politica-de-privacidade',
   ];
-  return new Response(sitemapXml(caminhos, site));
+  return new Response(sitemapXml(caminhos, site, new Date()));
 };
