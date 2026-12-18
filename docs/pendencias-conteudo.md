@@ -35,14 +35,15 @@ para fundo escuro e já entra sem inversão (`logoFundoEscuro: true`).
 
 ## Dados confirmados
 
-Preenchidos em `src/content/geral.yaml` (`empresa` e `contato`), com a data da revisão em
-`revisadoEm`, que aparece no site ao lado dos números. Os anos de mercado são calculados no
+Preenchidos em `src/content/geral.yaml` (`empresa` e `contato`). Clientes ativos, cidades
+atendidas e a data que aparece ao lado dos números vêm de `src/content/cobertura.yaml`,
+gerado da carteira da Mercos (ADR 0013). Os anos de mercado são calculados no
 build a partir de `desde` (só anos completos), então mudam sozinhos na primeira publicação
 de cada ano.
 
 | | Dado | Quando revisar |
 | --- | --- | --- |
-| [x] | Início (2015), clientes ativos (44), cidades atendidas (89), revisado em 2026-12-03 | A cada trimestre, ou antes de campanha: pergunte ao dono se os números de clientes ativos e de cidades atendidas mudaram, e atualize `revisadoEm`. |
+| [x] | Início (2015), clientes ativos (44), cidades atendidas (89), carteira de 2026-12-03 | A cada trimestre, ou antes de campanha: exporte da Mercos a "Carteira detalhada de clientes" com todas as situações e rode `python3 scripts/agregar-carteira.py <arquivo.xlsx>`. A planilha não entra no repositório. |
 | [x] | WhatsApp comercial e e-mail `representacoes@vandy.com.br` | Quando o número ou o e-mail mudar. |
 | [x] | Descrição da Vistho Meias (`marcas/vistho.md`), confirmada em 2026-12-03 | Quando a Vandy mudar as linhas Vistho que representa. |
 

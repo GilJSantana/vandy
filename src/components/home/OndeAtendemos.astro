@@ -29,6 +29,11 @@ const { conteudo: c } = Astro.props;
       </li>
     </ul>
     <p class="entrega">
+      <a class="chamada" href={c.mapa.href}>
+        {c.mapa.texto} <span aria-hidden="true">→</span>
+      </a>
+    </p>
+    <p class="entrega">
       {c.entrega.texto}:
       <a class="chamada" href={URL_LOJA}>
         {c.entrega.chamada} <span aria-hidden="true">→</span>

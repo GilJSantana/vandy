@@ -18,9 +18,6 @@ const geral = defineCollection({
     botaoCliente: z.string(),
     empresa: z.strictObject({
       desde: z.number().int().min(1900).max(new Date().getFullYear()),
-      clientesAtivos: z.number().int().positive(),
-      cidadesAtendidas: z.number().int().positive(),
-      revisadoEm: z.date(),
     }),
     contato: z.strictObject({
       whatsapp: z.string().regex(FORMATO_WHATSAPP, 'Use 55 + DDD + celular, só dígitos'),
@@ -35,12 +32,33 @@ const geral = defineCollection({
       selo: z.string(),
       outros: z.string(),
     }),
+    paginaCobertura: z.strictObject({
+      rotuloMapa: z.string(),
+      legenda: z.string(),
+      cidades: z.string(),
+      estados: z.string(),
+      busca: z.string(),
+      nenhuma: z.string(),
+      tituloSP: z.string(),
+      outrosEstados: z.string(),
+      dadosDe: z.string(),
+    }),
     rodape: z.strictObject({
       descricao: z.string(),
       navegacao: z.array(link),
       textoLoja: z.string(),
       direitos: z.string(),
     }),
+  }),
+});
+
+// Gerado por scripts/agregar-carteira.py a partir da carteira da Mercos: só dados agregados.
+const cobertura = defineCollection({
+  loader: file('src/content/cobertura.yaml'),
+  schema: z.strictObject({
+    atualizadoEm: z.date(),
+    clientesAtivos: z.number().int().nonnegative(),
+    cidades: z.record(z.string().regex(/^[A-Z]{2}$/), z.array(z.string()).min(1)),
   }),
 });
 
@@ -113,6 +131,7 @@ const home = defineCollection({
       titulo: z.string(),
       apoio: z.string(),
       itens: z.array(z.string()),
+      mapa: link,
       entrega: z.strictObject({ texto: z.string(), chamada: z.string() }),
       outra: z.strictObject({
         texto: z.string(),
@@ -223,4 +242,4 @@ const paginas = defineCollection({
   schema: z.strictObject({ titulo: z.string(), descricao: z.string().max(160) }),
 });
 
-export const collections = { geral, home, politica, segmentos, marcas, paginas };
+export const collections = { geral, home, cobertura, politica, segmentos, marcas, paginas };

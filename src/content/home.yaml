@@ -85,6 +85,7 @@ home:
       - Vale do Paraíba
       - Baixada Santista
       - São José do Rio Preto
+    mapa: { texto: Ver o mapa das cidades atendidas, href: '/onde-atendemos' }
     # Prazo e frete não são publicados por região: o portal de pedidos informa no fechamento.
     entrega: { texto: Prazo de entrega e frete, chamada: Consultar no portal de pedidos }
     outra: { texto: 'Outra cidade?', chamada: Consulte, href: '#quero-revender' }

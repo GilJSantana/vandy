@@ -3,6 +3,7 @@ export const PAGINAS = [
   '/',
   '/quem-somos',
   '/marcas',
+  '/onde-atendemos',
   '/segmentos/escola',
   '/segmentos/loja',
   '/segmentos/academia',
