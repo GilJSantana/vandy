@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { agruparPorRegiao, chaveCidade, localizarCidades, nomeEstado } from './cobertura';
+import { agruparPorRegiao, chaveCidade, localizarCidades } from './cobertura';
 
 describe('chaveCidade', () => {
   it('ignora acento, trema, caixa e espaços sobrando', () => {
@@ -42,12 +42,5 @@ describe('agruparPorRegiao', () => {
     ]);
     expect(grupos.map((g) => g.regiao)).toEqual(['Campinas', 'Bauru', 'Marília']);
     expect(grupos[0]?.municipios.map((m) => m.nome)).toEqual(['Atibaia', 'Sumaré']);
-  });
-});
-
-describe('nomeEstado', () => {
-  it('traduz a sigla e devolve a desconhecida como veio', () => {
-    expect(nomeEstado('MT')).toBe('Mato Grosso');
-    expect(nomeEstado('XX')).toBe('XX');
   });
 });

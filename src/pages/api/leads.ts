@@ -5,14 +5,26 @@ import { z } from 'astro/zod';
 import { registrarLead } from '../../casos-de-uso/registrar-lead';
 import { verificarEnvio } from '../../casos-de-uso/verificar-envio';
 import { ambiente, portas } from '../../composicao';
+import { UFS } from '../../dominio/estados';
 import { normalizarCnpj, normalizarWhatsapp } from '../../dominio/validacao';
 
 export const prerender = false;
 
 const LIMITE_CORPO = 8 * 1024;
 // Destinos fixos: nada da requisição entra no Location (sem redirecionamento aberto).
-const VOLTA_OK = '/?envio=ok#quero-revender';
-const VOLTA_ERRO = '/?envio=erro#quero-revender';
+// O campo origem só escolhe entre as páginas abaixo; qualquer outro valor volta para a home.
+const VOLTAS = {
+  '/': { ok: '/?envio=ok#quero-revender', erro: '/?envio=erro#quero-revender' },
+  '/contato': {
+    ok: '/contato?envio=ok#quero-revender',
+    erro: '/contato?envio=erro#quero-revender',
+  },
+} as const;
+
+function voltaPara(origem: string | undefined) {
+  const caminho = origem?.split(/[?#]/)[0];
+  return caminho === '/contato' ? VOLTAS['/contato'] : VOLTAS['/'];
+}
 
 const vazioViraAusente = (v: unknown) => (typeof v === 'string' && v.trim() === '' ? undefined : v);
 const texto = (max: number) => z.string().trim().min(2).max(max);
@@ -21,6 +33,8 @@ const esquema = z.object({
   nome: texto(120),
   empresa: texto(120),
   cidade: texto(120),
+  // Opcional: página antiga ainda aberta no navegador envia sem UF.
+  uf: z.preprocess(vazioViraAusente, z.enum(UFS).optional()),
   tipoNegocio: z.enum(['loja', 'escola', 'academia', 'clube', 'industria', 'outro']),
   whatsapp: z
     .string()
@@ -86,10 +100,11 @@ function codigoDoErro(erro: unknown): string {
 // Toda falha tem a mesma resposta: nunca revela qual verificação recusou.
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   const querJson = request.headers.get('accept')?.includes('application/json') ?? false;
+  let volta: (typeof VOLTAS)[keyof typeof VOLTAS] = VOLTAS['/'];
   const responder = (ok: boolean) =>
     querJson
       ? Response.json({ ok }, { status: ok ? 200 : 400 })
-      : new Response(null, { status: 303, headers: { Location: ok ? VOLTA_OK : VOLTA_ERRO } });
+      : new Response(null, { status: 303, headers: { Location: ok ? volta.ok : volta.erro } });
 
   try {
     const { origemSite, hashIp } = ambiente();
@@ -100,6 +115,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const corpo = await lerCorpo(request);
     if (corpo === undefined) return responder(false);
     const campos = Object.fromEntries(new URLSearchParams(corpo));
+    volta = voltaPara(campos['origem']);
 
     const ipHash = hashIp(ipDoCliente(request, clientAddress));
     const { repositorio, notificador, antiRobo } = portas();

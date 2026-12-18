@@ -3,6 +3,7 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { FORMATO_WHATSAPP } from './components/contato';
 import { CATEGORIAS_MIX } from './components/mix';
+import { UFS } from './dominio/estados';
 
 // Links internos começam com "/" ou "#"; links externos (como a loja) vêm de src/config.ts.
 const link = z.strictObject({ texto: z.string(), href: z.string().regex(/^[/#]/) });
@@ -40,6 +41,11 @@ const geral = defineCollection({
         z.ZodString
       >,
     ),
+    paginaContato: z.strictObject({
+      lojistas: z.strictObject({ titulo: z.string(), texto: z.string(), chamada: link }),
+      industrias: z.strictObject({ titulo: z.string(), texto: z.string(), chamada: link }),
+      clientes: z.strictObject({ titulo: z.string(), texto: z.string(), chamada: z.string() }),
+    }),
     paginaIndustrias: z.strictObject({
       botao: link,
       categorias: z.string(),
@@ -202,6 +208,7 @@ const home = defineCollection({
       formulario: z.strictObject({
         nome: campo,
         empresa: campo,
+        uf: z.strictObject({ rotulo: z.string(), padrao: z.enum(UFS) }),
         tipoNegocio: z.strictObject({
           rotulo: z.string(),
           vazio: z.string(),

@@ -1,3 +1,5 @@
+import type { Uf } from './estados';
+
 export type TipoLead = 'revenda' | 'industria';
 export type TipoNegocio = 'loja' | 'escola' | 'academia' | 'clube' | 'industria' | 'outro';
 export type StatusLead = 'novo' | 'em contato' | 'virou cliente' | 'descartado';
@@ -8,6 +10,8 @@ export interface NovoLead {
   empresa: string;
   tipoNegocio: TipoNegocio;
   cidade: string;
+  /** Opcional: leads anteriores ao campo (2026-12) não têm UF. */
+  uf?: Uf | undefined;
   whatsapp: string;
   email?: string | undefined;
   cnpj?: string | undefined;
