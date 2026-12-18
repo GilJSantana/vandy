@@ -56,7 +56,7 @@ Cada um volta quando o dono responder.
 | [ ] | Pedido mínimo e condições de pagamento (card "Condições" da home) | Qual é o pedido mínimo, quais são as condições de pagamento e como funciona o frete? |
 | [ ] | Prazo de entrega por região (Onde atendemos) | Qual é o prazo de entrega, em dias úteis, para cada região: Grande São Paulo, Campinas, Ribeirão Preto, Sorocaba, Vale do Paraíba, Baixada Santista e São José do Rio Preto? |
 | [ ] | Prazo de resposta para indústrias | Em quanto tempo a Vandy responde a uma indústria que pede representação? |
-| [ ] | Apresentação e história em Quem somos | Como você apresentaria a Vandy em duas ou três frases, e em que ano ela começou, quem fundou e como foi o começo? |
+| [ ] | História em Quem somos (apresentação, missão, visão e valores já publicados; ano de fundação 2015 confirmado) | Quem fundou a Vandy e como foi o começo? Há algum marco que possa ser divulgado? |
 | [ ] | Texto próprio de cada página de segmento | Como a Vandy atende cada segmento (escola de natação, loja, academia, clube de triathlon): o que mais gira, como é a reposição e o que o cliente ganha comprando com vocês? |
 | [ ] | Itens Vistho Meias nos mixes de loja e de academia | Quais meias Vistho entram no mix sugerido para lojas de artigos esportivos e para academias? |
 | [ ] | Linhas Hammerhead representadas (página Marcas) | Quais linhas da Hammerhead a Vandy representa? |
