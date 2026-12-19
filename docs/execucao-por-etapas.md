@@ -57,16 +57,19 @@ Atualize este quadro quando uma pendência for respondida ou um item mudar de es
 
 ## Materiais (seção 16)
 
-| Material | Estado |
-| --- | --- |
-| 1. Planilha da carteira | feito (2026-12-03) |
-| 2. Regra de cliente ativo | feito (situação "Ativo") |
-| 3. Relação comercial da Ciclos 360 | dono |
-| 4. Logos e materiais oficiais | Ciclos 360 feito; Hammerhead e Vistho provisórios, com o dono |
-| 5. Catálogo para o "Monte seu mix" | feito em parte; itens Vistho nos mixes com o dono |
-| 6. Tecnologia do portal | feito: Astro na Hostinger, loja na Mercos (ADR 0002, 0003, 0004) |
-| 7. Estados e regiões atendidos | feito, pela carteira |
-| 8. Histórico institucional | ano de fundação (2015) feito; marcos com o dono |
+O pedido dos materiais que faltam está pronto em `docs/mensagem-materiais.md`; as perguntas
+são as mesmas de `docs/pendencias-conteudo.md`.
+
+| Material | Estado | Quando chegar |
+| --- | --- | --- |
+| 1. Planilha da carteira | feito (2026-12-03) | A cada trimestre: exportar da Mercos e rodar `scripts/agregar-carteira.py` (`docs/indicadores.md`). A planilha não entra no repositório. |
+| 2. Regra de cliente ativo | em uso (situação "Ativo"); confirmação da Vandy com o dono | Confirmada: registrar a data em `docs/indicadores.md`. Outra regra: mudar o script e regerar `cobertura.yaml`. |
+| 3. Relação comercial da Ciclos 360 | dono | `relacaoConfirmada: true` em `src/content/marcas/ciclos-360.md` e o texto da marca ajustado à resposta (`src/conteudo-marcas.test.ts` deixa de restringir). |
+| 4. Logos e materiais oficiais | Ciclos 360 feito; Hammerhead e Vistho provisórios, com o dono | Logos em `src/assets/marcas/`; com a versão para fundo escuro, `logoFundoEscuro: true` na marca (a inversão de cor sai). Autorização guardada fora do repositório. |
+| 5. Catálogo para o "Monte seu mix" | feito em parte; catálogo atualizado e itens Vistho com o dono | Itens em `src/content/segmentos/*.md` (`nome`, `marca`, `categoria`); categoria nova em `geral.yaml` (`categoriasMix`). O indicador de categorias se atualiza sozinho. |
+| 6. Tecnologia do portal | tecnologia feita (Astro na Hostinger, loja na Mercos; ADR 0002, 0003, 0004); acessos e responsável pela publicação com o dono | Registrar quem tem acesso ao hPanel e ao domínio e quem autoriza a publicação, sem senhas, em `docs/validacao-vandy.md`. |
+| 7. Estados e regiões atendidos | feito, pela carteira | Conferência da Vandy no item "Cobertura geográfica" de `docs/validacao-vandy.md`. |
+| 8. Histórico institucional | ano de fundação (2015) feito; fundador e marcos com o dono | Texto em `src/content/paginas/quem-somos.md`, sem datas ou números que a Vandy não confirmou. |
 
 ## Antes de publicar
 
