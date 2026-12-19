@@ -11,10 +11,16 @@ const geral = readFileSync('src/content/geral.yaml', 'utf8');
 const home = readFileSync('src/content/home.yaml', 'utf8');
 const whatsapp = geral.match(/whatsapp:\s*'(\d+)'/)?.[1];
 if (!whatsapp) throw new Error('WhatsApp da Vandy não encontrado em src/content/geral.yaml');
+const cnpj = geral.match(/cnpj:\s*'?([\d./-]+)/)?.[1];
+if (!cnpj) throw new Error('CNPJ da Vandy não encontrado em src/content/geral.yaml');
 const permitidos = {
   dominios: ['vandy.com.br'],
-  // WhatsApp da Vandy e os exemplos (placeholder) dos campos do formulário.
-  valores: [whatsapp, ...[...home.matchAll(/exemplo:\s*([^,}\n]+)/g)].map((m) => m[1].trim())],
+  // WhatsApp e CNPJ da Vandy e os exemplos (placeholder) dos campos do formulário.
+  valores: [
+    whatsapp,
+    cnpj,
+    ...[...home.matchAll(/exemplo:\s*([^,}\n]+)/g)].map((m) => m[1].trim()),
+  ],
 };
 
 const achados = [];

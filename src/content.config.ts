@@ -22,6 +22,9 @@ const geral = defineCollection({
     botaoCliente: z.string(),
     empresa: z.strictObject({
       desde: z.number().int().min(1900).max(new Date().getFullYear()),
+      // O mesmo da política de privacidade; único CNPJ que pode aparecer no site
+      // (scripts/verificar-dados-pessoais.mjs).
+      cnpj: z.string().regex(/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/, 'Use 00.000.000/0000-00'),
     }),
     contato: z.strictObject({
       whatsapp: z.string().regex(FORMATO_WHATSAPP, 'Use 55 + DDD + celular, só dígitos'),

@@ -9,16 +9,17 @@ Quando a resposta chegar: troque o marcador no arquivo indicado, marque o item a
 
 ## No site, com marcador
 
-| | Arquivo e marcador | Pergunta para o dono |
-| --- | --- | --- |
-| [ ] | `politica.md` `[RAZÃO SOCIAL]`, `[CNPJ DA VANDY]`, `[ENDEREÇO]` | Qual é a razão social, o CNPJ e o endereço da sede da Vandy, como estão no cartão CNPJ? |
-| [ ] | `politica.md` `[E-MAIL DE PRIVACIDADE]` (2 vezes) | Os pedidos de acesso, correção ou exclusão de dados podem ir para `representacoes@vandy.com.br`, ou haverá outro e-mail? Quem vai responder? |
-| [ ] | `politica.md` `[PRAZO DE RESPOSTA]` | Em quantos dias a Vandy se compromete a responder um pedido sobre dados pessoais? |
-| [ ] | `politica.md` `[PRAZO DE GUARDA PARA CLIENTES]` | Por quanto tempo a Vandy guarda os dados de quem vira cliente (contabilidade, notas, histórico de pedidos)? |
-| [ ] | `politica.md` `[CONFIRMAR SE O SITE USARÁ COOKIES OU FERRAMENTAS DE MEDIÇÃO, COMO AS DO GOOGLE ADS]` | O site vai usar Google Ads, Google Analytics ou outra ferramenta de medição? Se sim, quais? |
+Nenhum marcador aberto. Os da política de privacidade (razão social, CNPJ, endereço, e-mail
+de privacidade, prazos e cookies) foram preenchidos em 2026-12-18 a partir do aviso de
+privacidade enviado pela Vandy (versão `2026-12-18` de `politica.md`).
 
-Depois de preenchida, a política passa por revisão jurídica antes da produção. Mudança de
-texto exige nova `versao` no frontmatter.
+| | Pendência da política | Pergunta para o dono |
+| --- | --- | --- |
+| [ ] | E-mails de novidades (RD Station), que ficaram fora da política | A Vandy envia ou vai enviar e-mails de novidades e catálogos por RD Station ou outra ferramenta? Se sim, o site precisa de uma opção própria de assinatura, separada do cadastro, antes de a política citar esse uso. |
+| [ ] | Compartilhamento com as marcas representadas (novo na versão `2026-12-18`) | Em que casos a Vandy passa dados de um lojista para a marca (cotação, pedido, cadastro na marca)? Confirme para a revisão jurídica. |
+
+A política passa por revisão jurídica antes da produção (pendência em "Fora do site").
+Mudança de texto exige nova `versao` no frontmatter.
 
 ## Marcas: logos e autorização
 
