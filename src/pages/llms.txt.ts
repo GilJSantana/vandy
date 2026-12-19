@@ -16,7 +16,8 @@ export const GET: APIRoute = async ({ site }) => {
   const ondeAtendemos = pagina('onde-atendemos');
   const industrias = pagina('para-industrias');
   const contato = pagina('contato');
-  if (!quemSomos || !marcas || !ondeAtendemos || !industrias || !contato)
+  const quemAtendemos = pagina('quem-atendemos');
+  if (!quemSomos || !marcas || !ondeAtendemos || !industrias || !contato || !quemAtendemos)
     throw new Error('Páginas do llms.txt não encontradas');
   const segmentos = (await getCollection('segmentos')).sort((a, b) => a.data.ordem - b.data.ordem);
   const link = (titulo: string, caminho: string, descricao: string) =>
@@ -34,6 +35,7 @@ ${link('Início', '/', home.abertura.subtitulo)}
 ${link(quemSomos.titulo, '/quem-somos', quemSomos.descricao)}
 ${link(marcas.titulo, '/marcas', marcas.descricao)}
 ${link(ondeAtendemos.titulo, '/onde-atendemos', ondeAtendemos.descricao)}
+${link(quemAtendemos.titulo, '/quem-atendemos', quemAtendemos.descricao)}
 ${link(industrias.titulo, '/para-industrias', industrias.descricao)}
 ${link(contato.titulo, '/contato', contato.descricao)}
 ${link(politica.data.titulo, '/politica-de-privacidade', politica.data.descricao)}

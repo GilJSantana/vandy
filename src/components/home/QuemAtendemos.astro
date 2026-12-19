@@ -53,10 +53,19 @@ const icones = {
         </li>
       ))}
     </ul>
+    <a class="chamada todos" href={c.todos.href}>
+      {c.todos.texto} <span aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 
 <style>
+  .todos {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-clicavel);
+    margin-top: var(--espaco-5);
+  }
   .cartoes {
     list-style: none;
     margin: var(--espaco-7) 0 0;

@@ -1,0 +1,168 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const pagina = await getEntry('paginas', 'quem-atendemos');
+const geral = (await getEntry('geral', 'layout'))?.data;
+const home = (await getEntry('home', 'home'))?.data;
+const cobertura = (await getEntry('cobertura', 'cobertura'))?.data;
+if (!pagina || !geral || !home || !cobertura)
+  throw new Error('Conteúdo de /quem-atendemos não encontrado em src/content/');
+const { Content } = await render(pagina);
+const t = geral.paginaQuemAtendemos;
+
+// Perfis da home, com as categorias e as marcas do mix de cada segmento (src/content/segmentos/).
+const segmentos = new Map((await getCollection('segmentos')).map((s) => [s.id, s.data]));
+const unicos = (lista: string[]) => [...new Set(lista)];
+// Categorias sempre na ordem de geral.yaml (categoriasMix), igual em todos os perfis.
+const ordemCategorias = Object.keys(geral.categoriasMix) as (keyof typeof geral.categoriasMix)[];
+const perfis = home.segmentos.cartoes.map((cartao) => {
+  const itens = segmentos.get(cartao.mix)?.itens ?? [];
+  return {
+    ...cartao,
+    categorias: ordemCategorias
+      .filter((c) => itens.some((i) => i.categoria === c))
+      .map((c) => geral.categoriasMix[c]),
+    marcas: unicos(itens.map((i) => i.marca)),
+  };
+});
+const dataCarteira = new Intl.DateTimeFormat('pt-BR', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+}).format(cobertura.atualizadoEm);
+---
+
+<Base titulo={`${pagina.data.titulo} · ${geral.nomeSite}`} descricao={pagina.data.descricao}>
+  <article class="secao">
+    <div class="container conteudo">
+      <header class="texto-longo">
+        <h1 class="titulo-secao">{pagina.data.titulo}</h1>
+        <Content />
+      </header>
+
+      <section aria-labelledby="perfis">
+        <h2 id="perfis" class="subtitulo">
+          {t.perfis}
+        </h2>
+        <p class="apoio">{t.perfisApoio}</p>
+        <ul class="grade">
+          {perfis.map((p) => (
+            <li class="cartao perfil">
+              <h3>{p.titulo}</h3>
+              <p>{p.texto}</p>
+              <dl>
+                <dt class="rotulo-mono">{t.categorias}</dt>
+                <dd>{p.categorias.join(', ')}</dd>
+                <dt class="rotulo-mono">{t.marcas}</dt>
+                <dd>{p.marcas.join(', ')}</dd>
+              </dl>
+              <a class="chamada" href={`/segmentos/${p.mix}`}>
+                {t.verSegmento} <span class="visualmente-oculto">: {p.titulo}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="carteira">
+        <h2 id="carteira" class="subtitulo">
+          {t.carteira}
+        </h2>
+        <ul class="segmentos">
+          {cobertura.segmentos.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ul>
+        <p class="nota">
+          {t.carteiraApoio} {dataCarteira}.
+        </p>
+      </section>
+
+      <div class="acoes">
+        <a class="botao botao--grande botao--primario" href={t.botaoRevender.href}>
+          {t.botaoRevender.texto} <span aria-hidden="true">→</span>
+        </a>
+        <a class="botao botao--grande botao--secundario" href={t.botaoMix.href}>
+          {t.botaoMix.texto}
+        </a>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-7);
+  }
+  .subtitulo {
+    font-size: var(--tamanho-h3);
+    margin: 0 0 var(--espaco-2);
+  }
+  .apoio {
+    margin: 0 0 var(--espaco-4);
+    color: var(--cor-aco);
+  }
+  .grade {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--espaco-3);
+  }
+  .perfil {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-2);
+    padding: var(--espaco-5);
+  }
+  .perfil h3,
+  .perfil p {
+    margin: 0;
+  }
+  .perfil p {
+    color: var(--cor-aco);
+    flex: 1;
+  }
+  .perfil dl {
+    margin: 0;
+    display: grid;
+    gap: var(--espaco-1);
+  }
+  .perfil dd {
+    margin: 0 0 var(--espaco-1);
+  }
+  .perfil .chamada {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5ch;
+    min-height: var(--altura-clicavel);
+  }
+  .segmentos {
+    list-style: none;
+    margin: 0 0 var(--espaco-2);
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+  .segmentos li {
+    padding: var(--espaco-1) var(--espaco-2);
+    border: var(--borda);
+    border-radius: var(--raio-botao);
+    background: var(--cor-superficie);
+  }
+  .nota {
+    margin: 0;
+    font-size: var(--tamanho-rotulo);
+    color: var(--cor-aco);
+  }
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+  }
+</style>

@@ -50,6 +50,17 @@ const geral = defineCollection({
       industrias: z.strictObject({ titulo: z.string(), texto: z.string(), chamada: link }),
       clientes: z.strictObject({ titulo: z.string(), texto: z.string(), chamada: z.string() }),
     }),
+    paginaQuemAtendemos: z.strictObject({
+      perfis: z.string(),
+      perfisApoio: z.string(),
+      categorias: z.string(),
+      marcas: z.string(),
+      verSegmento: z.string(),
+      carteira: z.string(),
+      carteiraApoio: z.string(),
+      botaoRevender: link,
+      botaoMix: link,
+    }),
     paginaIndustrias: z.strictObject({
       botao: link,
       categorias: z.string(),
@@ -124,6 +135,7 @@ const home = defineCollection({
       titulo: z.string(),
       apoio: z.string(),
       chamada: z.string(),
+      todos: link,
       cartoes: z.array(
         z.strictObject({
           mix: z.enum(['loja', 'escola', 'academia', 'clube']),
