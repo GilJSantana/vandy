@@ -30,7 +30,7 @@ para fundo escuro e já entra sem inversão (`logoFundoEscuro: true`).
 | | Pendência | Pergunta para o dono |
 | --- | --- | --- |
 | [ ] | Logos vetoriais (SVG ou PDF) da Hammerhead e da Vistho, com a versão para fundo escuro | Você pode pedir à Hammerhead e à Vistho os logos oficiais em vetor (SVG ou PDF), incluindo a versão para fundo escuro, e o manual de uso da marca? |
-| [ ] | Relação comercial com a Ciclos 360 | A Vandy representa diretamente o Grupo Mizza / Ciclos 360, compra por meio de um distribuidor ou trabalha em outro modelo? Até a resposta, o site não diz que a Vandy é representante da Ciclos 360. |
+| [ ] | Relação comercial com a Ciclos 360 | A Vandy representa diretamente o Grupo Mizza / Ciclos 360, compra por meio de um distribuidor ou trabalha em outro modelo? Até a resposta, o site não diz que a Vandy é representante da Ciclos 360 (`relacaoConfirmada: false` em `marcas/ciclos-360.md`, conferido por `src/conteudo-marcas.test.ts`). |
 | [ ] | Autorização de uso das marcas no site | A Hammerhead, a Vistho e a Ciclos 360 autorizam, por escrito (e-mail serve), o uso do logo e do nome no site da Vandy como representante? Há alguma regra (tamanho, cor, texto obrigatório)? |
 
 ## Dados confirmados

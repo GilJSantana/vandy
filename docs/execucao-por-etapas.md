@@ -80,3 +80,24 @@ No hml, antes de pedir a aprovação da Vandy, e na `producao`, logo depois de p
 3. Conferência visual dos cartões de marca e do mapa no celular.
 4. Para a `producao`: `npm run verificar:marcadores` e `npm run verificar:indicadores` sem
    pendências (o CI da `producao` bloqueia se houver).
+
+## Critérios de aceite (seção 17)
+
+O portal está pronto para publicar quando todos os critérios abaixo estão "feito". Os
+verificados por teste ou verificador quebram o CI se regredirem.
+
+| Critério | Estado | Como é comprovado |
+| --- | --- | --- |
+| Layout atual e recursos comerciais essenciais preservados | feito | `publicacao.spec.ts` ("Já sou cliente" e "Quero revender" em todas as páginas, links e âncoras), `mix.spec.ts` |
+| Vandy apresentada de forma institucional e fiel ao modelo de negócio | dono | textos em `src/content/`; aprovação do hml (pendência "Aprovação das páginas da Fase 1") |
+| Marcas com logos e descrições autorizados | dono | `publicacao.spec.ts` confere logo, texto alternativo e resumo; autorização e logos oficiais nas pendências de marcas |
+| Cartão Ciclos 360 no padrão do Vistho, com o logo original | feito | mesmo componente dos outros cartões (`/marcas`); logo oficial sem inversão (`logoFundoEscuro: true`) |
+| Ciclos 360 sem fabricação não comprovada atribuída ao Grupo Mizza | feito | `relacaoConfirmada: false` em `marcas/ciclos-360.md`; `src/conteudo-marcas.test.ts` falha se o texto disser que a Vandy representa a marca ou falar de fabricação |
+| Indicadores com critérios aprovados e data de atualização | feito | `docs/indicadores.md`; `empresa.spec.ts`; `npm run verificar:indicadores` bloqueia a `producao` com dados vencidos |
+| Mapa só com estados e cidades comprovados pela carteira | feito | dados de `cobertura.yaml` (ADR 0013); `onde-atendemos.spec.ts` |
+| Nenhum dado individual ou confidencial de cliente exposto | feito | só totais em `cobertura.yaml`; `npm run verificar:dados-pessoais` varre o site gerado e bloqueia o CI em qualquer branch |
+| Fluxos de novos lojistas, clientes atuais e "Monte seu mix" funcionando | feito | `formulario.spec.ts`, `contato.spec.ts`, `mix.spec.ts`, `publicacao.spec.ts`; integração em `tests/integracao/` |
+| Testado em celular, com acessibilidade, desempenho e segurança | feito | e2e nos projetos `desktop` e `celular`: `acessibilidade.spec.ts`, `teclado.spec.ts`, `seguranca-desempenho.spec.ts` |
+
+Quando a relação com a Ciclos 360 for confirmada: troque para `relacaoConfirmada: true`
+(ou apague a linha), ajuste o texto e marque a pendência em `docs/pendencias-conteudo.md`.

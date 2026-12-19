@@ -279,6 +279,10 @@ const marcas = defineCollection({
       logoFundoEscuro: z.boolean().default(false),
       logoAlt: z.string().min(20),
       resumo: z.string(),
+      // false enquanto a Vandy não confirmar como trabalha com a marca (representação direta,
+      // distribuidor...): o texto não pode dizer que representa nem atribuir fabricação.
+      // Regra em src/conteudo-marcas.test.ts; pendência em docs/pendencias-conteudo.md.
+      relacaoConfirmada: z.boolean().default(true),
     }),
 });
 

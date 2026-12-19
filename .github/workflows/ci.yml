@@ -47,6 +47,9 @@ jobs:
         run: npm audit --audit-level=high
       - name: Build
         run: npm run build
+      # Bloqueia em qualquer branch: dado pessoal no site gerado não pode ser publicado.
+      - name: Dados pessoais no site gerado
+        run: npm run verificar:dados-pessoais
 
   integracao-e2e:
     runs-on: ubuntu-latest
