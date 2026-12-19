@@ -3,7 +3,9 @@
 // 4. sobe o servidor Astro. Cada etapa vai para o console e para logs/inicializacao.log,
 // sem valores de variáveis nem dados pessoais.
 import { appendFileSync, existsSync, mkdirSync } from 'node:fs';
+import type { Server } from 'node:http';
 import { fileURLToPath } from 'node:url';
+import { aplicarCabecalhos } from '../src/cabecalhos-seguranca';
 import { apagarLeadsVencidos } from '../src/casos-de-uso/apagar-leads-vencidos';
 import {
   ambiente,
@@ -107,7 +109,21 @@ async function iniciar(): Promise<void> {
     etapa = 'servidor';
     registrar('servidor: subindo');
     // Caminho montado em tempo de execução: o esbuild não tenta empacotar o servidor.
-    await import(new URL('./server/entry.mjs', import.meta.url).href);
+    // Sem autostart: o servidor sobe aqui para receber os cabeçalhos de segurança (ADR 0014).
+    process.env['ASTRO_NODE_AUTOSTART'] = 'disabled';
+    const { startServer } = (await import(new URL('./server/entry.mjs', import.meta.url).href)) as {
+      startServer: () => { server: { server: Server }; done: Promise<void> };
+    };
+    const { server, done } = startServer();
+    // Troca o tratador no mesmo tique do listen: nenhuma requisição chega antes.
+    const http = server.server;
+    const tratadores = http.listeners('request') as ((...a: unknown[]) => void)[];
+    http.removeAllListeners('request');
+    http.on('request', (req, res) => {
+      aplicarCabecalhos(res);
+      for (const tratar of tratadores) tratar.call(http, req, res);
+    });
+    done.catch((erro: unknown) => abortar(`servidor: falhou: ${descrever(erro)}`));
   } catch (erro) {
     abortar(`${etapa}: falhou: ${descrever(erro)}`);
   }
