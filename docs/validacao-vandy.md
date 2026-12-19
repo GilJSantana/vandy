@@ -10,7 +10,7 @@ indicadores).
 
 ## Como preencher
 
-1. A Vandy revisa `https://hml.vandy.com.br`, item por item, seguindo a coluna "O que conferir".
+1. A Vandy revisa `https://hml.vandy.com.br`, item por item, seguindo a coluna "O que conferir". A mensagem para pedir a revisão está em `docs/mensagem-aprovacao-hml.md`.
 2. Para cada item aprovado, preencha "Aprovado por" com o nome de quem aprovou e "Data" no
    formato `AAAA-MM-DD`. Guarde a aprovação por escrito (e-mail ou mensagem) fora do repositório.
 3. O que não for aprovado vira pendência em `docs/pendencias-conteudo.md`, e o item fica em branco.
