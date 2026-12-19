@@ -11,7 +11,7 @@ test('números da Vandy com anos calculados no build', async ({ page }) => {
   // Estados, marcas e categorias: regras em docs/indicadores.md.
   for (const [rotulo, valor] of [
     ['Estados na carteira', '6'],
-    ['Marcas representadas', '3'],
+    ['Marcas no portfólio', '3'],
     ['Categorias de produtos', '3'],
   ] as const) {
     await expect(numeros.locator('.numero', { hasText: rotulo }).locator('dd')).toHaveText(valor);
