@@ -73,7 +73,7 @@ Cada um volta quando o dono responder.
 | [ ] | Formato das URLs do catálogo na Mercos (redirecionamento de links antigos, `docs/backlog.md`) | Você pode pedir à Mercos o formato das URLs de produto e de categoria da loja (por exemplo, como fica o endereço de um óculos) e se ele continua igual em `pedidos.vandy.com.br`? |
 | [ ] | Marca Vandy no INPI, para usar o ® | A marca Vandy está registrada no INPI? Se sim, qual é o número do registro? |
 | [ ] | Revisão jurídica da política de privacidade | Quem faz a revisão jurídica da política, e até quando? |
-| [ ] | Aprovação das páginas da Fase 1 (critério de pronto do Sprint 3) | Você pode revisar `hml.vandy.com.br` e aprovar, página por página, ou mandar o que precisa mudar? |
+| [ ] | Aprovação das páginas da Fase 1 (critério de pronto do Sprint 3), registrada item por item em `docs/validacao-vandy.md` | Você pode revisar `hml.vandy.com.br` e aprovar, item por item (textos, números, cobertura, vínculos com as marcas, logos, catálogo e funcionalidades), ou mandar o que precisa mudar? |
 
 ## Dados estruturados (JSON-LD)
 

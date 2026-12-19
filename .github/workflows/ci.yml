@@ -43,6 +43,10 @@ jobs:
       - name: Indicadores em dia
         run: npm run verificar:indicadores
         continue-on-error: ${{ github.ref != 'refs/heads/producao' }}
+      # Sem a validação da Vandy (docs/validacao-vandy.md), nada chega à produção.
+      - name: Validação da Vandy
+        run: npm run verificar:validacao
+        continue-on-error: ${{ github.ref != 'refs/heads/producao' }}
       - name: Auditoria de dependências
         run: npm audit --audit-level=high
       - name: Build
