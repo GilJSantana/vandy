@@ -20,7 +20,8 @@
     "test:e2e": "playwright test",
     "verificar:marcadores": "node scripts/verificar-marcadores.mjs",
     "verificar:indicadores": "node scripts/verificar-indicadores.mjs",
-    "conferir:publicacao": "node scripts/conferir-publicacao.mjs"
+    "conferir:publicacao": "node scripts/conferir-publicacao.mjs",
+    "verificar:dados-pessoais": "node scripts/verificar-dados-pessoais.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.15",
