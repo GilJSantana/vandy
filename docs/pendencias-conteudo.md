@@ -70,6 +70,9 @@ Cada um volta quando o dono responder.
 
 | | Pendência | Pergunta para o dono |
 | --- | --- | --- |
+| [ ] | Catálogo atualizado por marca e categoria (Monte seu mix e segmentos) | Você pode mandar o catálogo atual de cada marca (Hammerhead, Vistho e Ciclos 360), com as categorias e os produtos que a Vandy oferece hoje? Planilha ou PDF da Mercos serve. |
+| [ ] | Regra de cliente ativo (`docs/indicadores.md`) | O site conta como cliente ativo quem tem a situação "Ativo" na Mercos (hoje, 44). Essa regra está certa, ou a Vandy prefere outra (por exemplo, quem comprou nos últimos 12 meses)? |
+| [ ] | Acessos e responsável pela publicação | Quem na Vandy tem acesso ao painel da Hostinger e ao registro do domínio vandy.com.br, e quem autoriza cada publicação do site? (Só os nomes; senhas nunca por mensagem.) |
 | [ ] | Formato das URLs do catálogo na Mercos (redirecionamento de links antigos, `docs/backlog.md`) | Você pode pedir à Mercos o formato das URLs de produto e de categoria da loja (por exemplo, como fica o endereço de um óculos) e se ele continua igual em `pedidos.vandy.com.br`? |
 | [ ] | Marca Vandy no INPI, para usar o ® | A marca Vandy está registrada no INPI? Se sim, qual é o número do registro? |
 | [ ] | Revisão jurídica da política de privacidade | Quem faz a revisão jurídica da política, e até quando? |
