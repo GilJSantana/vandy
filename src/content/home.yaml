@@ -65,7 +65,7 @@ home:
     # Os mixes de cada segmento ficam em src/content/segmentos/*.md.
     saibaMais: Mais sobre o segmento
   marcas:
-    rotulo: Marcas representadas
+    rotulo: Marcas no portfólio
     titulo: Marcas que o seu cliente já procura.
     # As marcas ficam em src/content/marcas/*.md (também usadas em /marcas).
     titularidade: Hammerhead, Vistho e Ciclos 360 são marcas de seus respectivos titulares. A Vandy não detém essas marcas.
