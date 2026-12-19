@@ -10,7 +10,7 @@ layout:
     # Ordem da seção 3 do plano de melhorias; o logo leva ao início.
     - { texto: Quem somos, href: '/quem-somos' }
     - { texto: Marcas, href: '/marcas' }
-    - { texto: Quem atendemos, href: '/#segmentos' }
+    - { texto: Quem atendemos, href: '/quem-atendemos' }
     - { texto: Onde atendemos, href: '/onde-atendemos' }
     - { texto: Monte seu mix, href: '/#mix' }
     - { texto: Para indústrias, href: '/para-industrias' }
@@ -59,6 +59,18 @@ layout:
       texto: Faça pedidos e consulte condições no portal, com o catálogo completo.
       chamada: Acessar portal de pedidos
   # Página /para-industrias; título e apoio vêm de home.industrias, números de cobertura.yaml.
+  # Página /quem-atendemos: perfis com mix (src/content/segmentos/) e segmentos da carteira
+  # (src/content/cobertura.yaml, só os com 5 registros ou mais; nunca o número de clientes).
+  paginaQuemAtendemos:
+    perfis: Perfis com mix sugerido
+    perfisApoio: Para cada perfil, a Vandy indica um mix de partida, com as categorias e as marcas que mais giram.
+    categorias: Categorias
+    marcas: Marcas
+    verSegmento: Ver o mix completo
+    carteira: Segmentos da carteira
+    carteiraApoio: Segmentos com mais registros na carteira de clientes da Vandy em
+    botaoRevender: { texto: Quero revender, href: '/contato#quero-revender' }
+    botaoMix: { texto: Monte seu mix, href: '/#mix' }
   paginaIndustrias:
     botao: { texto: Represente sua marca, href: '/?negocio=industria#quero-revender' }
     categorias: Categorias e marcas
@@ -97,7 +109,7 @@ layout:
     navegacao:
       - { texto: Quem somos, href: '/quem-somos' }
       - { texto: Marcas, href: '/marcas' }
-      - { texto: Quem atendemos, href: '/#segmentos' }
+      - { texto: Quem atendemos, href: '/quem-atendemos' }
       - { texto: Onde atendemos, href: '/onde-atendemos' }
       - { texto: Para indústrias, href: '/para-industrias' }
       - { texto: Contato, href: '/contato' }
