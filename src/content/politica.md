@@ -1,7 +1,7 @@
 ---
 titulo: Política de privacidade
 # Muda a cada alteração de texto; cada aceite do formulário grava a versão vigente.
-versao: '2026-12-18'
+versao: '2026-12-18.2'
 atualizadaEm: 18 de dezembro de 2026
 descricao: Como a Vandy trata os dados pessoais recebidos pelo site e pelos canais de contato, quem recebe esses dados e como exercer seus direitos pela LGPD.
 ---
@@ -81,7 +81,7 @@ Somente nas situações abaixo, e só na medida necessária para as finalidades 
      Estados Unidos, o que caracteriza transferência internacional de dados (art. 33 da LGPD);
    - **Cloudflare Turnstile**, na proteção contra robôs e abuso;
    - o serviço de e-mail que entrega à equipe comercial da Vandy o aviso de cada cadastro;
-   - **Mercos**, a plataforma do portal de pedidos (pedidos.vandy.com.br), quando você faz
+   - **Mercos**, a plataforma do portal de pedidos (vandy.meuspedidos.com.br), quando você faz
      cadastro e pedidos diretamente nela.
 3. **Autoridades judiciais, administrativas ou governamentais**, quando houver determinação
    legal, requisição ou ordem judicial.

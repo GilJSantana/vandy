@@ -13,7 +13,7 @@ test('Contato no menu leva à página com os três caminhos e o formulário', as
   }
   await expect(
     page.getByRole('link', { name: /Acessar portal de pedidos/ }).first(),
-  ).toHaveAttribute('href', 'https://pedidos.vandy.com.br');
+  ).toHaveAttribute('href', 'https://vandy.meuspedidos.com.br');
   const form = page.locator('form.formulario');
   await expect(form.locator('input[name="origem"]')).toHaveValue('/contato');
   await expect(form.getByRole('combobox', { name: 'Estado' })).toHaveValue('SP');

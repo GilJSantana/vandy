@@ -12,7 +12,7 @@ for (const caminho of CAMINHOS) {
     ).toBeVisible();
     await expect(page.getByRole('link', { name: 'Ver o catálogo' })).toHaveAttribute(
       'href',
-      'https://pedidos.vandy.com.br',
+      'https://vandy.meuspedidos.com.br',
     );
     await expect(page.getByRole('link', { name: 'Voltar ao início' })).toHaveAttribute('href', '/');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');

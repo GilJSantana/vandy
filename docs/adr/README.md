@@ -19,7 +19,7 @@ com a data e o que mudou:
 | [0001](0001-registrar-decisoes-com-adr.md) | Registrar decisões com ADRs | Aceito |
 | [0002](0002-astro-typescript-node-hostinger.md) | Astro + TypeScript como aplicação Node.js na Hostinger | Aceito |
 | [0003](0003-catalogo-permanece-na-mercos.md) | Catálogo permanece na Mercos, sem integração por API | Aceito |
-| [0004](0004-loja-no-subdominio-pedidos.md) | Loja em `pedidos.vandy.com.br`, sem redirecionamento `/pedidos` | Aceito |
+| [0004](0004-loja-no-subdominio-pedidos.md) | Loja em `pedidos.vandy.com.br`, sem redirecionamento `/pedidos` | Substituído por ADR 0015 |
 | [0005](0005-portas-e-adaptadores.md) | Arquitetura de portas e adaptadores | Aceito |
 | [0006](0006-mysql-drizzle-migracoes.md) | MariaDB com Drizzle; migrações na inicialização | Aceito |
 | [0007](0007-deploy-por-branch-e-promocao.md) | Deploy por branch com promoção manual para produção | Aceito |
@@ -30,3 +30,4 @@ com a data e o que mudou:
 | [0012](0012-origem-e-ip-atras-do-proxy.md) | Origem e IP do visitante atrás do proxy da Hostinger | Aceito |
 | [0013](0013-mapa-de-cobertura-em-svg-com-dados-agregados.md) | Mapa de cobertura em SVG próprio, com dados agregados da carteira | Aceito |
 | [0014](0014-cabecalhos-de-seguranca-e-csp.md) | Cabeçalhos de segurança no processo e CSP com hashes do build | Aceito |
+| [0015](0015-loja-no-endereco-da-mercos.md) | Loja no endereço da Mercos, `vandy.meuspedidos.com.br` | Aceito |

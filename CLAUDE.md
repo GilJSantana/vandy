@@ -7,7 +7,7 @@ e os ADRs em `docs/adr/` antes de propor mudanças de estrutura.
 
 Site institucional da Vandy Representações em Astro + TypeScript, publicado como
 aplicação Node.js na Hostinger. Páginas estáticas; só `/api/leads` roda no servidor.
-A loja (catálogo, preços, pedidos) fica na Mercos em `pedidos.vandy.com.br` e
+A loja (catálogo, preços, pedidos) fica na Mercos em `vandy.meuspedidos.com.br` e
 NÃO há integração com a API da Mercos.
 
 ## Comandos
@@ -61,7 +61,7 @@ Regras:
   bloqueia localmente; no GitHub, a proteção da `main` faz o mesmo no servidor).
 - Nunca escrever segredo em código, teste, exemplo ou commit. Valores só no `.env` local
   (ignorado pelo git) e nas variáveis do hPanel. `.env.example` só com nomes.
-- Todo link para a loja usa a constante `URL_LOJA` (`https://pedidos.vandy.com.br`),
+- Todo link para a loja usa a constante `URL_LOJA` (`https://vandy.meuspedidos.com.br`),
   definida em um único lugar. Nunca escrever o endereço solto nos componentes.
 - Redirecionamentos têm destino fixo na configuração. Nunca redirecionar para um endereço
   vindo da URL ou do formulário (redirecionamento aberto).

@@ -17,7 +17,7 @@ pelo tratador de arquivos do `@astrojs/node`, que o middleware do Astro não alc
 - `scripts/iniciar.ts` sobe o servidor do Astro com `ASTRO_NODE_AUTOSTART=disabled` e
   passa toda requisição por `aplicarCabecalhos` (`src/cabecalhos-seguranca.ts`) antes do
   tratador do Astro. Assim páginas, arquivos e `/api/leads` recebem os mesmos cabeçalhos:
-  HSTS de 1 ano (sem `includeSubDomains`, porque `pedidos.vandy.com.br` é da Mercos),
+  HSTS de 1 ano (sem `includeSubDomains`, porque nem todo subdomínio de vandy.com.br está confirmado em HTTPS),
   `nosniff`, `X-Frame-Options: DENY` com `frame-ancestors 'none'`,
   `Referrer-Policy: strict-origin-when-cross-origin` e `Permissions-Policy` desligando
   câmera, microfone, localização e pagamento.

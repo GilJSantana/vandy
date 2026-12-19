@@ -5,7 +5,7 @@ Apresenta a empresa a lojistas e indústrias do esporte e fitness no estado de
 São Paulo e capta novos clientes pelo formulário "Quero revender".
 
 O catálogo, os preços e os pedidos continuam na loja Mercos, em
-`pedidos.vandy.com.br`. O site não integra com a API da Mercos: só leva até a loja.
+`vandy.meuspedidos.com.br`. O site não integra com a API da Mercos: só leva até a loja.
 
 ## Stack
 
