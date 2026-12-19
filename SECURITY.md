@@ -12,7 +12,7 @@ técnico pelo canal privado combinado com a Vandy, com passos para reproduzir.
 | Formulário | `Origin`, limite por IP, campo-isca, Turnstile, Zod, tamanho máximo do corpo (ADR 0010) |
 | Banco | Consultas parametrizadas (Drizzle); usuário da aplicação só com `INSERT`, `SELECT` e `DELETE` nas próprias tabelas |
 | Segredos | Só em variáveis do hPanel e no `.env` local; secret scanning, push protection e verificação no pre-commit |
-| Transporte | HTTPS obrigatório com HSTS em `vandy.com.br` e `pedidos.vandy.com.br` |
+| Transporte | HTTPS obrigatório com HSTS em `vandy.com.br` (a loja em `vandy.meuspedidos.com.br` é da Mercos) |
 | Cabeçalhos | CSP restrita (próprio domínio, Google Fonts, Turnstile), `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors 'none'` |
 | Redirecionamentos | Destino fixo na configuração; nunca a partir da URL |
 | Dependências | Lockfile, Dependabot, `npm audit`, CodeQL |

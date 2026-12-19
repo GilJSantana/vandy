@@ -9,7 +9,7 @@ antes da etapa 1 do Google Ads do piloto.
 | 1 | Home da Fase 1 em Astro com o conteúdo do canvas; app de homologação na Hostinger ligado à `main` | `hml.vandy.com.br` no ar com a home |
 | 2 | Rota `/api/leads`, MariaDB com Drizzle, Turnstile, e-mail de aviso, política de privacidade | Um cadastro de teste chega ao banco e ao e-mail |
 | 3 | Páginas Quem somos, Marcas e segmentos; "Monte seu mix" com conteúdo em Markdown; página 404 e redirecionamentos de links antigos | Todas as páginas da Fase 1 em homologação, aprovadas pelo dono da Vandy |
-| 4 | App de produção ligado à `producao`, virada de DNS, Search Console, linha de base | Site em produção, loja respondendo em `pedidos.vandy.com.br`, link antigo de produto testado, linha de base registrada |
+| 4 | App de produção ligado à `producao`, virada de DNS, Search Console, linha de base | Site em produção, botões levando à loja em `vandy.meuspedidos.com.br`, link antigo de produto testado, linha de base registrada |
 
 ## Sprint 0 — tarefas sugeridas (uma issue cada)
 

@@ -14,7 +14,7 @@ flowchart LR
     industria["Indústria ou marca<br/>(visitante)"]
     vandy["Equipe Vandy<br/>(recebe avisos)"]
     site["Site institucional<br/>vandy.com.br"]
-    loja["Loja Mercos<br/>pedidos.vandy.com.br"]
+    loja["Loja Mercos<br/>vandy.meuspedidos.com.br"]
     email["Caixa vandy@vandy.com.br"]
 
     lojista -->|conhece a empresa, envia cadastro| site
@@ -39,7 +39,7 @@ flowchart TB
         actions["GitHub Actions<br/>ci.yml, promover.yml"]
     end
     turnstile["Cloudflare Turnstile"]
-    mercos["Loja Mercos<br/>pedidos.vandy.com.br"]
+    mercos["Loja Mercos<br/>vandy.meuspedidos.com.br"]
 
     repo -->|push na main / producao| app
     actions -->|valida PRs, promove main → producao| repo

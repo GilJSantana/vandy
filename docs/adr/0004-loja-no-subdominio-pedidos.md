@@ -1,6 +1,6 @@
 # 0004. Loja em pedidos.vandy.com.br, sem redirecionamento /pedidos
 
-- **Status:** Aceito
+- **Status:** Substituído por ADR 0015
 - **Data:** 2026-12-01
 - **Decisores:** Gilmar de Jesus Santana
 
