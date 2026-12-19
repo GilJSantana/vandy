@@ -14,6 +14,7 @@ const geral = defineCollection({
   loader: file('src/content/geral.yaml'),
   schema: z.strictObject({
     nomeSite: z.string(),
+    imagemSocialAlt: z.string().min(10),
     rotuloInicio: z.string(),
     subtituloMarca: z.array(z.string()),
     pularParaConteudo: z.string(),

@@ -45,3 +45,33 @@ test('llms.txt lista as páginas do sitemap', async ({ request }) => {
     expect(texto).toContain(`(${loc})`);
   }
 });
+
+test('cada página tem Open Graph com a URL canônica e a imagem de compartilhamento', async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  const og = (p: string) => page.locator(`meta[property="og:${p}"]`);
+  for (const caminho of PAGINAS) {
+    await page.goto(caminho);
+    const canonica = await page.locator('link[rel="canonical"]').getAttribute('href');
+    await expect(og('url'), caminho).toHaveAttribute('content', canonica ?? '');
+    await expect(og('title')).toHaveAttribute('content', await page.title());
+    await expect(og('description')).toHaveAttribute(
+      'content',
+      (await page.locator('meta[name="description"]').getAttribute('content')) ?? '',
+    );
+    await expect(og('locale')).toHaveAttribute('content', 'pt_BR');
+  }
+  const imagem = await og('image').getAttribute('content');
+  expect(imagem).toBe(new URL('/og.png', baseURL).href);
+  const resposta = await request.get(imagem ?? '');
+  expect(resposta.status()).toBe(200);
+  expect(resposta.headers()['content-type']).toBe('image/png');
+});
+
+test('404 tem Open Graph sem URL, porque não tem canônica', async ({ page }) => {
+  await page.goto('/pagina-que-nao-existe');
+  await expect(page.locator('meta[property="og:url"]')).toHaveCount(0);
+  await expect(page.locator('meta[property="og:image"]')).toHaveCount(1);
+});
