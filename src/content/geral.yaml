@@ -1,6 +1,8 @@
 # Textos do cabeçalho e do rodapé. Links para a loja usam URL_LOJA (src/config.ts).
 layout:
   nomeSite: Vandy Representações
+  # Texto alternativo de public/og.png (scripts/gerar-imagem-social.mjs), a imagem dos links compartilhados.
+  imagemSocialAlt: Logo da Vandy Representações Comerciais sobre fundo escuro
   rotuloInicio: Vandy Representações Comerciais, início
   subtituloMarca: [Representações, Comerciais]
   pularParaConteudo: Pular para o conteúdo

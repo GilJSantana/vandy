@@ -3,15 +3,16 @@ import { getEntry } from 'astro:content';
 import Logo from '../components/Logo.astro';
 import { URL_LOJA } from '../config';
 import { canonica } from '../seo';
-import '@fontsource/roboto/700.css';
-import '@fontsource/roboto/800.css';
-import '@fontsource/roboto/900.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/700.css';
+// Só o subconjunto latino: cobre o português (acentos, cedilha, aspas) e corta ~60 KB de CSS.
+import '@fontsource/roboto/latin-700.css';
+import '@fontsource/roboto/latin-800.css';
+import '@fontsource/roboto/latin-900.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
 import '../styles/tokens.css';
 import '../styles/global.css';
 
@@ -51,6 +52,19 @@ const atual = (href: string) =>
       <meta name="robots" content="noindex" />
     )}
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Resumo para agentes de IA" />
+    <!-- Compartilhamento (WhatsApp, LinkedIn, Facebook, X): imagem em public/og.png. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={texto.nomeSite} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    {indexavel && <meta property="og:url" content={canonica(Astro.url.pathname, Astro.site)} />}
+    <meta property="og:image" content={canonica('/og.png', Astro.site)} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={texto.imagemSocialAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>
   <body>
