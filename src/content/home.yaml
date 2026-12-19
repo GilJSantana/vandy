@@ -22,6 +22,7 @@ home:
     titulo: Cada negócio pede um mix diferente.
     apoio: Escolha o seu perfil e veja o que faz sentido ter na prateleira ou na recepção.
     chamada: Ver mix indicado
+    todos: { texto: Ver todos os perfis, href: '/quem-atendemos' }
     cartoes:
       - mix: loja
         titulo: Lojas de artigos esportivos
