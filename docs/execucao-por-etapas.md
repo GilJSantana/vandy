@@ -1,0 +1,82 @@
+# Execução por etapas
+
+Situação de cada item da seção 15 (etapas) e da seção 16 (materiais) do plano de melhorias,
+em 2026-12-18. Cada item está em um de três estados:
+
+- **feito**: tem o arquivo ou o teste que comprova;
+- **dono**: depende de resposta da Vandy, com a pergunta em `docs/pendencias-conteudo.md`;
+- **publicação**: conferido a cada publicação (seção "Antes de publicar", abaixo).
+
+Atualize este quadro quando uma pendência for respondida ou um item mudar de estado.
+
+## Etapa 1: conteúdo e estrutura
+
+| Item | Estado | Onde |
+| --- | --- | --- |
+| Revisar textos da home | feito | `src/content/home.yaml` |
+| Reescrever "Quem somos" | feito; história e marcos com o dono | `src/content/paginas/quem-somos.md`; pendência "História em Quem somos" |
+| Organizar páginas e cartões de marcas | feito | `/marcas`, `src/content/marcas/`; `publicacao.spec.ts` |
+| Padrão do cartão Vistho no cartão Ciclos 360 | feito | `src/content/marcas/ciclos-360.md`, `logoFundoEscuro` |
+| Confirmar a relação comercial da Ciclos 360 | dono | pendência "Relação comercial com a Ciclos 360"; até lá o site não diz que a Vandy a representa |
+| Revisar os segmentos atendidos | feito; texto próprio de cada segmento com o dono | `/segmentos/*`, segmentos da carteira em `/para-industrias`; pendência "Texto próprio de cada página de segmento" |
+| Preservar "Monte seu mix", "Quero revender" e "Já sou cliente" | feito | `mix.spec.ts`, `formulario.spec.ts`, `publicacao.spec.ts` (em todas as páginas) |
+
+## Etapa 2: base de clientes e indicadores
+
+| Item | Estado | Onde |
+| --- | --- | --- |
+| Receber a planilha da carteira | feito | carteira da Mercos de 2026-12-03; a planilha não entra no repositório |
+| Anonimizar identificadores | feito | `scripts/agregar-carteira.py` lê a planilha e grava só totais em `src/content/cobertura.yaml` |
+| Validar status, cidade, UF e data da última compra | feito em parte | o script recusa planilha fora do formato e agrupa por cidade e UF; a data da última compra não é usada, porque a regra aprovada é a situação "Ativo" |
+| Aprovar a definição de cliente ativo | feito | situação "Ativo" na Mercos; `docs/indicadores.md` |
+| Calcular clientes, cidades e estados | feito | `cobertura.yaml`: 44 clientes ativos, 89 cidades, 6 estados |
+| Conferir os números antes da publicação | dono | pendência "Responsável pelos indicadores"; `npm run verificar:indicadores` bloqueia a `producao` com dados de mais de 3 meses |
+
+## Etapa 3: mapa interativo
+
+| Item | Estado | Onde |
+| --- | --- | --- |
+| Dados agregados por UF e município | feito | `cobertura.yaml`; ADR 0013 |
+| Integrar a base ao mapa | feito | `/onde-atendemos`, malha em `src/assets/mapa/sp.json` |
+| Filtros e busca | feito | filtro por região e busca de cidade; `onde-atendemos.spec.ts` |
+| Legenda e alternativa textual | feito | legenda, lista de cidades e tabela por estado |
+| Privacidade e experiência no celular | feito | sem contagem por cidade; e2e no projeto `celular` (Pixel 7) |
+
+## Etapa 4: testes e publicação
+
+| Item | Estado | Onde |
+| --- | --- | --- |
+| Formulários e chamadas para ação | feito | `formulario.spec.ts`, `contato.spec.ts`, `publicacao.spec.ts` |
+| Acesso à força de vendas (portal) | feito | "Já sou cliente" aponta para `URL_LOJA` em todas as páginas (`publicacao.spec.ts`) |
+| Logos, links e descrições das marcas | feito; logos oficiais com o dono | `publicacao.spec.ts` (todo link interno e toda âncora; cartões de marca); pendências de logos e autorização |
+| Consistência visual dos cartões | publicação | conferência visual no hml |
+| Métricas e data de atualização | feito | `empresa.spec.ts`; `npm run verificar:indicadores` |
+| Responsividade, acessibilidade e desempenho | feito | `acessibilidade.spec.ts` (axe), `teclado.spec.ts`, `seguranca-desempenho.spec.ts` (teto de peso), desktop e celular |
+| Revisar SEO | feito | `seo.spec.ts` (título, descrição, canônica, sitemap, Open Graph) |
+| Publicar após aprovação da Vandy | dono | pendência "Aprovação das páginas da Fase 1" |
+
+## Materiais (seção 16)
+
+| Material | Estado |
+| --- | --- |
+| 1. Planilha da carteira | feito (2026-12-03) |
+| 2. Regra de cliente ativo | feito (situação "Ativo") |
+| 3. Relação comercial da Ciclos 360 | dono |
+| 4. Logos e materiais oficiais | Ciclos 360 feito; Hammerhead e Vistho provisórios, com o dono |
+| 5. Catálogo para o "Monte seu mix" | feito em parte; itens Vistho nos mixes com o dono |
+| 6. Tecnologia do portal | feito: Astro na Hostinger, loja na Mercos (ADR 0002, 0003, 0004) |
+| 7. Estados e regiões atendidos | feito, pela carteira |
+| 8. Histórico institucional | ano de fundação (2015) feito; marcos com o dono |
+
+## Antes de publicar
+
+No hml, antes de pedir a aprovação da Vandy, e na `producao`, logo depois de promover:
+
+1. `npm run conferir:publicacao -- https://hml.vandy.com.br` (ou `https://vandy.com.br`).
+   Confere as páginas do sitemap, a canônica de cada uma, os cabeçalhos de segurança, a
+   imagem de compartilhamento, o `robots.txt`, o `/llms.txt` e a 404. Não envia nada pelo
+   formulário.
+2. Um cadastro de teste pelo formulário, conferindo o e-mail de aviso (e apagando o lead).
+3. Conferência visual dos cartões de marca e do mapa no celular.
+4. Para a `producao`: `npm run verificar:marcadores` e `npm run verificar:indicadores` sem
+   pendências (o CI da `producao` bloqueia se houver).
