@@ -3,8 +3,10 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['segmentos'];
+  /** Fundo de superfície; a página escolhe para alternar os fundos. */
+  superficie?: boolean;
 }
-const { conteudo: c } = Astro.props;
+const { conteudo: c, superficie = false } = Astro.props;
 
 // Ícones de linha do canvas, por segmento.
 const icones = {
@@ -16,7 +18,11 @@ const icones = {
 };
 ---
 
-<section id="segmentos" class="secao" aria-labelledby="segmentos-titulo">
+<section
+  id="segmentos"
+  class:list={['secao', { 'secao--superficie': superficie }]}
+  aria-labelledby="segmentos-titulo"
+>
   <div class="container">
     <p class="rotulo-secao">{c.rotulo}</p>
     <h2 id="segmentos-titulo" class="titulo-secao">

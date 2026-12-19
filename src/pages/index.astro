@@ -30,13 +30,14 @@ const jsonLd = dadosEstruturados(
 
 <Base titulo={nomeSite} descricao={home.abertura.subtitulo}>
   <script slot="head" type="application/ld+json" set:html={jsonLd} />
+  <!-- Sequência da seção 4.2 do plano de melhorias; os fundos alternam até o contato. -->
   <Abertura conteudo={home.abertura} />
-  <QuemAtendemos conteudo={home.segmentos} />
-  <PorQueVandy conteudo={home.porQue} />
-  <MonteSeuMix conteudo={home.mix} />
-  <Marcas conteudo={home.marcas} />
-  <OndeAtendemos conteudo={home.regioes} />
-  <Provas conteudo={home.provas} />
-  <ParaIndustrias conteudo={home.industrias} />
+  <Provas conteudo={home.provas} superficie={false} />
+  <Marcas conteudo={home.marcas} superficie={true} />
+  <QuemAtendemos conteudo={home.segmentos} superficie={false} />
+  <MonteSeuMix conteudo={home.mix} superficie={true} />
+  <OndeAtendemos conteudo={home.regioes} superficie={false} />
+  <PorQueVandy conteudo={home.porQue} superficie={true} />
+  <ParaIndustrias conteudo={home.industrias} superficie={false} />
   <QueroRevender conteudo={home.contato} />
 </Base>

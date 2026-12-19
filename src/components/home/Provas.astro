@@ -4,8 +4,10 @@ import { anosDeMercado } from '../../dominio/empresa';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['provas'];
+  /** Fundo de superfície; a página escolhe para alternar os fundos. */
+  superficie?: boolean;
 }
-const { conteudo: c } = Astro.props;
+const { conteudo: c, superficie = true } = Astro.props;
 const empresa = (await getEntry('geral', 'layout'))?.data.empresa;
 const cobertura = (await getEntry('cobertura', 'cobertura'))?.data;
 if (!empresa || !cobertura) throw new Error('Dados da empresa não encontrados em src/content/');
@@ -32,7 +34,10 @@ const numeros = [
 ];
 ---
 
-<section class="secao secao--superficie provas" aria-label={c.rotuloAcessivel}>
+<section
+  class:list={['secao', { 'secao--superficie': superficie }, 'provas']}
+  aria-label={c.rotuloAcessivel}
+>
   <div class="container">
     <dl class="numeros">
       {numeros.map((n) => (
