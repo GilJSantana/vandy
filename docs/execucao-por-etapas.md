@@ -53,7 +53,7 @@ Atualize este quadro quando uma pendência for respondida ou um item mudar de es
 | Métricas e data de atualização | feito | `empresa.spec.ts`; `npm run verificar:indicadores` |
 | Responsividade, acessibilidade e desempenho | feito | `acessibilidade.spec.ts` (axe), `teclado.spec.ts`, `seguranca-desempenho.spec.ts` (teto de peso), desktop e celular |
 | Revisar SEO | feito | `seo.spec.ts` (título, descrição, canônica, sitemap, Open Graph) |
-| Publicar após aprovação da Vandy | dono | pendência "Aprovação das páginas da Fase 1" |
+| Publicar após aprovação da Vandy | dono | `docs/validacao-vandy.md`; `npm run verificar:validacao` bloqueia a `producao` sem a aprovação |
 
 ## Materiais (seção 16)
 
@@ -78,8 +78,9 @@ No hml, antes de pedir a aprovação da Vandy, e na `producao`, logo depois de p
    formulário.
 2. Um cadastro de teste pelo formulário, conferindo o e-mail de aviso (e apagando o lead).
 3. Conferência visual dos cartões de marca e do mapa no celular.
-4. Para a `producao`: `npm run verificar:marcadores` e `npm run verificar:indicadores` sem
-   pendências (o CI da `producao` bloqueia se houver).
+4. Para a `producao`: `npm run verificar:marcadores`, `npm run verificar:indicadores` e
+   `npm run verificar:validacao` sem pendências (o CI da `producao` bloqueia se houver).
+   A validação é feita pela Vandy no hml e registrada em `docs/validacao-vandy.md`.
 
 ## Critérios de aceite (seção 17)
 
