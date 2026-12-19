@@ -4,11 +4,17 @@ import { URL_LOJA } from '../../config';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['regioes'];
+  /** Fundo de superfície; a página escolhe para alternar os fundos. */
+  superficie?: boolean;
 }
-const { conteudo: c } = Astro.props;
+const { conteudo: c, superficie = false } = Astro.props;
 ---
 
-<section id="regioes" class="secao" aria-labelledby="regioes-titulo">
+<section
+  id="regioes"
+  class:list={['secao', { 'secao--superficie': superficie }]}
+  aria-labelledby="regioes-titulo"
+>
   <div class="container">
     <p class="rotulo-secao">{c.rotulo}</p>
     <h2 id="regioes-titulo" class="titulo-secao">

@@ -5,12 +5,18 @@ import LogoMarca from '../LogoMarca.astro';
 
 interface Props {
   conteudo: CollectionEntry<'home'>['data']['marcas'];
+  /** Fundo de superfície; a página escolhe para alternar os fundos. */
+  superficie?: boolean;
 }
-const { conteudo: c } = Astro.props;
+const { conteudo: c, superficie = true } = Astro.props;
 const marcas = (await getCollection('marcas')).sort((a, b) => a.data.ordem - b.data.ordem);
 ---
 
-<section id="marcas" class="secao secao--superficie" aria-labelledby="marcas-titulo">
+<section
+  id="marcas"
+  class:list={['secao', { 'secao--superficie': superficie }]}
+  aria-labelledby="marcas-titulo"
+>
   <div class="container">
     <p class="rotulo-secao">{c.rotulo}</p>
     <h2 id="marcas-titulo" class="titulo-secao">

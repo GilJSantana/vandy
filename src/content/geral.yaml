@@ -7,11 +7,12 @@ layout:
   subtituloMarca: [Representações, Comerciais]
   pularParaConteudo: Pular para o conteúdo
   navegacao:
+    # Ordem da seção 3 do plano de melhorias; o logo leva ao início.
     - { texto: Quem somos, href: '/quem-somos' }
-    - { texto: Quem atendemos, href: '/#segmentos' }
-    - { texto: Monte seu mix, href: '/#mix' }
     - { texto: Marcas, href: '/marcas' }
+    - { texto: Quem atendemos, href: '/#segmentos' }
     - { texto: Onde atendemos, href: '/onde-atendemos' }
+    - { texto: Monte seu mix, href: '/#mix' }
     - { texto: Para indústrias, href: '/para-industrias' }
     - { texto: Contato, href: '/contato' }
   botaoCliente: Já sou cliente
@@ -95,8 +96,8 @@ layout:
     descricao: Vandy Representações Comerciais · Estado de São Paulo
     navegacao:
       - { texto: Quem somos, href: '/quem-somos' }
-      - { texto: Quem atendemos, href: '/#segmentos' }
       - { texto: Marcas, href: '/marcas' }
+      - { texto: Quem atendemos, href: '/#segmentos' }
       - { texto: Onde atendemos, href: '/onde-atendemos' }
       - { texto: Para indústrias, href: '/para-industrias' }
       - { texto: Contato, href: '/contato' }

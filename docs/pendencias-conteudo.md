@@ -63,6 +63,7 @@ Cada um volta quando o dono responder.
 | [ ] | Prazo de resposta para indústrias | Em quanto tempo a Vandy responde a uma indústria que pede representação? |
 | [ ] | Modelo de representação (página Para indústrias) | Como funciona o contrato com uma indústria: há exclusividade por região, como é a remuneração (comissão sobre venda faturada?) e há prazo mínimo? O que pode ser dito no site? |
 | [ ] | História em Quem somos (apresentação, missão, visão e valores já publicados; ano de fundação 2015 confirmado) | Quem fundou a Vandy e como foi o começo? Há algum marco que possa ser divulgado? |
+| [ ] | Segmentos novos sugeridos no plano (seção 7) | Além de lojas de artigos esportivos, escolas de natação, academias e clubes de triathlon, a Vandy atende (ou quer atender) lojas especializadas em natação, lojas de triathlon e corrida, lojas de meias e acessórios, lojas de mochilas e e-commerces? Quais desses entram no site, e com quais marcas e produtos? |
 | [ ] | Texto próprio de cada página de segmento | Como a Vandy atende cada segmento (escola de natação, loja, academia, clube de triathlon): o que mais gira, como é a reposição e o que o cliente ganha comprando com vocês? |
 | [ ] | Itens Vistho Meias nos mixes de loja e de academia | Quais meias Vistho entram no mix sugerido para lojas de artigos esportivos e para academias? |
 | [ ] | Linhas Hammerhead representadas (página Marcas) | Quais linhas da Hammerhead a Vandy representa? |
