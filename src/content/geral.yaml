@@ -19,6 +19,7 @@ layout:
   # Clientes ativos e cidades vêm de src/content/cobertura.yaml (scripts/agregar-carteira.py).
   empresa:
     desde: 2015
+    cnpj: 22.766.517/0001-29
   # WhatsApp: 55 + DDD + celular, só dígitos; o site formata e monta o link wa.me.
   contato:
     whatsapp: '5511991926890'
