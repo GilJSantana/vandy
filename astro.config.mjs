@@ -40,9 +40,26 @@ export default defineConfig({
       },
     },
   ],
+  // Sem blocos de código no site; o Shiki usaria estilos inline, barrados pela CSP.
+  markdown: { syntaxHighlight: false },
   security: {
     // Atrás do proxy da Hostinger a URL da requisição não é a pública, e a checagem do
     // Astro responde com mensagem própria. /api/leads compara Origin com SITE_URL (ADR 0012).
     checkOrigin: false,
+    // CSP em <meta> por página, com hash de cada script e estilo do build (ADR 0014).
+    // O Turnstile da Cloudflare é a única origem externa. frame-ancestors e os demais
+    // cabeçalhos ficam em src/cabecalhos-seguranca.ts.
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data:",
+        "connect-src 'self'",
+        'frame-src https://challenges.cloudflare.com',
+        "form-action 'self'",
+        "base-uri 'self'",
+        "object-src 'none'",
+      ],
+      scriptDirective: { resources: ["'self'", 'https://challenges.cloudflare.com'] },
+    },
   },
 });
