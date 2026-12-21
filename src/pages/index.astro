@@ -14,7 +14,9 @@ import { dadosEstruturados } from '../seo';
 
 const geral = (await getEntry('geral', 'layout'))?.data;
 const home = (await getEntry('home', 'home'))?.data;
-if (!geral || !home) throw new Error('Conteúdo da home não encontrado em src/content/');
+const industrias = (await getEntry('paginas', 'para-industrias'))?.data;
+if (!geral || !home || !industrias)
+  throw new Error('Conteúdo da home não encontrado em src/content/');
 const nomeSite = geral.nomeSite;
 const jsonLd = dadosEstruturados(
   {
@@ -23,6 +25,8 @@ const jsonLd = dadosEstruturados(
     email: geral.contato.email,
     whatsapp: geral.contato.whatsapp,
     desde: geral.empresa.desde,
+    sede: geral.empresa.sede,
+    servico: { nome: geral.empresa.servico, descricao: industrias.descricao },
   },
   Astro.site,
 );

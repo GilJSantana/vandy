@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { canonica, dadosEstruturados, robotsTxt, sitemapXml } from './seo';
+import {
+  canonica,
+  dadosEstruturados,
+  marcasEstruturadas,
+  robotsTxt,
+  sitemapXml,
+  trilhaEstruturada,
+} from './seo';
 
 const PRODUCAO = new URL('https://vandy.com.br');
 const HML = new URL('https://hml.vandy.com.br');
@@ -49,11 +56,13 @@ describe('dadosEstruturados', () => {
     email: 'contato@exemplo.com',
     whatsapp: '5511999999999',
     desde: 2015,
+    sede: { cidade: 'São Paulo', uf: 'SP' },
+    servico: { nome: 'Representação comercial', descricao: 'Texto' },
   };
 
-  it('monta Organization e WebSite com endereços canônicos', () => {
+  it('monta Organization, WebSite e Service com endereços canônicos', () => {
     const dados = JSON.parse(dadosEstruturados(empresa, PRODUCAO));
-    const [org, site] = dados['@graph'];
+    const [org, site, servico] = dados['@graph'];
     expect(org).toMatchObject({
       '@type': 'Organization',
       url: 'https://vandy.com.br/',
@@ -62,9 +71,55 @@ describe('dadosEstruturados', () => {
       foundingDate: '2015',
     });
     expect(site).toMatchObject({ '@type': 'WebSite', publisher: { '@id': org['@id'] } });
+    expect(servico).toMatchObject({ '@type': 'Service', provider: { '@id': org['@id'] } });
+  });
+
+  it('publica só cidade, UF e país no endereço', () => {
+    const [org] = JSON.parse(dadosEstruturados(empresa, PRODUCAO))['@graph'];
+    expect(org.address).toEqual({
+      '@type': 'PostalAddress',
+      addressLocality: 'São Paulo',
+      addressRegion: 'SP',
+      addressCountry: 'BR',
+    });
   });
 
   it('não deixa o texto fechar a tag script', () => {
     expect(dadosEstruturados(empresa, PRODUCAO)).not.toContain('<');
+  });
+});
+
+describe('trilhaEstruturada', () => {
+  it('numera os passos e usa endereços canônicos', () => {
+    const dados = JSON.parse(
+      trilhaEstruturada(
+        [
+          { nome: 'Vandy', caminho: '/' },
+          { nome: 'Marcas', caminho: '/marcas/' },
+        ],
+        PRODUCAO,
+      ),
+    );
+    expect(dados['@type']).toBe('BreadcrumbList');
+    expect(dados.itemListElement[1]).toEqual({
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Marcas',
+      item: 'https://vandy.com.br/marcas',
+    });
+  });
+});
+
+describe('marcasEstruturadas', () => {
+  it('deixa de fora a marca sem relação comercial confirmada', () => {
+    const dados = JSON.parse(
+      marcasEstruturadas([
+        { nome: 'A', resumo: 'a', relacaoConfirmada: false },
+        { nome: 'B', resumo: 'b', relacaoConfirmada: true },
+      ]),
+    );
+    expect(dados.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, item: { '@type': 'Brand', name: 'B', description: 'b' } },
+    ]);
   });
 });

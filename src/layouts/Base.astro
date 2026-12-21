@@ -2,7 +2,7 @@
 import { getEntry } from 'astro:content';
 import Logo from '../components/Logo.astro';
 import { URL_LOJA } from '../config';
-import { canonica } from '../seo';
+import { canonica, trilhaEstruturada, type Passo } from '../seo';
 // Só o subconjunto latino: cobre o português (acentos, cedilha, aspas) e corta ~60 KB de CSS.
 import '@fontsource/roboto/latin-700.css';
 import '@fontsource/roboto/latin-800.css';
@@ -22,11 +22,25 @@ interface Props {
   descricao: string;
   /** false na 404: sem canônica e com noindex. */
   indexavel?: boolean;
+  /** Páginas entre o início e esta, para a trilha (BreadcrumbList). */
+  acima?: Passo[];
 }
 
-const { titulo, descricao, indexavel = true } = Astro.props;
+const { titulo, descricao, indexavel = true, acima = [] } = Astro.props;
 const texto = (await getEntry('geral', 'layout'))?.data;
 if (!texto) throw new Error('Conteúdo "geral/layout" não encontrado em src/content/geral.yaml');
+// A trilha usa o título sem o sufixo " · nome do site"; a home não tem trilha.
+const trilha =
+  indexavel && Astro.url.pathname !== '/'
+    ? trilhaEstruturada(
+        [
+          { nome: texto.nomeSite, caminho: '/' },
+          ...acima,
+          { nome: titulo.replace(` · ${texto.nomeSite}`, ''), caminho: Astro.url.pathname },
+        ],
+        Astro.site,
+      )
+    : undefined;
 const ano = new Date().getFullYear();
 const atual = (href: string) =>
   href === Astro.url.pathname.replace(/(.)\/$/, '$1') ? ('page' as const) : undefined;
@@ -65,6 +79,7 @@ const atual = (href: string) =>
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={texto.imagemSocialAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    {trilha && <script type="application/ld+json" set:html={trilha} />}
     <slot name="head" />
   </head>
   <body>
