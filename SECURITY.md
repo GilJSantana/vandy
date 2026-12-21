@@ -21,6 +21,17 @@ técnico pelo canal privado combinado com a Vandy, com passos para reproduzir.
 | Backups | Dump diário do MariaDB além do backup da Hostinger; restauração testada mensalmente |
 | Logs | Sem dados pessoais; erros com o ID do lead |
 
+## Avisos de dependências em aberto
+
+Revisado em 21/12/2026. Próxima revisão: 21/01/2027.
+
+| Aviso | Pacote | Por que está aberto | Por que não afeta o site |
+| --- | --- | --- | --- |
+| GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff (moderados) | `css-what` 7.0.0, via `astro` → `svgo` | A correção (8.1.0) muda a versão principal, e o `svgo` 4.1.0 ainda pede a 7 | O `svgo` só otimiza SVG durante o build; o site não tem arquivo SVG nem lê seletor CSS vindo de visitante |
+
+O `package.json` força o `drizzle-kit` a usar o `esbuild` do projeto (`overrides`), porque as cópias
+antigas que ele traz têm o aviso GHSA-67mh-4wv8-2f99. Remova quando o `drizzle-kit` atualizar o `esbuild`.
+
 ## LGPD
 
 - Política de privacidade publicada antes do primeiro formulário, com finalidade,
