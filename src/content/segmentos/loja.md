@@ -9,5 +9,6 @@ itens:
   - { nome: Óculos Extreme Triathlon, marca: Hammerhead, categoria: oculos }
   - { nome: Maiô Helanca e sunga Boxer MH04, marca: Hammerhead, categoria: moda-praia }
   - { nome: Toucas de silicone adulto e infantil, marca: Hammerhead, categoria: toucas }
+  - { nome: Meias esportivas, marca: Vistho, categoria: meias }
   - { nome: Mochilas para natação, marca: Ciclos 360, categoria: mochilas }
 ---
