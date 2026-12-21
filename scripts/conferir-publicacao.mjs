@@ -9,7 +9,8 @@ if (!base?.startsWith('https://')) {
 const origem = new URL(base).origin;
 const falhas = [];
 const conferir = (ok, texto) => (ok ? console.info(`ok    ${texto}`) : falhas.push(texto));
-const buscar = (caminho) => fetch(new URL(caminho, origem), { redirect: 'manual' });
+const buscar = (caminho, headers = {}) =>
+  fetch(new URL(caminho, origem), { redirect: 'manual', headers });
 
 const CABECALHOS = {
   'strict-transport-security': 'max-age=',
@@ -24,6 +25,13 @@ const home = await buscar('/');
 conferir(home.status === 200, `/ responde ${home.status}`);
 for (const [nome, trecho] of Object.entries(CABECALHOS)) {
   conferir(home.headers.get(nome)?.includes(trecho), `cabeçalho ${nome}`);
+}
+
+// Agentes de IA (ADR 0016). O HTML vem depois do Markdown: pega cache da CDN que ignore o Vary.
+conferir(home.headers.get('link')?.includes('/llms.txt'), 'cabeçalho link para o /llms.txt');
+for (const tipo of ['text/markdown', 'text/html']) {
+  const r = await buscar('/', { Accept: tipo });
+  conferir(r.headers.get('content-type')?.startsWith(tipo), `/ entrega ${tipo} a quem pede`);
 }
 
 const sitemap = await (await buscar('/sitemap.xml')).text();
@@ -41,7 +49,7 @@ for (const url of urls) {
 for (const [caminho, tipo] of [
   ['/og.png', 'image/png'],
   ['/robots.txt', 'text/plain'],
-  ['/llms.txt', 'text/'],
+  ['/llms.txt', 'text/markdown'],
 ]) {
   const r = await buscar(caminho);
   conferir(

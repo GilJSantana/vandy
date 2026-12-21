@@ -29,11 +29,44 @@ test('robots.txt fora da produção bloqueia tudo', async ({ request }) => {
   expect(await (await request.get('/robots.txt')).text()).toBe('User-agent: *\nDisallow: /\n');
 });
 
-test('home publica JSON-LD válido de Organization e WebSite', async ({ page }) => {
+test('home publica JSON-LD válido de Organization, WebSite e Service', async ({ page }) => {
   await page.goto('/');
   const json = await page.locator('script[type="application/ld+json"]').textContent();
   const tipos = JSON.parse(json ?? '')['@graph'].map((n: { '@type': string }) => n['@type']);
-  expect(tipos).toEqual(['Organization', 'WebSite']);
+  expect(tipos).toEqual(['Organization', 'WebSite', 'Service']);
+});
+
+test('páginas internas publicam a trilha, e /marcas também as marcas', async ({
+  page,
+  baseURL,
+}) => {
+  for (const caminho of PAGINAS.filter((p) => p !== '/')) {
+    await page.goto(caminho);
+    const blocos = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(
+      (t) => JSON.parse(t),
+    );
+    const trilha = blocos.find((b) => b['@type'] === 'BreadcrumbList');
+    expect(trilha?.itemListElement.at(-1).item, caminho).toBe(new URL(caminho, baseURL).href);
+    expect(trilha.itemListElement.at(-1).name, caminho).not.toContain('·');
+    expect(trilha.itemListElement, caminho).toHaveLength(caminho.startsWith('/segmentos/') ? 3 : 2);
+    expect(blocos.some((b) => b['@type'] === 'ItemList')).toBe(caminho === '/marcas');
+  }
+});
+
+test('home aponta o llms.txt no Link e o entrega a quem pede Markdown', async ({ request }) => {
+  const html = await request.get('/', { headers: { Accept: 'text/html,*/*;q=0.8' } });
+  expect(html.headers()['content-type']).toContain('text/html');
+  expect(html.headers()['link']).toContain('</llms.txt>; rel="alternate"');
+  expect(html.headers()['vary']).toContain('Accept');
+
+  const md = await request.get('/', { headers: { Accept: 'text/markdown' } });
+  expect(md.status()).toBe(200);
+  expect(md.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+  expect(md.headers()['vary']).toContain('Accept');
+  expect(md.headers()['x-content-type-options']).toBe('nosniff');
+  const resumo = await request.get('/llms.txt');
+  expect(resumo.headers()['content-type']).toBe('text/markdown; charset=utf-8');
+  expect(await md.text()).toBe(await resumo.text());
 });
 
 test('llms.txt lista as páginas do sitemap', async ({ request }) => {

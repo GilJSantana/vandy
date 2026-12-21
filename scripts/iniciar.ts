@@ -3,8 +3,9 @@
 // 4. sobe o servidor Astro. Cada etapa vai para o console e para logs/inicializacao.log,
 // sem valores de variáveis nem dados pessoais.
 import { appendFileSync, existsSync, mkdirSync } from 'node:fs';
-import type { Server } from 'node:http';
+import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import { fileURLToPath } from 'node:url';
+import { atenderAgentes } from '../src/agentes';
 import { aplicarCabecalhos } from '../src/cabecalhos-seguranca';
 import { apagarLeadsVencidos } from '../src/casos-de-uso/apagar-leads-vencidos';
 import {
@@ -119,8 +120,9 @@ async function iniciar(): Promise<void> {
     const http = server.server;
     const tratadores = http.listeners('request') as ((...a: unknown[]) => void)[];
     http.removeAllListeners('request');
-    http.on('request', (req, res) => {
+    http.on('request', (req: IncomingMessage, res: ServerResponse) => {
       aplicarCabecalhos(res);
+      atenderAgentes(req, res);
       for (const tratar of tratadores) tratar.call(http, req, res);
     });
     done.catch((erro: unknown) => abortar(`servidor: falhou: ${descrever(erro)}`));

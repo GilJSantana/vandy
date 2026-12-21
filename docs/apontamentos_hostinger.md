@@ -79,10 +79,10 @@ crawlers no hml são, portanto, esperados e não devem ser "corrigidos" lá.
 | 1 | robots.txt | Produção ganhou `Content-Signal: search=yes, ai-input=yes, ai-train=no` (busca e respostas de IA sim, treino não). `/api/` continua bloqueado e o `Sitemap` continua declarado. O hml segue com `Disallow: /`. Fonte: `src/seo.ts`. |
 | 2 | sitemap | Cada URL tem `<lastmod>` com a data do build (`YYYY-MM-DD`). As páginas são estáticas e só mudam quando o site é publicado. |
 | 3 | 404 real | Já funcionava: o caminho inexistente responde 404 (`tests/e2e/nao-encontrada.spec.ts`). Sem mudança. |
-| 4 | JSON-LD | A home publica `Organization` + `WebSite` com nome, URL, logo (`/icon-512.png`), descrição, e-mail, telefone, fundação e área atendida, tudo vindo de `src/content/`. `sameAs` está pendente com o dono (`docs/pendencias-conteudo.md`). |
+| 4 | JSON-LD | A home publica `Organization` + `WebSite` com nome, URL, logo (`/icon-512.png`), descrição, e-mail, telefone, fundação e área atendida, tudo vindo de `src/content/`. Desde 2026-12-21 há também `address` (só cidade, UF e país), `Service`, `BreadcrumbList` nas páginas internas e as marcas confirmadas em `/marcas`. `sameAs` está pendente com o dono (`docs/pendencias-conteudo.md`). |
 | 5 | Links institucionais | O rodapé já tinha Quem somos e Política de privacidade. Ganhou "Contato" (`/#quero-revender`) em `src/content/geral.yaml`. |
 | 6 | `/llms.txt` | Gerado no build (`src/pages/llms.txt.ts`) só com textos de `src/content/`: resumo, páginas, segmentos e contato. |
-| 7 | Markdown e `Link` | As páginas são pré-renderizadas e o servidor as entrega sem passar pelo middleware. Negociar `Accept: text/markdown` exigiria renderizar tudo no servidor, e o custo não compensa. O CDN da Hostinger não deixa configurar cabeçalho de resposta. No lugar do cabeçalho, cada página tem `<link rel="alternate" type="text/markdown" href="/llms.txt">`. |
+| 7 | Markdown e `Link` | Na primeira versão ficou só o `<link rel="alternate">` em cada página. Desde 2026-12-21 a home também envia o cabeçalho `Link` e entrega o `/llms.txt` a quem pede `Accept: text/markdown` (ADR 0016). |
 | 8 | WebMCP e server-card | Não há servidor MCP nem operação que um agente possa executar com segurança: o único endpoint é `/api/leads`, protegido por Turnstile. Nada foi publicado, para não anunciar ferramenta inexistente. O erro "rendered homepage returned an error" não se reproduz: a home responde 200, inclusive com `Accept: text/markdown` e com o user-agent ClaudeBot. O mais provável é que o analisador tenha respeitado o `Disallow: /` do hml. |
 
 ### Como testar (depois de publicar na produção)
@@ -92,6 +92,7 @@ curl -s https://vandy.com.br/robots.txt
 curl -s https://vandy.com.br/sitemap.xml | head
 curl -s -o /dev/null -w '%{http_code}\n' https://vandy.com.br/nao-existe
 curl -s https://vandy.com.br/llms.txt
+curl -s -D - -H 'Accept: text/markdown' https://vandy.com.br/ | head -30
 curl -s https://vandy.com.br/ | grep -o '<script type="application/ld+json">.*</script>'
 ```
 

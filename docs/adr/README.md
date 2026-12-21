@@ -31,3 +31,4 @@ com a data e o que mudou:
 | [0013](0013-mapa-de-cobertura-em-svg-com-dados-agregados.md) | Mapa de cobertura em SVG próprio, com dados agregados da carteira | Aceito |
 | [0014](0014-cabecalhos-de-seguranca-e-csp.md) | Cabeçalhos de segurança no processo e CSP com hashes do build | Aceito |
 | [0015](0015-loja-no-endereco-da-mercos.md) | Loja no endereço da Mercos, `vandy.meuspedidos.com.br` | Aceito |
+| [0016](0016-home-em-markdown-para-agentes.md) | Home em Markdown para agentes de IA, negociada no processo | Aceito |
