@@ -32,7 +32,7 @@
     "astro": "^7.4.14",
     "drizzle-orm": "^0.45.4",
     "mysql2": "^3.26.7",
-    "nodemailer": "^10.6.7"
+    "nodemailer": "^10.6.9"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
