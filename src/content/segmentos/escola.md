@@ -10,4 +10,5 @@ itens:
   - { nome: Óculos infantil Focus Júnior, marca: Hammerhead, categoria: oculos }
   - { nome: Maiôs e sungas infantis, marca: Hammerhead, categoria: moda-praia }
   - { nome: Óculos Energy para alunos adultos, marca: Hammerhead, categoria: oculos }
+  - { nome: Mochilas para natação, marca: Ciclos 360, categoria: mochilas }
 ---
