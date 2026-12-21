@@ -13,7 +13,7 @@ sempre com a data dos dados ao lado.
 | Cidades na carteira | Cidades com qualquer registro na carteira: ativo, inativo ou prospect (decisão do dono em 2026-12-18) | Carteira da Mercos → `cobertura.yaml` (`cidades`) | 89 |
 | Estados na carteira | UFs com qualquer registro na carteira, mesma regra das cidades | Carteira da Mercos → `cobertura.yaml` (`cidades`) | 6 |
 | Marcas no portfólio | Marcas publicadas em `/marcas`, incluída a Ciclos 360 (decisão do dono em 2026-12-18; rótulo neutro até a relação comercial ser confirmada) | `src/content/marcas/` | 3 |
-| Categorias de produtos | Categorias com pelo menos um item em algum mix do Monte seu mix | `src/content/segmentos/` (`categoria` de cada item) | 3 |
+| Categorias de produtos | Categorias com pelo menos um item em algum mix do Monte seu mix | `src/content/segmentos/` (`categoria` de cada item) | 5 |
 
 Cidades e estados contam a carteira inteira, e clientes ativos contam só a situação "Ativo".
 Por isso os rótulos dizem "na carteira" para cidades e estados.
