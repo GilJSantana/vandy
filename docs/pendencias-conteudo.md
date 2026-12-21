@@ -82,9 +82,10 @@ Cada um volta quando o dono responder.
 
 ## Dados estruturados (JSON-LD)
 
-O JSON-LD da home (`src/seo.ts`, `dadosEstruturados`) sai sem `sameAs` até haver perfis
-oficiais confirmados.
+O JSON-LD da home (`src/seo.ts`, `dadosEstruturados`) sai sem `sameAs`: a Vandy não tem
+perfis oficiais em redes sociais (confirmado em 2026-12-21). O apontamento do analisador da
+Hostinger sobre `sameAs` é, portanto, esperado.
 
-| | Pendência | Pergunta para o dono |
+| | Item | Quando rever |
 | --- | --- | --- |
-| [ ] | `sameAs` em `dadosEstruturados` | Quais são os endereços dos perfis oficiais da Vandy (Instagram, LinkedIn, Facebook, Google Meu Negócio)? Mande só os que estão ativos. |
+| [x] | `sameAs` em `dadosEstruturados`: sem perfis oficiais, confirmado em 2026-12-21 | Quando a Vandy criar um perfil oficial (Instagram, LinkedIn, Facebook, Google Meu Negócio): incluir o endereço. |
