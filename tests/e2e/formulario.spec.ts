@@ -25,7 +25,7 @@ async function preencher(page: Page, nome: string, whatsapp: string) {
   await expect(form.locator('[name="cf-turnstile-response"]')).not.toHaveValue('', {
     timeout: 15_000,
   });
-  await form.getByRole('button', { name: /Quero revender/ }).click();
+  await form.getByRole('button', { name: /Enviar solicitação/ }).click();
   return form.getByRole('status');
 }
 
