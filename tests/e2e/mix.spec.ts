@@ -9,6 +9,7 @@ test('mix agrupa os itens por categoria', async ({ page }) => {
   await expect(painel.getByRole('list', { name: 'Óculos' })).toBeVisible();
   await expect(painel.getByRole('list', { name: 'Toucas' })).toBeVisible();
   await expect(painel.getByRole('list', { name: 'Natação' })).toBeVisible();
+  await expect(painel.getByRole('list', { name: 'Meias' })).toBeVisible();
   await expect(painel.getByRole('list', { name: 'Mochilas' })).toBeVisible();
 });
 
