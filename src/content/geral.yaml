@@ -44,7 +44,7 @@ layout:
   categoriasMix:
     oculos: Óculos
     toucas: Toucas
-    moda-praia: Moda praia
+    moda-praia: Natação
     meias: Meias
     mochilas: Mochilas
   # Página /contato: um caminho para cada público. O portal usa URL_LOJA (src/config.ts).

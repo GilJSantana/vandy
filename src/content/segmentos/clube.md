@@ -9,4 +9,5 @@ itens:
   - { nome: Óculos Phantom para treino diário, marca: Hammerhead, categoria: oculos }
   - { nome: Sunga Boxer MH04 e maiô Helanca, marca: Hammerhead, categoria: moda-praia }
   - { nome: Toucas de silicone, marca: Hammerhead, categoria: toucas }
+  - { nome: Mochilas para natação, marca: Ciclos 360, categoria: mochilas }
 ---

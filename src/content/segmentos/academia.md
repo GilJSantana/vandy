@@ -8,4 +8,5 @@ itens:
   - { nome: Touca de lycra para hidroginástica, marca: Hammerhead, categoria: toucas }
   - { nome: Óculos Energy, marca: Hammerhead, categoria: oculos }
   - { nome: Maiôs e sungas para aulas, marca: Hammerhead, categoria: moda-praia }
+  - { nome: Mochilas para natação, marca: Ciclos 360, categoria: mochilas }
 ---
