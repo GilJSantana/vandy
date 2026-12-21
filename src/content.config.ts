@@ -25,6 +25,9 @@ const geral = defineCollection({
       // O mesmo da política de privacidade; único CNPJ que pode aparecer no site
       // (scripts/verificar-dados-pessoais.mjs).
       cnpj: z.string().regex(/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/, 'Use 00.000.000/0000-00'),
+      // Dados estruturados da home (src/seo.ts): só cidade e UF, sem o endereço completo.
+      sede: z.strictObject({ cidade: z.string(), uf: z.enum(UFS) }),
+      servico: z.string(),
     }),
     contato: z.strictObject({
       whatsapp: z.string().regex(FORMATO_WHATSAPP, 'Use 55 + DDD + celular, só dígitos'),

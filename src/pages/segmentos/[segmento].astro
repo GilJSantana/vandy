@@ -17,11 +17,17 @@ const { segmento, outros } = Astro.props;
 const { data: s } = segmento;
 const { Content } = await render(segmento);
 const geral = (await getEntry('geral', 'layout'))?.data;
-if (!geral) throw new Error('Conteúdo "geral/layout" não encontrado em src/content/geral.yaml');
+const quemAtendemos = (await getEntry('paginas', 'quem-atendemos'))?.data;
+if (!geral || !quemAtendemos)
+  throw new Error('Conteúdo de /segmentos não encontrado em src/content/');
 const t = geral.paginaSegmento;
 ---
 
-<Base titulo={`${s.titulo} · ${geral.nomeSite}`} descricao={s.descricao}>
+<Base
+  titulo={`${s.titulo} · ${geral.nomeSite}`}
+  descricao={s.descricao}
+  acima={[{ nome: quemAtendemos.titulo, caminho: '/quem-atendemos' }]}
+>
   <article class="secao">
     <div class="container segmento">
       <div class="texto-longo">
