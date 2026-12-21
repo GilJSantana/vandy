@@ -28,7 +28,7 @@ Revisado em 21/12/2026: `npm audit` sem avisos. Próxima revisão: 21/01/2027.
 | `overrides` no `package.json` | Motivo | Quando remover |
 | --- | --- | --- |
 | `svgo` usa `css-what` 8 | A versão 7 tem os avisos GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 e GHSA-9j36-46c5-8qff; o `svgo` 4.1.0 ainda pede a 7. Só roda no build, e o site não tem arquivo SVG | Quando o `svgo` pedir `css-what` 8 |
-| `drizzle-kit` usa o `esbuild` do projeto | As cópias antigas que ele traz têm o aviso GHSA-67mh-4wv8-2f99. Ferramenta só de desenvolvimento | Quando o `drizzle-kit` atualizar o `esbuild` |
+| `drizzle-kit` e `@esbuild-kit/core-utils` usam o `esbuild` do projeto | As cópias antigas que ele traz têm o aviso GHSA-67mh-4wv8-2f99. Ferramenta só de desenvolvimento. O segundo é citado à parte porque o npm 10 (Node 22, CI) não aplica o override aninhado a ele | Quando o `drizzle-kit` atualizar o `esbuild` |
 
 ## LGPD
 
