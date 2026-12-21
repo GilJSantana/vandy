@@ -21,16 +21,14 @@ técnico pelo canal privado combinado com a Vandy, com passos para reproduzir.
 | Backups | Dump diário do MariaDB além do backup da Hostinger; restauração testada mensalmente |
 | Logs | Sem dados pessoais; erros com o ID do lead |
 
-## Avisos de dependências em aberto
+## Versões forçadas de dependências
 
-Revisado em 21/12/2026. Próxima revisão: 21/01/2027.
+Revisado em 21/12/2026: `npm audit` sem avisos. Próxima revisão: 21/01/2027.
 
-| Aviso | Pacote | Por que está aberto | Por que não afeta o site |
-| --- | --- | --- | --- |
-| GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff (moderados) | `css-what` 7.0.0, via `astro` → `svgo` | A correção (8.1.0) muda a versão principal, e o `svgo` 4.1.0 ainda pede a 7 | O `svgo` só otimiza SVG durante o build; o site não tem arquivo SVG nem lê seletor CSS vindo de visitante |
-
-O `package.json` força o `drizzle-kit` a usar o `esbuild` do projeto (`overrides`), porque as cópias
-antigas que ele traz têm o aviso GHSA-67mh-4wv8-2f99. Remova quando o `drizzle-kit` atualizar o `esbuild`.
+| `overrides` no `package.json` | Motivo | Quando remover |
+| --- | --- | --- |
+| `svgo` usa `css-what` 8 | A versão 7 tem os avisos GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 e GHSA-9j36-46c5-8qff; o `svgo` 4.1.0 ainda pede a 7. Só roda no build, e o site não tem arquivo SVG | Quando o `svgo` pedir `css-what` 8 |
+| `drizzle-kit` usa o `esbuild` do projeto | As cópias antigas que ele traz têm o aviso GHSA-67mh-4wv8-2f99. Ferramenta só de desenvolvimento | Quando o `drizzle-kit` atualizar o `esbuild` |
 
 ## LGPD
 
